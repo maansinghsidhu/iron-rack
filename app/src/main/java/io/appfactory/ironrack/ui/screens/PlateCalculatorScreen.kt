@@ -34,6 +34,7 @@ import io.appfactory.ironrack.platform.AppTier
 import io.appfactory.ironrack.ui.IronRackAction
 import io.appfactory.ironrack.ui.IronRackUiState
 import io.appfactory.ironrack.ui.components.BarbellSleeveVisualizer
+import io.appfactory.ironrack.ui.theme.CastIronGraphite
 import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularHeroWeightStyle
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
@@ -162,23 +163,28 @@ private fun TargetLoadControlsCard(state: IronRackUiState, onAction: (IronRackAc
 
 @Composable
 private fun PlateStepButtonsRow(bigStep: Double, smallStep: Double, onStep: (Double) -> Unit) {
+    val compactPad = PaddingValues(horizontal = 4.dp, vertical = 8.dp)
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         OutlinedButton(
             onClick = { onStep(-bigStep) },
+            contentPadding = compactPad,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_minus_big"),
-        ) { Text("-${bigStep.toInt()}", maxLines = 1) }
+        ) { Text("-${bigStep.toInt()}", maxLines = 1, overflow = TextOverflow.Ellipsis) }
         OutlinedButton(
             onClick = { onStep(-smallStep) },
+            contentPadding = compactPad,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_minus_small"),
-        ) { Text("-$smallStep", maxLines = 1) }
+        ) { Text("-$smallStep", maxLines = 1, overflow = TextOverflow.Ellipsis) }
         FilledTonalButton(
             onClick = { onStep(smallStep) },
+            contentPadding = compactPad,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_plus_small"),
-        ) { Text("+$smallStep", maxLines = 1) }
+        ) { Text("+$smallStep", maxLines = 1, overflow = TextOverflow.Ellipsis) }
         Button(
             onClick = { onStep(bigStep) },
+            contentPadding = compactPad,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_plus_big"),
-        ) { Text("+${bigStep.toInt()}", maxLines = 1) }
+        ) { Text("+${bigStep.toInt()}", maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }
 }
 
@@ -270,7 +276,7 @@ private fun ProWarmUpAndInventorySection(state: IronRackUiState, onAction: (Iron
             Text(
                 text = if (state.isPro) "PRO ACTIVE" else "PRO",
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onTertiary,
+                color = CastIronGraphite,
                 modifier =
                 Modifier
                     .background(PlateGold, RoundedCornerShape(6.dp))
@@ -356,12 +362,12 @@ private fun CustomPlateInventoryList(state: IronRackUiState, onAction: (IronRack
             ) {
                 OutlinedButton(
                     onClick = { onAction(IronRackAction.AdjustPlateInventoryPairs(spec.weight, -1)) },
-                    modifier = Modifier.height(40.dp),
+                    modifier = Modifier.height(48.dp),
                 ) { Text("-") }
                 Text("${spec.availablePairs} pairs", style = TabularSmallStyle)
                 OutlinedButton(
                     onClick = { onAction(IronRackAction.AdjustPlateInventoryPairs(spec.weight, 1)) },
-                    modifier = Modifier.height(40.dp),
+                    modifier = Modifier.height(48.dp),
                 ) { Text("+") }
             }
         }

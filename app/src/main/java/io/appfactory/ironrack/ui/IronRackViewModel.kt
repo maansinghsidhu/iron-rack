@@ -25,10 +25,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
 
 class IronRackViewModel(private val appContext: Context, private val container: AppContainer) : ViewModel() {
     private val _uiState = MutableStateFlow(IronRackUiState())
     val uiState: StateFlow<IronRackUiState> = _uiState.asStateFlow()
+    private val isSavingWorkout = AtomicBoolean(false)
 
     init {
         observeCoreFlows()
@@ -286,7 +288,13 @@ class IronRackViewModel(private val appContext: Context, private val container: 
     private fun handleSettingsAction(action: IronRackAction) {
         when (action) {
             is IronRackAction.SetWeightUnit -> launchIo { container.preferencesRepository.setWeightUnit(action.unit) }
-            is IronRackAction.SetTier -> launchIo { container.entitlementRepository.setPreviewTier(action.tier) }
+            is IronRackAction.SetTier ->
+                launchIo {
+                    container.entitlementRepository.setPreviewTier(action.tier)
+                    if (action.tier == io.appfactory.ironrack.platform.AppTier.FREE) {
+                        _uiState.update { it.copy(aiCoachRecommendation = null, lastExportPreview = null) }
+                    }
+                }
             is IronRackAction.SetOneRmFormula ->
                 launchIo { container.preferencesRepository.setOneRmFormula(action.formula) }
             is IronRackAction.SetDefaultRestSeconds ->
@@ -315,51 +323,61 @@ class IronRackViewModel(private val appContext: Context, private val container: 
         val completedSets = draft.sets.filter { it.completed }
         if (completedSets.isEmpty()) {
             _uiState.postStatus("Check off at least 1 completed set before finishing.")
-            return
-        }
-        launchIo {
-            val saved =
-                container.repository.saveWorkoutSession(
-                    session =
-                    WorkoutSession(
-                        id = draft.sessionId,
-                        title = draft.title,
-                        routineId = draft.routineId,
-                        startedAtEpochMs = draft.startedAtEpochMs,
-                        completedAtEpochMs = System.currentTimeMillis(),
-                        notes = draft.notes,
-                        sets = completedSets,
-                    ),
-                    formula = _uiState.value.preferences.oneRmFormula,
-                )
-            container.restTimerController.skip()
-            IronRackGlanceWidget.refreshAll(appContext)
-            _uiState.update {
-                it.copy(
-                    activeWorkout = null,
-                    statusMessage = "Workout saved! ${saved.workingSetCount} sets · ${saved.prCount} PRs",
-                )
+        } else if (isSavingWorkout.compareAndSet(false, true)) {
+            launchIo {
+                try {
+                    val saved =
+                        container.repository.saveWorkoutSession(
+                            session =
+                            WorkoutSession(
+                                id = draft.sessionId,
+                                title = draft.title,
+                                routineId = draft.routineId,
+                                startedAtEpochMs = draft.startedAtEpochMs,
+                                completedAtEpochMs = System.currentTimeMillis(),
+                                notes = draft.notes,
+                                sets = completedSets,
+                            ),
+                            formula = _uiState.value.preferences.oneRmFormula,
+                        )
+                    container.restTimerController.skip()
+                    IronRackGlanceWidget.refreshAll(appContext)
+                    _uiState.update {
+                        it.copy(
+                            activeWorkout = null,
+                            statusMessage = "Workout saved! ${saved.workingSetCount} sets · ${saved.prCount} PRs",
+                        )
+                    }
+                } finally {
+                    isSavingWorkout.set(false)
+                }
             }
         }
     }
 
     private fun runAiCoach() {
+        if (!_uiState.value.isPro) return
         _uiState.update { it.copy(isAiCoachLoading = true) }
         launchIo {
-            val state = _uiState.value
-            val rec =
-                container.aiAdvisorRepository.generateCoaching(
-                    sessions = state.sessions,
-                    exercisesById = state.exercises.associateBy { it.id },
-                    mesocycle = state.activeMesocycle,
-                    unit = state.preferences.weightUnit,
-                )
-            _uiState.update {
-                it.copy(
-                    aiCoachRecommendation = rec,
-                    isAiCoachLoading = false,
-                    statusMessage = "AI Coach updated (${rec.sourceLabel})",
-                )
+            try {
+                val state = _uiState.value
+                val rec =
+                    container.aiAdvisorRepository.generateCoaching(
+                        sessions = state.sessions,
+                        exercisesById = state.exercises.associateBy { it.id },
+                        mesocycle = state.activeMesocycle,
+                        unit = state.preferences.weightUnit,
+                    )
+                if (_uiState.value.isPro) {
+                    _uiState.update {
+                        it.copy(
+                            aiCoachRecommendation = rec,
+                            statusMessage = "AI Coach updated (${rec.sourceLabel})",
+                        )
+                    }
+                }
+            } finally {
+                _uiState.update { it.copy(isAiCoachLoading = false) }
             }
         }
     }

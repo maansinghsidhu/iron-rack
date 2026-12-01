@@ -23,6 +23,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
 data class RestTimerState(
@@ -70,36 +71,50 @@ class RestTimerController(
             scope.launch {
                 while (_state.value.isRunning && _state.value.remainingSeconds > 0) {
                     delay(1_000L)
-                    val current = _state.value
-                    if (!current.isRunning) break
-                    val next = (current.remainingSeconds - 1).coerceAtLeast(0)
-                    val updated = current.copy(remainingSeconds = next, isRunning = next > 0)
-                    _state.value = updated
-                    if (next > 0) {
+                    val updated =
+                        _state.updateAndGet { current ->
+                            if (!current.isRunning || current.remainingSeconds <= 0) {
+                                current
+                            } else {
+                                val next = (current.remainingSeconds - 1).coerceAtLeast(0)
+                                current.copy(remainingSeconds = next, isRunning = next > 0)
+                            }
+                        }
+                    if (updated.isRunning) {
                         postNotification(updated)
-                    } else {
+                    } else if (updated.remainingSeconds == 0) {
                         postFinishedNotification(updated.label)
+                        break
                     }
                 }
             }
     }
 
     fun addSeconds(delta: Int = 30) {
-        val current = _state.value
-        if (!current.isRunning) {
-            start(delta.coerceAtLeast(30), current.label)
+        if (!_state.value.isRunning) {
+            start(delta.coerceAtLeast(30), _state.value.label)
             return
         }
-        val nextRemaining = (current.remainingSeconds + delta).coerceIn(5, 600)
-        val nextTotal = maxOf(current.totalSeconds, nextRemaining)
-        val updated = current.copy(remainingSeconds = nextRemaining, totalSeconds = nextTotal)
-        _state.value = updated
-        postNotification(updated)
+        val updated =
+            _state.updateAndGet { current ->
+                if (!current.isRunning) {
+                    current
+                } else {
+                    val nextRemaining = (current.remainingSeconds + delta).coerceIn(5, 600)
+                    current.copy(
+                        remainingSeconds = nextRemaining,
+                        totalSeconds = maxOf(current.totalSeconds, nextRemaining),
+                    )
+                }
+            }
+        if (updated.isRunning) {
+            postNotification(updated)
+        }
     }
 
     fun skip() {
         timerJob?.cancel()
-        _state.value = RestTimerState(isRunning = false, remainingSeconds = 0, totalSeconds = _state.value.totalSeconds)
+        _state.updateAndGet { RestTimerState(isRunning = false, remainingSeconds = 0, totalSeconds = it.totalSeconds) }
         cancelNotification()
     }
 

@@ -101,14 +101,15 @@ object WorkoutDraftReducer {
     }
 
     fun updateSet(draft: ActiveWorkoutDraft, action: IronRackAction.UpdateSet, unit: WeightUnit): ActiveWorkoutDraft {
-        val kg = unit.toKg(action.weightInUnit.coerceAtLeast(0.0))
+        val safeWeight = action.weightInUnit.takeIf { it.isFinite() }?.coerceIn(0.0, 2000.0) ?: 0.0
+        val kg = unit.toKg(safeWeight)
         val updated =
             draft.sets.map { set ->
                 if (set.id == action.setId) {
                     set.copy(
                         weightKg = kg,
                         reps = action.reps.coerceIn(0, 200),
-                        rpe = action.rpe?.coerceIn(5.0, 10.0),
+                        rpe = action.rpe?.takeIf { it.isFinite() }?.coerceIn(5.0, 10.0),
                         setType = action.setType,
                         supersetGroup = action.supersetGroup,
                     )

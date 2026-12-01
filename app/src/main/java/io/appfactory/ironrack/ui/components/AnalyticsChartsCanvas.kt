@@ -24,6 +24,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ironrack.domain.engine.ExerciseProgressPoint
@@ -87,7 +89,16 @@ fun ExerciseProgressChartCard(
             )
         } else {
             val values = points.map { unit.fromKg(it.bestEstimated1RmKg).toFloat() }
-            Canvas(modifier = Modifier.fillMaxWidth().height(120.dp)) {
+            Canvas(
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(120.dp)
+                    .semantics {
+                        contentDescription =
+                            "$exerciseName estimated 1RM progression across ${points.size} sessions"
+                    },
+            ) {
                 drawProgressSeries(values, lineColor, gridColor, PlateGold)
             }
         }
@@ -158,6 +169,7 @@ fun VolumeSymmetryHeatmapCard(report: SymmetryReport, modifier: Modifier = Modif
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
             Text(
                 text = "Score ${report.balanceScore}/100",
@@ -192,7 +204,13 @@ private fun SymmetryMetricRow(metric: MuscleVolumeMetric, trackColor: Color) {
             VolumeZone.OVER_MRV -> PlateCrimsonBright
         }
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) {
+                contentDescription =
+                    "${metric.muscle.displayName}: ${metric.weeklySets} weekly sets, ${metric.zone.label}"
+            },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

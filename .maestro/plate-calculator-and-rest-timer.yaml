@@ -1,0 +1,31 @@
+appId: io.appfactory.ironrack
+---
+- launchApp:
+    clearState: true
+- assertVisible: "IRONRACK"
+- tapOn:
+    id: "tab_plates"
+- assertVisible:
+    id: "barbell_sleeve_canvas"
+- assertVisible: "100 kg"
+- takeScreenshot: "04-plate-calculator-100kg"
+- tapOn:
+    id: "btn_plate_plus_big"
+- assertVisible: "110 kg"
+- tapOn:
+    id: "chip_unit_lb"
+- assertVisible: "225 lb"
+- takeScreenshot: "05-plate-calculator-225lb"
+- scrollUntilVisible:
+    element:
+      id: "btn_rest_90s"
+    direction: DOWN
+- tapOn:
+    id: "btn_rest_90s"
+- assertVisible:
+    id: "rest_timer_banner"
+- tapOn:
+    id: "rest_timer_add_30"
+- tapOn:
+    id: "rest_timer_skip"
+- takeScreenshot: "06-rest-timer-complete"
