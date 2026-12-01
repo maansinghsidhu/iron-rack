@@ -8,7 +8,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -165,13 +164,6 @@ class AppRootUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
             composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
-        }
-    }
-
-    private fun waitUntilText(text: String) {
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
-            ShadowLooper.idleMainLooper()
-            composeRule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         }
     }
 }
