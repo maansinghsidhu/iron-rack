@@ -16,7 +16,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        launchAction = intent?.action
+        if (savedInstanceState == null) {
+            launchAction = intent?.action
+        }
         setContent {
             AppRoot(launchAction = launchAction)
         }

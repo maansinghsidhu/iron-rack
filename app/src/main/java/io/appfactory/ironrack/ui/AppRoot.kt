@@ -23,9 +23,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -41,6 +44,7 @@ import io.appfactory.ironrack.ui.screens.SettingsScreen
 import io.appfactory.ironrack.ui.screens.WorkoutScreen
 import io.appfactory.ironrack.ui.theme.IronRackTheme
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun AppRoot(launchAction: String? = null, container: AppContainer? = null, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -65,7 +69,7 @@ fun AppRoot(launchAction: String? = null, container: AppContainer? = null, modif
     val darkTheme = resolveDarkTheme(state.preferences.themeMode)
     IronRackTheme(darkTheme = darkTheme, dynamicColor = state.preferences.dynamicColor) {
         Scaffold(
-            modifier = modifier.fillMaxSize(),
+            modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
             contentWindowInsets = WindowInsets.safeDrawing,
             snackbarHost = { SnackbarHost(snackbarHostState) },
             bottomBar = {

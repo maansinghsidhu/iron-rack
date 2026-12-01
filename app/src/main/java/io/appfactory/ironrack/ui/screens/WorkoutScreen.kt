@@ -59,6 +59,7 @@ import io.appfactory.ironrack.domain.model.WorkoutSet
 import io.appfactory.ironrack.ui.ActiveWorkoutDraft
 import io.appfactory.ironrack.ui.IronRackAction
 import io.appfactory.ironrack.ui.IronRackUiState
+import io.appfactory.ironrack.ui.theme.CastIronGraphite
 import io.appfactory.ironrack.ui.theme.PlateEmerald
 import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularMetricStyle
@@ -243,7 +244,7 @@ private fun WorkoutHeaderStrip(state: IronRackUiState) {
                 Text(
                     text = "PRO",
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onTertiary,
+                    color = CastIronGraphite,
                     modifier =
                     Modifier
                         .background(PlateGold, RoundedCornerShape(6.dp))
@@ -472,7 +473,8 @@ private fun WorkoutSetRow(
             value = weightText,
             onValueChange = { raw ->
                 weightText = raw
-                raw.toDoubleOrNull()?.let { parsed -> onUpdate(parsed, repsText.toIntOrNull() ?: set.reps, set.rpe) }
+                val parsed = if (raw.isBlank()) 0.0 else raw.toDoubleOrNull()?.takeIf { it.isFinite() }
+                if (parsed != null) onUpdate(parsed, repsText.toIntOrNull() ?: set.reps, set.rpe)
             },
             label = { Text(unit.shortLabel, maxLines = 1) },
             singleLine = true,
@@ -483,8 +485,10 @@ private fun WorkoutSetRow(
             value = repsText,
             onValueChange = { raw ->
                 repsText = raw
-                raw.toIntOrNull()?.let { parsed ->
-                    onUpdate(weightText.toDoubleOrNull() ?: unit.fromKg(set.weightKg), parsed, set.rpe)
+                val parsed = if (raw.isBlank()) 0 else raw.toIntOrNull()
+                if (parsed != null) {
+                    val w = weightText.toDoubleOrNull()?.takeIf { it.isFinite() } ?: unit.fromKg(set.weightKg)
+                    onUpdate(w, parsed, set.rpe)
                 }
             },
             label = { Text("Reps", maxLines = 1) },
@@ -602,7 +606,7 @@ private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDe
 
 @Composable
 private fun ExercisePickerDialog(exercises: List<Exercise>, onSelect: (Exercise) -> Unit, onDismiss: () -> Unit) {
-    var query by remember { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     val filtered =
         remember(exercises, query) {
             if (query.isBlank()) {

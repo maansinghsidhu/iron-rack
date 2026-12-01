@@ -39,7 +39,6 @@ import io.appfactory.ironrack.platform.AppTier
 import io.appfactory.ironrack.platform.DistributionInfo
 import io.appfactory.ironrack.ui.IronRackAction
 import io.appfactory.ironrack.ui.IronRackUiState
-import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
 
 @Composable
@@ -163,7 +162,7 @@ private fun DataExportSettingsCard(state: IronRackUiState, onAction: (IronRackAc
             Text(
                 text = "AES-256-GCM Encrypted Backup (PRO)",
                 style = MaterialTheme.typography.labelLarge,
-                color = PlateGold,
+                color = MaterialTheme.colorScheme.tertiary,
             )
             OutlinedTextField(
                 value = backupPassphrase,

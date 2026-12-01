@@ -36,7 +36,7 @@ import io.appfactory.ironrack.ui.IronRackAction
 import io.appfactory.ironrack.ui.IronRackUiState
 import io.appfactory.ironrack.ui.components.ExerciseProgressChartCard
 import io.appfactory.ironrack.ui.components.VolumeSymmetryHeatmapCard
-import io.appfactory.ironrack.ui.theme.PlateEmerald
+import io.appfactory.ironrack.ui.theme.CastIronGraphite
 import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
 
@@ -138,7 +138,11 @@ private fun ProAnalyticsLockedCard(onEnablePro: () -> Unit) {
             .testTag("pro_analytics_locked_card"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("IRONRACK PRO ANALYTICS & AI COACH", style = MaterialTheme.typography.titleLarge, color = PlateGold)
+        Text(
+            text = "IRONRACK PRO ANALYTICS & AI COACH",
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.tertiary,
+        )
         Text(
             text =
             "Unlock Multi-Week Mesocycle & Deload Planner, Muscle-Group Weekly Symmetry " +
@@ -195,7 +199,7 @@ private fun MesocyclePlannerCard(
             Text(
                 text = "PRO",
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onTertiary,
+                color = CastIronGraphite,
                 modifier =
                 Modifier
                     .background(PlateGold, RoundedCornerShape(6.dp))
@@ -236,15 +240,21 @@ private fun MesocycleWeekRow(target: MesocycleWeekTarget, isCurrent: Boolean) {
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            val labelColor =
+                if (target.isDeload) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface
             Text(
                 text = weekLabel,
                 style = MaterialTheme.typography.titleSmall,
-                color = if (target.isDeload) PlateEmerald else MaterialTheme.colorScheme.onSurface,
+                color = labelColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
             Text(
                 text = "${target.intensityPercent}% 1RM · RPE ${target.targetRpe}",
                 style = TabularSmallStyle,
                 color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
             )
         }
         Text(

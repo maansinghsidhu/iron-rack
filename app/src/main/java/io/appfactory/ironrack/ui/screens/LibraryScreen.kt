@@ -221,10 +221,12 @@ private fun AddCustomExerciseDialog(
     onConfirm: (String, MuscleGroup, EquipmentType, String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var muscle by remember { mutableStateOf(MuscleGroup.CHEST) }
-    var equip by remember { mutableStateOf(EquipmentType.BARBELL) }
-    var cues by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var muscleName by rememberSaveable { mutableStateOf(MuscleGroup.CHEST.name) }
+    var equipName by rememberSaveable { mutableStateOf(EquipmentType.BARBELL.name) }
+    var cues by rememberSaveable { mutableStateOf("") }
+    val muscle = MuscleGroup.valueOf(muscleName)
+    val equip = EquipmentType.valueOf(equipName)
     val muscleChoices =
         listOf(
             MuscleGroup.CHEST,
@@ -258,13 +260,17 @@ private fun AddCustomExerciseDialog(
                 Text("Primary Muscle", style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     muscleChoices.forEach { m ->
-                        FilterChip(selected = muscle == m, onClick = { muscle = m }, label = { Text(m.displayName) })
+                        FilterChip(selected = muscle == m, onClick = {
+                            muscleName = m.name
+                        }, label = { Text(m.displayName) })
                     }
                 }
                 Text("Equipment", style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     equipChoices.forEach { e ->
-                        FilterChip(selected = equip == e, onClick = { equip = e }, label = { Text(e.displayName) })
+                        FilterChip(selected = equip == e, onClick = {
+                            equipName = e.name
+                        }, label = { Text(e.displayName) })
                     }
                 }
                 OutlinedTextField(
@@ -289,8 +295,8 @@ private fun AddCustomRoutineDialog(
     onConfirm: (String, String, List<String>) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var desc by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var desc by rememberSaveable { mutableStateOf("") }
     val defaultIds = remember(exercises) { exercises.take(4).map { it.id } }
 
     AlertDialog(

@@ -1,0 +1,30 @@
+appId: io.appfactory.ironrack
+---
+- launchApp:
+    clearState: true
+- assertVisible: "IRONRACK"
+- tapOn:
+    id: "tab_settings"
+- assertVisible:
+    id: "tier_switch_pro"
+- tapOn:
+    id: "tier_switch_pro"
+- takeScreenshot: "07-settings-pro-preview"
+- tapOn:
+    id: "tab_progress"
+- assertVisible:
+    id: "mesocycle_planner_card"
+- takeScreenshot: "08-pro-mesocycle-planner"
+- scrollUntilVisible:
+    element:
+      id: "btn_run_ai_coach"
+    direction: DOWN
+- tapOn:
+    id: "btn_run_ai_coach"
+- scrollUntilVisible:
+    element:
+      id: "ai_coach_result"
+    direction: DOWN
+- assertVisible:
+    id: "ai_coach_result"
+- takeScreenshot: "09-pro-ai-coach-result"
