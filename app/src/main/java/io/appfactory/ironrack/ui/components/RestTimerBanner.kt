@@ -24,23 +24,18 @@ import io.appfactory.ironrack.platform.RestTimerState
 import io.appfactory.ironrack.ui.theme.TabularMetricStyle
 
 @Composable
-fun RestTimerBanner(
-    state: RestTimerState,
-    onAdd30s: () -> Unit,
-    onSkip: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun RestTimerBanner(state: RestTimerState, onAdd30s: () -> Unit, onSkip: () -> Unit, modifier: Modifier = Modifier) {
     if (!state.isRunning) return
 
     Column(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp))
-                .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
-                .padding(horizontal = 12.dp, vertical = 8.dp)
-                .testTag("rest_timer_banner"),
+        modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp))
+            .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .testTag("rest_timer_banner"),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(

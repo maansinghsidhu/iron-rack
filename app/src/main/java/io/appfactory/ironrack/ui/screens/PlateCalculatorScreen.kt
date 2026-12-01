@@ -39,11 +39,7 @@ import io.appfactory.ironrack.ui.theme.TabularHeroWeightStyle
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
 
 @Composable
-fun PlateCalculatorScreen(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun PlateCalculatorScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, modifier: Modifier = Modifier) {
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("plate_calculator_screen"),
         contentPadding = PaddingValues(16.dp),
@@ -58,10 +54,7 @@ fun PlateCalculatorScreen(
 }
 
 @Composable
-private fun PlateCalcHeader(
-    unit: WeightUnit,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun PlateCalcHeader(unit: WeightUnit, onAction: (IronRackAction) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -100,10 +93,7 @@ private fun PlateCalcHeader(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TargetLoadControlsCard(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun TargetLoadControlsCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
     val haptic = LocalHapticFeedback.current
     val unit = state.preferences.weightUnit
     val solution = state.plateSolution
@@ -113,11 +103,11 @@ private fun TargetLoadControlsCard(
 
     Column(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
-                .padding(14.dp),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
+            .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(
@@ -171,11 +161,7 @@ private fun TargetLoadControlsCard(
 }
 
 @Composable
-private fun PlateStepButtonsRow(
-    bigStep: Double,
-    smallStep: Double,
-    onStep: (Double) -> Unit,
-) {
+private fun PlateStepButtonsRow(bigStep: Double, smallStep: Double, onStep: (Double) -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         OutlinedButton(
             onClick = { onStep(-bigStep) },
@@ -198,10 +184,7 @@ private fun PlateStepButtonsRow(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun BarCollarAndRestCard(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun BarCollarAndRestCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
     val unit = state.preferences.weightUnit
     val barPresets = if (unit == WeightUnit.KG) listOf(20.0, 15.0, 10.0) else listOf(45.0, 35.0, 15.0)
     val activeBar = if (unit == WeightUnit.KG) state.preferences.barWeightKg else state.preferences.barWeightLb
@@ -209,11 +192,11 @@ private fun BarCollarAndRestCard(
 
     Column(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
-                .padding(14.dp),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
+            .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text("BAR & COLLARS", style = MaterialTheme.typography.titleMedium)
@@ -258,21 +241,18 @@ private fun BarCollarAndRestCard(
 }
 
 @Composable
-private fun ProWarmUpAndInventorySection(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun ProWarmUpAndInventorySection(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
     val unit = state.preferences.weightUnit
     val borderColor = if (state.isPro) PlateGold else MaterialTheme.colorScheme.outline
 
     Column(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.dp, borderColor, RoundedCornerShape(14.dp))
-                .padding(14.dp)
-                .testTag("pro_warmup_section"),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, borderColor, RoundedCornerShape(14.dp))
+            .padding(14.dp)
+            .testTag("pro_warmup_section"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(
@@ -292,17 +272,17 @@ private fun ProWarmUpAndInventorySection(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onTertiary,
                 modifier =
-                    Modifier
-                        .background(PlateGold, RoundedCornerShape(6.dp))
-                        .padding(horizontal = 6.dp, vertical = 3.dp),
+                Modifier
+                    .background(PlateGold, RoundedCornerShape(6.dp))
+                    .padding(horizontal = 6.dp, vertical = 3.dp),
             )
         }
 
         if (!state.isPro) {
             Text(
                 text =
-                    "Auto-compute 40/60/75/85% warm-up sets with exact plate loading and customize " +
-                        "your home gym's plate pair inventory.",
+                "Auto-compute 40/60/75/85% warm-up sets with exact plate loading and customize " +
+                    "your home gym's plate pair inventory.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -318,10 +298,7 @@ private fun ProWarmUpAndInventorySection(
 }
 
 @Composable
-private fun WarmUpStepRow(
-    step: WarmUpStep,
-    unit: WeightUnit,
-) {
+private fun WarmUpStepRow(step: WarmUpStep, unit: WeightUnit) {
     val plateText =
         if (step.solution.perSidePlates.isEmpty()) {
             "Empty bar"
@@ -332,10 +309,10 @@ private fun WarmUpStepRow(
         }
     Row(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(8.dp))
-                .padding(horizontal = 10.dp, vertical = 8.dp),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(8.dp))
+            .padding(horizontal = 10.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -363,10 +340,7 @@ private fun WarmUpStepRow(
 }
 
 @Composable
-private fun CustomPlateInventoryList(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun CustomPlateInventoryList(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
     val unit = state.preferences.weightUnit
     Text("Custom Plate Pairs Available", style = MaterialTheme.typography.titleSmall)
     state.barbellConfig.inventory.forEach { spec ->

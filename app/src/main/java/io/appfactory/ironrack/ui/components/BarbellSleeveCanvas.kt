@@ -36,22 +36,19 @@ import io.appfactory.ironrack.ui.theme.TabularSmallStyle
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun BarbellSleeveVisualizer(
-    solution: PlateLoadSolution,
-    modifier: Modifier = Modifier,
-) {
+fun BarbellSleeveVisualizer(solution: PlateLoadSolution, modifier: Modifier = Modifier) {
     val shaftColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
     val sleeveColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
     val knurlColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
 
     Column(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
-                .padding(14.dp)
-                .testTag("barbell_sleeve_canvas"),
+        modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
+            .padding(14.dp)
+            .testTag("barbell_sleeve_canvas"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(
@@ -83,13 +80,13 @@ fun BarbellSleeveVisualizer(
 
         Canvas(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(132.dp)
-                    .semantics {
-                        contentDescription =
-                            "Barbell sleeve visualization loaded to ${solution.unit.format(solution.achievedWeight)}"
-                    },
+            Modifier
+                .fillMaxWidth()
+                .height(132.dp)
+                .semantics {
+                    contentDescription =
+                        "Barbell sleeve visualization loaded to ${solution.unit.format(solution.achievedWeight)}"
+                },
         ) {
             drawBarbellBase(shaftColor, sleeveColor, knurlColor)
             drawLoadedPlates(solution, shaftColor)
@@ -110,11 +107,7 @@ fun BarbellSleeveVisualizer(
     }
 }
 
-private fun DrawScope.drawBarbellBase(
-    shaftColor: Color,
-    sleeveColor: Color,
-    knurlColor: Color,
-) {
+private fun DrawScope.drawBarbellBase(shaftColor: Color, sleeveColor: Color, knurlColor: Color) {
     val midY = size.height / 2f
     val centerX = size.width / 2f
     val shaftHeight = 14.dp.toPx()
@@ -170,10 +163,7 @@ private fun DrawScope.drawBarbellBase(
     )
 }
 
-private fun DrawScope.drawLoadedPlates(
-    solution: PlateLoadSolution,
-    shaftColor: Color,
-) {
+private fun DrawScope.drawLoadedPlates(solution: PlateLoadSolution, shaftColor: Color) {
     val midY = size.height / 2f
     val centerX = size.width / 2f
     val shoulderHalfSpan = size.width * 0.16f
@@ -221,22 +211,13 @@ private fun DrawScope.drawLoadedPlates(
     }
 }
 
-private fun DrawScope.drawPlateRect(
-    x: Float,
-    y: Float,
-    w: Float,
-    h: Float,
-    fill: Color,
-) {
+private fun DrawScope.drawPlateRect(x: Float, y: Float, w: Float, h: Float, fill: Color) {
     drawRoundRect(fill, Offset(x, y), Size(w, h), CornerRadius(4f, 4f))
     drawRoundRect(Color.Black.copy(alpha = 0.35f), Offset(x, y), Size(w, h), CornerRadius(4f, 4f), style = Stroke(1.5f))
 }
 
 @Composable
-private fun PlateBadgePill(
-    spec: PlateSpec,
-    countPerSide: Int,
-) {
+private fun PlateBadgePill(spec: PlateSpec, countPerSide: Int) {
     val bg = Color(spec.colorHex)
     val isLight = spec.colorHex == 0xFFE5E7EB || spec.colorHex == 0xFFEAB308 || spec.colorHex == 0xFF9CA3AF
     val textColor = if (isLight) Color(0xFF131518) else Color.White
@@ -249,10 +230,10 @@ private fun PlateBadgePill(
 
     Box(
         modifier =
-            Modifier
-                .background(bg, RoundedCornerShape(6.dp))
-                .border(1.dp, Color.Black.copy(alpha = 0.25f), RoundedCornerShape(6.dp))
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+        Modifier
+            .background(bg, RoundedCornerShape(6.dp))
+            .border(1.dp, Color.Black.copy(alpha = 0.25f), RoundedCornerShape(6.dp))
+            .padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
         Text(
             text = label,

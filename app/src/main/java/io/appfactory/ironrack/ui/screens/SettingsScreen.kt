@@ -43,11 +43,7 @@ import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
 
 @Composable
-fun SettingsScreen(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun SettingsScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, modifier: Modifier = Modifier) {
     val activity = LocalContext.current as? Activity
 
     LazyColumn(
@@ -65,10 +61,7 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun TierPreviewSettingsCard(
-    isPro: Boolean,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun TierPreviewSettingsCard(isPro: Boolean, onAction: (IronRackAction) -> Unit) {
     SettingsCard(title = "TIER PREVIEW (ZERO-BILLING MODE)") {
         Text(
             text = "Test both Free Core and Pro features locally before Play Billing is enabled.",
@@ -93,10 +86,7 @@ private fun TierPreviewSettingsCard(
 }
 
 @Composable
-private fun TrainingPreferencesCard(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
     SettingsCard(title = "TRAINING PREFERENCES") {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             WeightUnit.entries.forEach { u ->
@@ -123,10 +113,7 @@ private fun TrainingPreferencesCard(
 }
 
 @Composable
-private fun AppearanceSettingsCard(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun AppearanceSettingsCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
     SettingsCard(title = "APPEARANCE") {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             AppThemeMode.entries.forEach { mode ->
@@ -157,10 +144,7 @@ private fun AppearanceSettingsCard(
 }
 
 @Composable
-private fun DataExportSettingsCard(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun DataExportSettingsCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
     var backupPassphrase by rememberSaveable { mutableStateOf("") }
 
     SettingsCard(title = "OFFLINE EXPORT & ENCRYPTED BACKUP") {
@@ -250,17 +234,14 @@ private fun AccountAndDistributionCard(
 }
 
 @Composable
-private fun SettingsCard(
-    title: String,
-    content: @Composable () -> Unit,
-) {
+private fun SettingsCard(title: String, content: @Composable () -> Unit) {
     Column(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
-                .padding(14.dp),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
+            .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(

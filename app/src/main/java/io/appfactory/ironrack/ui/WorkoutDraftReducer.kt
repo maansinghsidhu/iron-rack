@@ -11,10 +11,7 @@ import java.util.UUID
  * Pure reducer for in-progress workout drafts, keeping [IronRackViewModel] concise and testable.
  */
 object WorkoutDraftReducer {
-    fun startEmpty(
-        title: String,
-        exercises: List<Exercise>,
-    ): ActiveWorkoutDraft {
+    fun startEmpty(title: String, exercises: List<Exercise>): ActiveWorkoutDraft {
         val now = System.currentTimeMillis()
         val sessionId = "workout_${UUID.randomUUID()}"
         val defaultEx = exercises.firstOrNull { it.id == "barbell_bench_press" }
@@ -39,10 +36,7 @@ object WorkoutDraftReducer {
         return ActiveWorkoutDraft(sessionId, title, null, now, sets = starterSet)
     }
 
-    fun startRoutine(
-        routine: RoutineTemplate,
-        exercises: List<Exercise>,
-    ): ActiveWorkoutDraft {
+    fun startRoutine(routine: RoutineTemplate, exercises: List<Exercise>): ActiveWorkoutDraft {
         val now = System.currentTimeMillis()
         val sessionId = "workout_${UUID.randomUUID()}"
         val byId = exercises.associateBy { it.id }
@@ -67,10 +61,7 @@ object WorkoutDraftReducer {
         return ActiveWorkoutDraft(sessionId, routine.name, routine.id, now, sets = generatedSets)
     }
 
-    fun addExercise(
-        draft: ActiveWorkoutDraft,
-        exercise: Exercise,
-    ): ActiveWorkoutDraft {
+    fun addExercise(draft: ActiveWorkoutDraft, exercise: Exercise): ActiveWorkoutDraft {
         val nextNum = draft.sets.count { it.exerciseId == exercise.id } + 1
         val newSet =
             WorkoutSet(
@@ -88,11 +79,7 @@ object WorkoutDraftReducer {
         return draft.copy(sets = draft.sets + newSet)
     }
 
-    fun addSet(
-        draft: ActiveWorkoutDraft,
-        exerciseId: String,
-        exerciseName: String,
-    ): ActiveWorkoutDraft {
+    fun addSet(draft: ActiveWorkoutDraft, exerciseId: String, exerciseName: String): ActiveWorkoutDraft {
         val existing = draft.sets.filter { it.exerciseId == exerciseId }
         val last = existing.lastOrNull()
         val newSet =
@@ -113,11 +100,7 @@ object WorkoutDraftReducer {
         return draft.copy(sets = draft.sets + newSet)
     }
 
-    fun updateSet(
-        draft: ActiveWorkoutDraft,
-        action: IronRackAction.UpdateSet,
-        unit: WeightUnit,
-    ): ActiveWorkoutDraft {
+    fun updateSet(draft: ActiveWorkoutDraft, action: IronRackAction.UpdateSet, unit: WeightUnit): ActiveWorkoutDraft {
         val kg = unit.toKg(action.weightInUnit.coerceAtLeast(0.0))
         val updated =
             draft.sets.map { set ->
@@ -136,10 +119,7 @@ object WorkoutDraftReducer {
         return draft.copy(sets = updated)
     }
 
-    fun toggleSetCompleted(
-        draft: ActiveWorkoutDraft,
-        setId: String,
-    ): Pair<ActiveWorkoutDraft, String?> {
+    fun toggleSetCompleted(draft: ActiveWorkoutDraft, setId: String): Pair<ActiveWorkoutDraft, String?> {
         var newlyCompletedName: String? = null
         val updated =
             draft.sets.map { set ->

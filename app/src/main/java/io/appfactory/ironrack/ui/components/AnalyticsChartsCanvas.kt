@@ -49,12 +49,12 @@ fun ExerciseProgressChartCard(
 
     Column(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
-                .padding(14.dp)
-                .testTag("exercise_progress_chart"),
+        modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
+            .padding(14.dp)
+            .testTag("exercise_progress_chart"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(
@@ -94,12 +94,7 @@ fun ExerciseProgressChartCard(
     }
 }
 
-private fun DrawScope.drawProgressSeries(
-    values: List<Float>,
-    lineColor: Color,
-    gridColor: Color,
-    pointColor: Color,
-) {
+private fun DrawScope.drawProgressSeries(values: List<Float>, lineColor: Color, gridColor: Color, pointColor: Color) {
     val minVal = (values.minOrNull() ?: 0f) * 0.9f
     val maxVal = ((values.maxOrNull() ?: 100f) * 1.05f).coerceAtLeast(minVal + 5f)
     val span = maxVal - minVal
@@ -140,20 +135,17 @@ private fun DrawScope.drawProgressSeries(
 }
 
 @Composable
-fun VolumeSymmetryHeatmapCard(
-    report: SymmetryReport,
-    modifier: Modifier = Modifier,
-) {
+fun VolumeSymmetryHeatmapCard(report: SymmetryReport, modifier: Modifier = Modifier) {
     val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
 
     Column(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
-                .padding(14.dp)
-                .testTag("volume_symmetry_heatmap"),
+        modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
+            .padding(14.dp)
+            .testTag("volume_symmetry_heatmap"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(
@@ -191,10 +183,7 @@ fun VolumeSymmetryHeatmapCard(
 }
 
 @Composable
-private fun SymmetryMetricRow(
-    metric: MuscleVolumeMetric,
-    trackColor: Color,
-) {
+private fun SymmetryMetricRow(metric: MuscleVolumeMetric, trackColor: Color) {
     val barColor =
         when (metric.zone) {
             VolumeZone.BELOW_MEV -> PlateCobalt

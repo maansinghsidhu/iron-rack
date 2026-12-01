@@ -4,12 +4,7 @@ import io.appfactory.ironrack.domain.model.OneRepMaxFormula
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-data class OneRepMaxEstimate(
-    val epley: Double,
-    val brzycki: Double,
-    val lombardi: Double,
-    val average: Double,
-)
+data class OneRepMaxEstimate(val epley: Double, val brzycki: Double, val lombardi: Double, val average: Double)
 
 /**
  * Pure-Kotlin 1RM estimator supporting Epley, Brzycki, and Lombardi formulas
@@ -18,11 +13,7 @@ data class OneRepMaxEstimate(
 object OneRepMaxEngine {
     private const val MAX_BRZYCKI_REPS = 36
 
-    fun estimate(
-        weight: Double,
-        reps: Int,
-        formula: OneRepMaxFormula = OneRepMaxFormula.EPLEY,
-    ): Double {
+    fun estimate(weight: Double, reps: Int, formula: OneRepMaxFormula = OneRepMaxFormula.EPLEY): Double {
         val raw =
             when {
                 !weight.isFinite() || weight <= 0.0 || reps <= 0 -> 0.0
@@ -37,10 +28,7 @@ object OneRepMaxEngine {
         return roundOneDecimal(raw)
     }
 
-    fun estimateAll(
-        weight: Double,
-        reps: Int,
-    ): OneRepMaxEstimate {
+    fun estimateAll(weight: Double, reps: Int): OneRepMaxEstimate {
         val epley = estimate(weight, reps, OneRepMaxFormula.EPLEY)
         val brzycki = estimate(weight, reps, OneRepMaxFormula.BRZYCKI)
         val lombardi = estimate(weight, reps, OneRepMaxFormula.LOMBARDI)
@@ -53,10 +41,7 @@ object OneRepMaxEngine {
         )
     }
 
-    fun workingWeightForPercent(
-        oneRm: Double,
-        percent: Int,
-    ): Double {
+    fun workingWeightForPercent(oneRm: Double, percent: Int): Double {
         if (!oneRm.isFinite() || oneRm <= 0.0 || percent <= 0) return 0.0
         return roundOneDecimal(oneRm * (percent / 100.0))
     }

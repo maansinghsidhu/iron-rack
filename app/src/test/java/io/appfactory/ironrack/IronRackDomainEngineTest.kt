@@ -201,11 +201,11 @@ class IronRackDomainEngineTest {
                 title = "Recent Squat",
                 startedAtEpochMs = now - 2L * dayMs,
                 sets =
-                    listOf(
-                        makeSet("rw", "recent", "barbell_back_squat", 60.0, 5, 5.0, SetType.WARMUP),
-                        makeSet("r1", "recent", "barbell_back_squat", 110.0, 5, 8.5),
-                        makeSet("r2", "recent", "barbell_bench_press", 80.0, 8, 8.0),
-                    ),
+                listOf(
+                    makeSet("rw", "recent", "barbell_back_squat", 60.0, 5, 5.0, SetType.WARMUP),
+                    makeSet("r1", "recent", "barbell_back_squat", 110.0, 5, 8.5),
+                    makeSet("r2", "recent", "barbell_bench_press", 80.0, 8, 8.0),
+                ),
             )
 
         val history =
@@ -271,9 +271,9 @@ class IronRackDomainEngineTest {
                 title = "Full Body",
                 startedAtEpochMs = now - 86_400_000L,
                 sets =
-                    (1..6).map { makeSet("b$it", "sym_1", "barbell_bench_press", 80.0, 8, 8.0) } +
-                        (1..6).map { makeSet("r$it", "sym_1", "barbell_row", 80.0, 8, 8.0) } +
-                        (1..5).map { makeSet("q$it", "sym_1", "barbell_back_squat", 110.0, 5, 8.0) },
+                (1..6).map { makeSet("b$it", "sym_1", "barbell_bench_press", 80.0, 8, 8.0) } +
+                    (1..6).map { makeSet("r$it", "sym_1", "barbell_row", 80.0, 8, 8.0) } +
+                    (1..5).map { makeSet("q$it", "sym_1", "barbell_back_squat", 110.0, 5, 8.0) },
             )
         val report =
             ProgressiveOverloadEngine.computeWeeklySymmetry(
@@ -295,25 +295,25 @@ class IronRackDomainEngineTest {
             IronRackBackupPayload(
                 exportedAtEpochMs = now,
                 customExercises =
-                    listOf(
-                        Exercise(
-                            id = "custom_1",
-                            name = "Belt Squat",
-                            primaryMuscle = MuscleGroup.QUADS,
-                            equipment = EquipmentType.MACHINE,
-                            isCustom = true,
-                        ),
+                listOf(
+                    Exercise(
+                        id = "custom_1",
+                        name = "Belt Squat",
+                        primaryMuscle = MuscleGroup.QUADS,
+                        equipment = EquipmentType.MACHINE,
+                        isCustom = true,
                     ),
+                ),
                 customRoutines =
-                    listOf(
-                        RoutineTemplate(
-                            id = "custom_routine_1",
-                            name = "Weekend Pump",
-                            programGroup = "Custom",
-                            description = "Upper pump",
-                            exerciseIds = listOf("barbell_bench_press"),
-                        ),
+                listOf(
+                    RoutineTemplate(
+                        id = "custom_routine_1",
+                        name = "Weekend Pump",
+                        programGroup = "Custom",
+                        description = "Upper pump",
+                        exerciseIds = listOf("barbell_bench_press"),
                     ),
+                ),
                 sessions = StarterPrograms.buildSampleSessions(now),
                 activeMesocycle = StarterPrograms.defaultMesocycle(now),
             )
@@ -336,27 +336,27 @@ class IronRackDomainEngineTest {
                 startedAtEpochMs = now,
                 completedAtEpochMs = now,
                 sets =
-                    listOf(
-                        makeSet(
-                            id = "s1",
-                            sessionId = "csv_sess_1",
-                            exerciseId = "barbell_bench_press",
-                            weightKg = 100.0,
-                            reps = 5,
-                            rpe = 8.5,
-                            isPr = true,
-                            exerciseName = "Barbell Bench Press",
-                        ),
-                        makeSet(
-                            id = "s2",
-                            sessionId = "csv_sess_1",
-                            exerciseId = "overhead_press",
-                            weightKg = 60.0,
-                            reps = 8,
-                            rpe = 8.0,
-                            exerciseName = "Barbell Overhead Press",
-                        ),
+                listOf(
+                    makeSet(
+                        id = "s1",
+                        sessionId = "csv_sess_1",
+                        exerciseId = "barbell_bench_press",
+                        weightKg = 100.0,
+                        reps = 5,
+                        rpe = 8.5,
+                        isPr = true,
+                        exerciseName = "Barbell Bench Press",
                     ),
+                    makeSet(
+                        id = "s2",
+                        sessionId = "csv_sess_1",
+                        exerciseId = "overhead_press",
+                        weightKg = 60.0,
+                        reps = 8,
+                        rpe = 8.0,
+                        exerciseName = "Barbell Overhead Press",
+                    ),
+                ),
             )
 
         val csv = WorkoutExportCodec.exportCsv(listOf(session))
@@ -413,10 +413,10 @@ class IronRackDomainEngineTest {
                     title = "Heavy Block $idx",
                     startedAtEpochMs = now - idx * 86_400_000L,
                     sets =
-                        listOf(
-                            makeSet("h_${idx}_1", "heavy_$idx", "barbell_back_squat", 140.0, 5, 9.5),
-                            makeSet("h_${idx}_2", "heavy_$idx", "barbell_bench_press", 105.0, 5, 9.5),
-                        ),
+                    listOf(
+                        makeSet("h_${idx}_1", "heavy_$idx", "barbell_back_squat", 140.0, 5, 9.5),
+                        makeSet("h_${idx}_2", "heavy_$idx", "barbell_bench_press", 105.0, 5, 9.5),
+                    ),
                 )
             }
         val highRpeRec =
@@ -459,19 +459,18 @@ class IronRackDomainEngineTest {
         setType: SetType = SetType.WORKING,
         isPr: Boolean = false,
         exerciseName: String = exerciseId,
-    ): WorkoutSet =
-        WorkoutSet(
-            id = id,
-            sessionId = sessionId,
-            exerciseId = exerciseId,
-            exerciseName = exerciseName,
-            setNumber = 1,
-            weightKg = weightKg,
-            reps = reps,
-            rpe = rpe,
-            setType = setType,
-            completed = true,
-            isPr = isPr,
-            completedAtEpochMs = 1_700_000_000_000L,
-        )
+    ): WorkoutSet = WorkoutSet(
+        id = id,
+        sessionId = sessionId,
+        exerciseId = exerciseId,
+        exerciseName = exerciseName,
+        setNumber = 1,
+        weightKg = weightKg,
+        reps = reps,
+        rpe = rpe,
+        setType = setType,
+        completed = true,
+        isPr = isPr,
+        completedAtEpochMs = 1_700_000_000_000L,
+    )
 }

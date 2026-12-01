@@ -61,47 +61,39 @@ object HeuristicMesocycleCoachEngine {
         )
     }
 
-    private fun baselineRecommendation(
-        sourceLabel: String,
-        nowEpochMs: Long,
-    ): AiCoachRecommendation =
+    private fun baselineRecommendation(sourceLabel: String, nowEpochMs: Long): AiCoachRecommendation =
         AiCoachRecommendation(
             headline = "Baseline Calibration Week",
             summary =
-                "Log 2–3 sessions with RPE tags so IronRack can detect progressive overload trends, " +
-                    "plateaus, and optimal deload timing.",
+            "Log 2–3 sessions with RPE tags so IronRack can detect progressive overload trends, " +
+                "plateaus, and optimal deload timing.",
             sourceLabel = sourceLabel,
             isCloudGemini = false,
             deloadRecommended = false,
             fatigueScore = 15,
             progressionTargets =
-                listOf(
-                    ProgressionSuggestion(
-                        exerciseName = "Barbell Back Squat",
-                        currentTopSet = "Baseline",
-                        recommendedNext = "3×5 @ RPE 7.5",
-                        rationale = "Establish clean bar speed before adding weekly load.",
-                    ),
-                    ProgressionSuggestion(
-                        exerciseName = "Barbell Bench Press",
-                        currentTopSet = "Baseline",
-                        recommendedNext = "3×6 @ RPE 7.5",
-                        rationale = "Leave 2–3 reps in reserve for Week 1 accumulation.",
-                    ),
+            listOf(
+                ProgressionSuggestion(
+                    exerciseName = "Barbell Back Squat",
+                    currentTopSet = "Baseline",
+                    recommendedNext = "3×5 @ RPE 7.5",
+                    rationale = "Establish clean bar speed before adding weekly load.",
                 ),
+                ProgressionSuggestion(
+                    exerciseName = "Barbell Bench Press",
+                    currentTopSet = "Baseline",
+                    recommendedNext = "3×6 @ RPE 7.5",
+                    rationale = "Leave 2–3 reps in reserve for Week 1 accumulation.",
+                ),
+            ),
             generatedAtEpochMs = nowEpochMs,
         )
 
-    private fun buildHeadline(
-        deloadRecommended: Boolean,
-        fatigueScore: Int,
-        avgRpe: Double,
-    ): String =
-        when {
-            deloadRecommended -> "Deload Recommended (Fatigue $fatigueScore/100)"
-            avgRpe <= 7.5 -> "Green Light: Aggressive Overload"
-            else -> "Steady Linear Progression"
-        }
+    private fun buildHeadline(deloadRecommended: Boolean, fatigueScore: Int, avgRpe: Double): String = when {
+        deloadRecommended -> "Deload Recommended (Fatigue $fatigueScore/100)"
+        avgRpe <= 7.5 -> "Green Light: Aggressive Overload"
+        else -> "Steady Linear Progression"
+    }
 
     private fun buildSummary(
         deloadRecommended: Boolean,

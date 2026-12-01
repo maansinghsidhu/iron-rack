@@ -34,9 +34,7 @@ private val KEY_ONBOARDING_DISMISSED = booleanPreferencesKey("onboarding_dismiss
 private val KEY_KG_INVENTORY = stringPreferencesKey("kg_plate_inventory")
 private val KEY_LB_INVENTORY = stringPreferencesKey("lb_plate_inventory")
 
-enum class AppThemeMode(
-    val label: String,
-) {
+enum class AppThemeMode(val label: String) {
     SYSTEM("System"),
     DARK("Forged Dark"),
     LIGHT("Chalk Light"),
@@ -56,9 +54,7 @@ data class IronRackPreferences(
     val customLbInventory: List<PlateSpec> = BarbellPlateEngine.standardLbInventory(),
 )
 
-class IronRackPreferencesRepository(
-    private val dataStore: DataStore<Preferences>,
-) {
+class IronRackPreferencesRepository(private val dataStore: DataStore<Preferences>) {
     constructor(context: Context) : this(context.applicationContext.ironRackPrefsDataStore)
 
     val preferences: Flow<IronRackPreferences> =
@@ -78,10 +74,7 @@ class IronRackPreferencesRepository(
         dataStore.edit { it[KEY_DEFAULT_REST] = seconds.coerceIn(15, 600) }
     }
 
-    suspend fun setBarWeight(
-        unit: WeightUnit,
-        weight: Double,
-    ) {
+    suspend fun setBarWeight(unit: WeightUnit, weight: Double) {
         dataStore.edit {
             if (unit == WeightUnit.KG) {
                 it[KEY_BAR_KG] = weight.coerceIn(5.0, 40.0)
@@ -107,10 +100,7 @@ class IronRackPreferencesRepository(
         dataStore.edit { it[KEY_ONBOARDING_DISMISSED] = true }
     }
 
-    suspend fun saveCustomPlateInventory(
-        unit: WeightUnit,
-        inventory: List<PlateSpec>,
-    ) {
+    suspend fun saveCustomPlateInventory(unit: WeightUnit, inventory: List<PlateSpec>) {
         val encoded = prefsJson.encodeToString(inventory)
         dataStore.edit {
             if (unit == WeightUnit.KG) {

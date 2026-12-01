@@ -55,10 +55,7 @@ class RestTimerController(
 
     private var timerJob: Job? = null
 
-    fun start(
-        seconds: Int,
-        label: String = "Rest Timer",
-    ) {
+    fun start(seconds: Int, label: String = "Rest Timer") {
         val clamped = seconds.coerceIn(10, 600)
         timerJob?.cancel()
         _state.value =
@@ -121,13 +118,12 @@ class RestTimerController(
         }
     }
 
-    private fun canPostNotifications(): Boolean =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-                PackageManager.PERMISSION_GRANTED
-        } else {
-            true
-        }
+    private fun canPostNotifications(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+    } else {
+        true
+    }
 
     private fun postNotification(timerState: RestTimerState) {
         if (!canPostNotifications()) return
@@ -207,10 +203,7 @@ class RestTimerController(
 }
 
 class RestTimerActionReceiver : BroadcastReceiver() {
-    override fun onReceive(
-        context: Context,
-        intent: Intent?,
-    ) {
+    override fun onReceive(context: Context, intent: Intent?) {
         val app = context.applicationContext as? IronRackApplication ?: return
         when (intent?.action) {
             RestTimerController.ACTION_ADD_30 -> app.container.restTimerController.addSeconds(30)

@@ -88,137 +88,127 @@ data class MesocyclePlanEntity(
     val startedAtEpochMs: Long,
 )
 
-fun CustomExerciseEntity.toDomain(): Exercise =
-    Exercise(
-        id = id,
-        name = name,
-        primaryMuscle = runCatching { MuscleGroup.valueOf(primaryMuscle) }.getOrDefault(MuscleGroup.CHEST),
-        secondaryMuscles =
-            secondaryMusclesCsv
-                .split(",")
-                .filter { it.isNotBlank() }
-                .mapNotNull { runCatching { MuscleGroup.valueOf(it) }.getOrNull() },
-        equipment = runCatching { EquipmentType.valueOf(equipment) }.getOrDefault(EquipmentType.BARBELL),
-        isCompound = isCompound,
-        isCustom = true,
-        cues = cues,
-    )
+fun CustomExerciseEntity.toDomain(): Exercise = Exercise(
+    id = id,
+    name = name,
+    primaryMuscle = runCatching { MuscleGroup.valueOf(primaryMuscle) }.getOrDefault(MuscleGroup.CHEST),
+    secondaryMuscles =
+    secondaryMusclesCsv
+        .split(",")
+        .filter { it.isNotBlank() }
+        .mapNotNull { runCatching { MuscleGroup.valueOf(it) }.getOrNull() },
+    equipment = runCatching { EquipmentType.valueOf(equipment) }.getOrDefault(EquipmentType.BARBELL),
+    isCompound = isCompound,
+    isCustom = true,
+    cues = cues,
+)
 
-fun Exercise.toEntity(): CustomExerciseEntity =
-    CustomExerciseEntity(
-        id = id,
-        name = name,
-        primaryMuscle = primaryMuscle.name,
-        secondaryMusclesCsv = secondaryMuscles.joinToString(",") { it.name },
-        equipment = equipment.name,
-        isCompound = isCompound,
-        cues = cues,
-    )
+fun Exercise.toEntity(): CustomExerciseEntity = CustomExerciseEntity(
+    id = id,
+    name = name,
+    primaryMuscle = primaryMuscle.name,
+    secondaryMusclesCsv = secondaryMuscles.joinToString(",") { it.name },
+    equipment = equipment.name,
+    isCompound = isCompound,
+    cues = cues,
+)
 
-fun CustomRoutineEntity.toDomain(): RoutineTemplate =
-    RoutineTemplate(
-        id = id,
-        name = name,
-        programGroup = programGroup,
-        description = description,
-        exerciseIds = exerciseIdsCsv.split(",").filter { it.isNotBlank() },
-        defaultSets = defaultSets,
-        defaultReps = defaultReps,
-        restSeconds = restSeconds,
-        isBuiltIn = false,
-    )
+fun CustomRoutineEntity.toDomain(): RoutineTemplate = RoutineTemplate(
+    id = id,
+    name = name,
+    programGroup = programGroup,
+    description = description,
+    exerciseIds = exerciseIdsCsv.split(",").filter { it.isNotBlank() },
+    defaultSets = defaultSets,
+    defaultReps = defaultReps,
+    restSeconds = restSeconds,
+    isBuiltIn = false,
+)
 
-fun RoutineTemplate.toEntity(): CustomRoutineEntity =
-    CustomRoutineEntity(
-        id = id,
-        name = name,
-        programGroup = programGroup,
-        description = description,
-        exerciseIdsCsv = exerciseIds.joinToString(","),
-        defaultSets = defaultSets,
-        defaultReps = defaultReps,
-        restSeconds = restSeconds,
-    )
+fun RoutineTemplate.toEntity(): CustomRoutineEntity = CustomRoutineEntity(
+    id = id,
+    name = name,
+    programGroup = programGroup,
+    description = description,
+    exerciseIdsCsv = exerciseIds.joinToString(","),
+    defaultSets = defaultSets,
+    defaultReps = defaultReps,
+    restSeconds = restSeconds,
+)
 
-fun WorkoutSetEntity.toDomain(): WorkoutSet =
-    WorkoutSet(
-        id = id,
-        sessionId = sessionId,
-        exerciseId = exerciseId,
-        exerciseName = exerciseName,
-        setNumber = setNumber,
-        weightKg = weightKg,
-        reps = reps,
-        rpe = rpe,
-        setType = runCatching { SetType.valueOf(setType) }.getOrDefault(SetType.WORKING),
-        supersetGroup = supersetGroup,
-        completed = completed,
-        isPr = isPr,
-        completedAtEpochMs = completedAtEpochMs,
-    )
+fun WorkoutSetEntity.toDomain(): WorkoutSet = WorkoutSet(
+    id = id,
+    sessionId = sessionId,
+    exerciseId = exerciseId,
+    exerciseName = exerciseName,
+    setNumber = setNumber,
+    weightKg = weightKg,
+    reps = reps,
+    rpe = rpe,
+    setType = runCatching { SetType.valueOf(setType) }.getOrDefault(SetType.WORKING),
+    supersetGroup = supersetGroup,
+    completed = completed,
+    isPr = isPr,
+    completedAtEpochMs = completedAtEpochMs,
+)
 
-fun WorkoutSet.toEntity(): WorkoutSetEntity =
-    WorkoutSetEntity(
-        id = id,
-        sessionId = sessionId,
-        exerciseId = exerciseId,
-        exerciseName = exerciseName,
-        setNumber = setNumber,
-        weightKg = weightKg,
-        reps = reps,
-        rpe = rpe,
-        setType = setType.name,
-        supersetGroup = supersetGroup,
-        completed = completed,
-        isPr = isPr,
-        completedAtEpochMs = completedAtEpochMs,
-    )
+fun WorkoutSet.toEntity(): WorkoutSetEntity = WorkoutSetEntity(
+    id = id,
+    sessionId = sessionId,
+    exerciseId = exerciseId,
+    exerciseName = exerciseName,
+    setNumber = setNumber,
+    weightKg = weightKg,
+    reps = reps,
+    rpe = rpe,
+    setType = setType.name,
+    supersetGroup = supersetGroup,
+    completed = completed,
+    isPr = isPr,
+    completedAtEpochMs = completedAtEpochMs,
+)
 
-fun WorkoutSessionEntity.toDomain(sets: List<WorkoutSet>): WorkoutSession =
-    WorkoutSession(
-        id = id,
-        title = title,
-        routineId = routineId,
-        startedAtEpochMs = startedAtEpochMs,
-        completedAtEpochMs = completedAtEpochMs,
-        notes = notes,
-        sets = sets.sortedBy { it.setNumber },
-    )
+fun WorkoutSessionEntity.toDomain(sets: List<WorkoutSet>): WorkoutSession = WorkoutSession(
+    id = id,
+    title = title,
+    routineId = routineId,
+    startedAtEpochMs = startedAtEpochMs,
+    completedAtEpochMs = completedAtEpochMs,
+    notes = notes,
+    sets = sets.sortedBy { it.setNumber },
+)
 
-fun WorkoutSession.toEntity(): WorkoutSessionEntity =
-    WorkoutSessionEntity(
-        id = id,
-        title = title,
-        routineId = routineId,
-        startedAtEpochMs = startedAtEpochMs,
-        completedAtEpochMs = completedAtEpochMs,
-        notes = notes,
-    )
+fun WorkoutSession.toEntity(): WorkoutSessionEntity = WorkoutSessionEntity(
+    id = id,
+    title = title,
+    routineId = routineId,
+    startedAtEpochMs = startedAtEpochMs,
+    completedAtEpochMs = completedAtEpochMs,
+    notes = notes,
+)
 
-fun MesocyclePlanEntity.toDomain(): MesocyclePlan =
-    MesocyclePlan(
-        id = id,
-        name = name,
-        focusGoal = focusGoal,
-        weeksCount = weeksCount,
-        currentWeek = currentWeek,
-        progressionIncrementKg = progressionIncrementKg,
-        deloadWeekNumber = deloadWeekNumber,
-        targetRpeStart = targetRpeStart,
-        targetRpeEnd = targetRpeEnd,
-        startedAtEpochMs = startedAtEpochMs,
-    )
+fun MesocyclePlanEntity.toDomain(): MesocyclePlan = MesocyclePlan(
+    id = id,
+    name = name,
+    focusGoal = focusGoal,
+    weeksCount = weeksCount,
+    currentWeek = currentWeek,
+    progressionIncrementKg = progressionIncrementKg,
+    deloadWeekNumber = deloadWeekNumber,
+    targetRpeStart = targetRpeStart,
+    targetRpeEnd = targetRpeEnd,
+    startedAtEpochMs = startedAtEpochMs,
+)
 
-fun MesocyclePlan.toEntity(): MesocyclePlanEntity =
-    MesocyclePlanEntity(
-        id = id,
-        name = name,
-        focusGoal = focusGoal,
-        weeksCount = weeksCount,
-        currentWeek = currentWeek,
-        progressionIncrementKg = progressionIncrementKg,
-        deloadWeekNumber = deloadWeekNumber,
-        targetRpeStart = targetRpeStart,
-        targetRpeEnd = targetRpeEnd,
-        startedAtEpochMs = startedAtEpochMs,
-    )
+fun MesocyclePlan.toEntity(): MesocyclePlanEntity = MesocyclePlanEntity(
+    id = id,
+    name = name,
+    focusGoal = focusGoal,
+    weeksCount = weeksCount,
+    currentWeek = currentWeek,
+    progressionIncrementKg = progressionIncrementKg,
+    deloadWeekNumber = deloadWeekNumber,
+    targetRpeStart = targetRpeStart,
+    targetRpeEnd = targetRpeEnd,
+    startedAtEpochMs = startedAtEpochMs,
+)

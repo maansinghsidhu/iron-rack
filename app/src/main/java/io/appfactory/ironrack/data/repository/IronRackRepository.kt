@@ -19,9 +19,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import java.util.UUID
 
-class IronRackRepository(
-    internal val database: IronRackDatabase,
-) {
+class IronRackRepository(internal val database: IronRackDatabase) {
     val allExercises: Flow<List<Exercise>> =
         database.customExerciseDao().observeAll().map { customEntities ->
             ExerciseCatalog.builtInExercises + customEntities.map { it.toDomain() }
@@ -152,10 +150,7 @@ suspend fun IronRackRepository.exportEncryptedBackup(passphrase: String): Result
     return EncryptedBackupEngine.encrypt(json, passphrase)
 }
 
-suspend fun IronRackRepository.importEncryptedBackup(
-    blob: String,
-    passphrase: String,
-): Result<Int> =
+suspend fun IronRackRepository.importEncryptedBackup(blob: String, passphrase: String): Result<Int> =
     EncryptedBackupEngine.decrypt(blob, passphrase).fold(
         onSuccess = { json -> importJsonBackup(json) },
         onFailure = { Result.failure(it) },

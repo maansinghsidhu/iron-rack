@@ -14,49 +14,43 @@ import kotlin.math.roundToInt
  * and Pro custom gym plate pair inventory.
  */
 object BarbellPlateEngine {
-    fun standardKgInventory(): List<PlateSpec> =
-        listOf(
-            PlateSpec(25.0, WeightUnit.KG, 0xFFDC2626, heightRatio = 1.00f, thicknessRatio = 1.00f, availablePairs = 4),
-            PlateSpec(20.0, WeightUnit.KG, 0xFF2563EB, heightRatio = 1.00f, thicknessRatio = 0.88f, availablePairs = 4),
-            PlateSpec(15.0, WeightUnit.KG, 0xFFEAB308, heightRatio = 0.90f, thicknessRatio = 0.80f, availablePairs = 2),
-            PlateSpec(10.0, WeightUnit.KG, 0xFF16A34A, heightRatio = 0.80f, thicknessRatio = 0.72f, availablePairs = 4),
-            PlateSpec(5.0, WeightUnit.KG, 0xFFE5E7EB, heightRatio = 0.64f, thicknessRatio = 0.62f, availablePairs = 4),
-            PlateSpec(2.5, WeightUnit.KG, 0xFF1F2937, heightRatio = 0.54f, thicknessRatio = 0.56f, availablePairs = 4),
-            PlateSpec(1.25, WeightUnit.KG, 0xFF9CA3AF, heightRatio = 0.45f, thicknessRatio = 0.48f, availablePairs = 4),
-        )
+    fun standardKgInventory(): List<PlateSpec> = listOf(
+        PlateSpec(25.0, WeightUnit.KG, 0xFFDC2626, heightRatio = 1.00f, thicknessRatio = 1.00f, availablePairs = 4),
+        PlateSpec(20.0, WeightUnit.KG, 0xFF2563EB, heightRatio = 1.00f, thicknessRatio = 0.88f, availablePairs = 4),
+        PlateSpec(15.0, WeightUnit.KG, 0xFFEAB308, heightRatio = 0.90f, thicknessRatio = 0.80f, availablePairs = 2),
+        PlateSpec(10.0, WeightUnit.KG, 0xFF16A34A, heightRatio = 0.80f, thicknessRatio = 0.72f, availablePairs = 4),
+        PlateSpec(5.0, WeightUnit.KG, 0xFFE5E7EB, heightRatio = 0.64f, thicknessRatio = 0.62f, availablePairs = 4),
+        PlateSpec(2.5, WeightUnit.KG, 0xFF1F2937, heightRatio = 0.54f, thicknessRatio = 0.56f, availablePairs = 4),
+        PlateSpec(1.25, WeightUnit.KG, 0xFF9CA3AF, heightRatio = 0.45f, thicknessRatio = 0.48f, availablePairs = 4),
+    )
 
-    fun standardLbInventory(): List<PlateSpec> =
-        listOf(
-            PlateSpec(45.0, WeightUnit.LB, 0xFF2563EB, heightRatio = 1.00f, thicknessRatio = 0.96f, availablePairs = 6),
-            PlateSpec(35.0, WeightUnit.LB, 0xFFEAB308, heightRatio = 0.90f, thicknessRatio = 0.84f, availablePairs = 2),
-            PlateSpec(25.0, WeightUnit.LB, 0xFF16A34A, heightRatio = 0.80f, thicknessRatio = 0.76f, availablePairs = 4),
-            PlateSpec(10.0, WeightUnit.LB, 0xFFE5E7EB, heightRatio = 0.64f, thicknessRatio = 0.64f, availablePairs = 4),
-            PlateSpec(5.0, WeightUnit.LB, 0xFF1F2937, heightRatio = 0.54f, thicknessRatio = 0.56f, availablePairs = 4),
-            PlateSpec(2.5, WeightUnit.LB, 0xFF9CA3AF, heightRatio = 0.45f, thicknessRatio = 0.48f, availablePairs = 4),
-        )
+    fun standardLbInventory(): List<PlateSpec> = listOf(
+        PlateSpec(45.0, WeightUnit.LB, 0xFF2563EB, heightRatio = 1.00f, thicknessRatio = 0.96f, availablePairs = 6),
+        PlateSpec(35.0, WeightUnit.LB, 0xFFEAB308, heightRatio = 0.90f, thicknessRatio = 0.84f, availablePairs = 2),
+        PlateSpec(25.0, WeightUnit.LB, 0xFF16A34A, heightRatio = 0.80f, thicknessRatio = 0.76f, availablePairs = 4),
+        PlateSpec(10.0, WeightUnit.LB, 0xFFE5E7EB, heightRatio = 0.64f, thicknessRatio = 0.64f, availablePairs = 4),
+        PlateSpec(5.0, WeightUnit.LB, 0xFF1F2937, heightRatio = 0.54f, thicknessRatio = 0.56f, availablePairs = 4),
+        PlateSpec(2.5, WeightUnit.LB, 0xFF9CA3AF, heightRatio = 0.45f, thicknessRatio = 0.48f, availablePairs = 4),
+    )
 
-    fun defaultConfig(unit: WeightUnit): BarbellConfig =
-        when (unit) {
-            WeightUnit.KG ->
-                BarbellConfig(
-                    barWeight = 20.0,
-                    collarWeightPerSide = 0.0,
-                    unit = WeightUnit.KG,
-                    inventory = standardKgInventory(),
-                )
-            WeightUnit.LB ->
-                BarbellConfig(
-                    barWeight = 45.0,
-                    collarWeightPerSide = 0.0,
-                    unit = WeightUnit.LB,
-                    inventory = standardLbInventory(),
-                )
-        }
+    fun defaultConfig(unit: WeightUnit): BarbellConfig = when (unit) {
+        WeightUnit.KG ->
+            BarbellConfig(
+                barWeight = 20.0,
+                collarWeightPerSide = 0.0,
+                unit = WeightUnit.KG,
+                inventory = standardKgInventory(),
+            )
+        WeightUnit.LB ->
+            BarbellConfig(
+                barWeight = 45.0,
+                collarWeightPerSide = 0.0,
+                unit = WeightUnit.LB,
+                inventory = standardLbInventory(),
+            )
+    }
 
-    fun calculateLoad(
-        targetWeight: Double,
-        config: BarbellConfig,
-    ): PlateLoadSolution {
+    fun calculateLoad(targetWeight: Double, config: BarbellConfig): PlateLoadSolution {
         val safeTarget = if (targetWeight.isFinite()) max(0.0, targetWeight) else config.barWeight
         val collarsTotal = max(0.0, config.collarWeightPerSide) * 2.0
         val baseWeight = max(0.0, config.barWeight) + collarsTotal
@@ -106,10 +100,7 @@ object BarbellPlateEngine {
      * Pro Warm-Up Ramp Generator: computes 40%, 60%, 75%, 85%, and 100% sets
      * with exact barbell plate loading solutions.
      */
-    fun generateWarmUpRamp(
-        workingWeight: Double,
-        config: BarbellConfig,
-    ): List<WarmUpStep> {
+    fun generateWarmUpRamp(workingWeight: Double, config: BarbellConfig): List<WarmUpStep> {
         val safeWorking = if (workingWeight.isFinite()) max(config.barWeight, workingWeight) else config.barWeight
         val stages =
             listOf(

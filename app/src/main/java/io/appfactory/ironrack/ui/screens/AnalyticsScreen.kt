@@ -41,11 +41,7 @@ import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
 
 @Composable
-fun AnalyticsScreen(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun AnalyticsScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, modifier: Modifier = Modifier) {
     val featuredExercises =
         listOf(
             "barbell_back_squat" to "Back Squat",
@@ -134,19 +130,19 @@ fun AnalyticsScreen(
 private fun ProAnalyticsLockedCard(onEnablePro: () -> Unit) {
     Column(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.dp, PlateGold, RoundedCornerShape(14.dp))
-                .padding(16.dp)
-                .testTag("pro_analytics_locked_card"),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, PlateGold, RoundedCornerShape(14.dp))
+            .padding(16.dp)
+            .testTag("pro_analytics_locked_card"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text("IRONRACK PRO ANALYTICS & AI COACH", style = MaterialTheme.typography.titleLarge, color = PlateGold)
         Text(
             text =
-                "Unlock Multi-Week Mesocycle & Deload Planner, Muscle-Group Weekly Symmetry " +
-                    "Heatmap, AI Mesocycle Coach, and Printable PDF Reports.",
+            "Unlock Multi-Week Mesocycle & Deload Planner, Muscle-Group Weekly Symmetry " +
+                "Heatmap, AI Mesocycle Coach, and Printable PDF Reports.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -168,12 +164,12 @@ private fun MesocyclePlannerCard(
 ) {
     Column(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.dp, PlateGold, RoundedCornerShape(14.dp))
-                .padding(14.dp)
-                .testTag("mesocycle_planner_card"),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, PlateGold, RoundedCornerShape(14.dp))
+            .padding(14.dp)
+            .testTag("mesocycle_planner_card"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(
@@ -201,9 +197,9 @@ private fun MesocyclePlannerCard(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onTertiary,
                 modifier =
-                    Modifier
-                        .background(PlateGold, RoundedCornerShape(6.dp))
-                        .padding(horizontal = 6.dp, vertical = 3.dp),
+                Modifier
+                    .background(PlateGold, RoundedCornerShape(6.dp))
+                    .padding(horizontal = 6.dp, vertical = 3.dp),
             )
         }
 
@@ -225,21 +221,18 @@ private fun MesocyclePlannerCard(
 }
 
 @Composable
-private fun MesocycleWeekRow(
-    target: MesocycleWeekTarget,
-    isCurrent: Boolean,
-) {
+private fun MesocycleWeekRow(target: MesocycleWeekTarget, isCurrent: Boolean) {
     val border = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
     val weekLabel =
         if (target.isDeload) "Week ${target.weekNumber} · DELOAD" else "Week ${target.weekNumber}"
 
     Column(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(8.dp))
-                .border(1.dp, border, RoundedCornerShape(8.dp))
-                .padding(10.dp),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(8.dp))
+            .border(1.dp, border, RoundedCornerShape(8.dp))
+            .padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -272,19 +265,19 @@ private fun AiMesocycleCoachCard(
 ) {
     Column(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.dp, MaterialTheme.colorScheme.secondary, RoundedCornerShape(14.dp))
-                .padding(14.dp)
-                .testTag("ai_coach_card"),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, MaterialTheme.colorScheme.secondary, RoundedCornerShape(14.dp))
+            .padding(14.dp)
+            .testTag("ai_coach_card"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text("AI MESOCYCLE & DELOAD COACH", style = MaterialTheme.typography.titleLarge)
         Text(
             text =
-                "Analyzes recent volume, RPE, and PR plateaus to recommend next-week " +
-                    "progressions and deload timing.",
+            "Analyzes recent volume, RPE, and PR plateaus to recommend next-week " +
+                "progressions and deload timing.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -304,11 +297,11 @@ private fun AiMesocycleCoachCard(
         if (recommendation != null) {
             Column(
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(10.dp))
-                        .padding(12.dp)
-                        .testTag("ai_coach_result"),
+                Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(10.dp))
+                    .padding(12.dp)
+                    .testTag("ai_coach_result"),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(

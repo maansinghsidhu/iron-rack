@@ -4,24 +4,20 @@ import kotlinx.serialization.Serializable
 import kotlin.math.roundToInt
 
 @Serializable
-enum class WeightUnit(
-    val shortLabel: String,
-) {
+enum class WeightUnit(val shortLabel: String) {
     KG("kg"),
     LB("lb"),
     ;
 
-    fun fromKg(kg: Double): Double =
-        when (this) {
-            KG -> kg
-            LB -> kg * LB_PER_KG
-        }
+    fun fromKg(kg: Double): Double = when (this) {
+        KG -> kg
+        LB -> kg * LB_PER_KG
+    }
 
-    fun toKg(value: Double): Double =
-        when (this) {
-            KG -> value
-            LB -> value / LB_PER_KG
-        }
+    fun toKg(value: Double): Double = when (this) {
+        KG -> value
+        LB -> value / LB_PER_KG
+    }
 
     fun format(valueInUnit: Double): String {
         val rounded = (valueInUnit * 100.0).roundToInt() / 100.0
@@ -59,9 +55,7 @@ enum class MuscleGroup(
 }
 
 @Serializable
-enum class EquipmentType(
-    val displayName: String,
-) {
+enum class EquipmentType(val displayName: String) {
     BARBELL("Barbell"),
     DUMBBELL("Dumbbell"),
     CABLE("Cable"),
@@ -73,9 +67,7 @@ enum class EquipmentType(
 }
 
 @Serializable
-enum class SetType(
-    val badge: String,
-) {
+enum class SetType(val badge: String) {
     WORKING("W"),
     WARMUP("WU"),
     DROP("D"),
@@ -84,9 +76,7 @@ enum class SetType(
 }
 
 @Serializable
-enum class OneRepMaxFormula(
-    val displayName: String,
-) {
+enum class OneRepMaxFormula(val displayName: String) {
     EPLEY("Epley"),
     BRZYCKI("Brzycki"),
     LOMBARDI("Lombardi"),
@@ -220,9 +210,7 @@ data class MesocycleWeekTarget(
 )
 
 @Serializable
-enum class VolumeZone(
-    val label: String,
-) {
+enum class VolumeZone(val label: String) {
     BELOW_MEV("Under MEV"),
     OPTIMAL("Optimal MAV"),
     HIGH_MRV("Near MRV"),

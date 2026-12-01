@@ -44,11 +44,7 @@ import io.appfactory.ironrack.ui.IronRackAction
 import io.appfactory.ironrack.ui.IronRackUiState
 
 @Composable
-fun LibraryScreen(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun LibraryScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, modifier: Modifier = Modifier) {
     var query by rememberSaveable { mutableStateOf("") }
     var selectedMuscleName by rememberSaveable { mutableStateOf<String?>(null) }
     var showAddExerciseDialog by rememberSaveable { mutableStateOf(false) }
@@ -154,10 +150,7 @@ private fun LibrarySearchHeader(
 }
 
 @Composable
-private fun MuscleFilterStrip(
-    selectedMuscle: MuscleGroup?,
-    onSelect: (MuscleGroup?) -> Unit,
-) {
+private fun MuscleFilterStrip(selectedMuscle: MuscleGroup?, onSelect: (MuscleGroup?) -> Unit) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         item {
             FilterChip(
@@ -177,11 +170,7 @@ private fun MuscleFilterStrip(
 }
 
 @Composable
-private fun ExerciseLibraryCard(
-    exercise: Exercise,
-    hasActiveWorkout: Boolean,
-    onAddToWorkout: () -> Unit,
-) {
+private fun ExerciseLibraryCard(exercise: Exercise, hasActiveWorkout: Boolean, onAddToWorkout: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         shape = RoundedCornerShape(12.dp),

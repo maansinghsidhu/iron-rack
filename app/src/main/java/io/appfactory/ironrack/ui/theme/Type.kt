@@ -61,100 +61,100 @@ val TabularSmallStyle =
 val IronRackTypography =
     Typography(
         displayLarge =
-            TextStyle(
-                fontFamily = BarlowCondensedFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 42.sp,
-                lineHeight = 46.sp,
-                letterSpacing = 0.2.sp,
-            ),
+        TextStyle(
+            fontFamily = BarlowCondensedFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 42.sp,
+            lineHeight = 46.sp,
+            letterSpacing = 0.2.sp,
+        ),
         displaySmall =
-            TextStyle(
-                fontFamily = BarlowCondensedFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 32.sp,
-                lineHeight = 36.sp,
-                letterSpacing = 0.2.sp,
-            ),
+        TextStyle(
+            fontFamily = BarlowCondensedFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 32.sp,
+            lineHeight = 36.sp,
+            letterSpacing = 0.2.sp,
+        ),
         headlineMedium =
-            TextStyle(
-                fontFamily = BarlowCondensedFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 26.sp,
-                lineHeight = 30.sp,
-                letterSpacing = 0.2.sp,
-            ),
+        TextStyle(
+            fontFamily = BarlowCondensedFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 26.sp,
+            lineHeight = 30.sp,
+            letterSpacing = 0.2.sp,
+        ),
         headlineSmall =
-            TextStyle(
-                fontFamily = BarlowCondensedFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 22.sp,
-                lineHeight = 26.sp,
-            ),
+        TextStyle(
+            fontFamily = BarlowCondensedFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 22.sp,
+            lineHeight = 26.sp,
+        ),
         titleLarge =
-            TextStyle(
-                fontFamily = BarlowCondensedFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
-                lineHeight = 24.sp,
-                letterSpacing = 0.2.sp,
-            ),
+        TextStyle(
+            fontFamily = BarlowCondensedFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 20.sp,
+            lineHeight = 24.sp,
+            letterSpacing = 0.2.sp,
+        ),
         titleMedium =
-            TextStyle(
-                fontFamily = IbmPlexSansFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 16.sp,
-                lineHeight = 22.sp,
-            ),
+        TextStyle(
+            fontFamily = IbmPlexSansFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
+        ),
         titleSmall =
-            TextStyle(
-                fontFamily = IbmPlexSansFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 14.sp,
-                lineHeight = 20.sp,
-            ),
+        TextStyle(
+            fontFamily = IbmPlexSansFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+        ),
         bodyLarge =
-            TextStyle(
-                fontFamily = IbmPlexSansFamily,
-                fontWeight = FontWeight.Normal,
-                fontSize = 15.sp,
-                lineHeight = 22.sp,
-            ),
+        TextStyle(
+            fontFamily = IbmPlexSansFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = 15.sp,
+            lineHeight = 22.sp,
+        ),
         bodyMedium =
-            TextStyle(
-                fontFamily = IbmPlexSansFamily,
-                fontWeight = FontWeight.Normal,
-                fontSize = 14.sp,
-                lineHeight = 20.sp,
-            ),
+        TextStyle(
+            fontFamily = IbmPlexSansFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+        ),
         bodySmall =
-            TextStyle(
-                fontFamily = IbmPlexSansFamily,
-                fontWeight = FontWeight.Normal,
-                fontSize = 12.sp,
-                lineHeight = 16.sp,
-            ),
+        TextStyle(
+            fontFamily = IbmPlexSansFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+        ),
         labelLarge =
-            TextStyle(
-                fontFamily = IbmPlexSansFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-            ),
+        TextStyle(
+            fontFamily = IbmPlexSansFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 13.sp,
+            lineHeight = 18.sp,
+        ),
         labelMedium =
-            TextStyle(
-                fontFamily = JetBrainsMonoFamily,
-                fontWeight = FontWeight.Medium,
-                fontSize = 11.sp,
-                lineHeight = 15.sp,
-                fontFeatureSettings = "tnum",
-            ),
+        TextStyle(
+            fontFamily = JetBrainsMonoFamily,
+            fontWeight = FontWeight.Medium,
+            fontSize = 11.sp,
+            lineHeight = 15.sp,
+            fontFeatureSettings = "tnum",
+        ),
         labelSmall =
-            TextStyle(
-                fontFamily = JetBrainsMonoFamily,
-                fontWeight = FontWeight.Normal,
-                fontSize = 10.sp,
-                lineHeight = 14.sp,
-                fontFeatureSettings = "tnum",
-            ),
+        TextStyle(
+            fontFamily = JetBrainsMonoFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = 10.sp,
+            lineHeight = 14.sp,
+            fontFeatureSettings = "tnum",
+        ),
     )

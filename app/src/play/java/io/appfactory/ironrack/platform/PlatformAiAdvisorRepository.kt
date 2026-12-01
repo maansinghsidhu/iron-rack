@@ -19,9 +19,7 @@ import kotlinx.coroutines.CancellationException
  * Compiles cleanly without `google-services.json` and falls back automatically to
  * [HeuristicMesocycleCoachEngine] when Firebase is not provisioned, offline, or under Robolectric.
  */
-class PlatformAiAdvisorRepository(
-    private val context: Context,
-) : AiAdvisorRepository {
+class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepository {
     private val isRobolectric: Boolean =
         Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
 

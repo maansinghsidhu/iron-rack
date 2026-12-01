@@ -18,12 +18,11 @@ class PlatformAiAdvisorRepository : AiAdvisorRepository {
         exercisesById: Map<String, Exercise>,
         mesocycle: MesocyclePlan?,
         unit: WeightUnit,
-    ): AiCoachRecommendation =
-        HeuristicMesocycleCoachEngine.analyze(
-            sessions = sessions,
-            exercisesById = exercisesById,
-            mesocycle = mesocycle,
-            unit = unit,
-            sourceLabel = "Offline Heuristic Coach (FOSS)",
-        )
+    ): AiCoachRecommendation = HeuristicMesocycleCoachEngine.analyze(
+        sessions = sessions,
+        exercisesById = exercisesById,
+        mesocycle = mesocycle,
+        unit = unit,
+        sourceLabel = "Offline Heuristic Coach (FOSS)",
+    )
 }

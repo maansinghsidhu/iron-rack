@@ -52,10 +52,7 @@ private data class WidgetGymSummary(
  * Jetpack Glance Home Screen Widget: "Next Workout & Weekly Tonnage".
  */
 class IronRackGlanceWidget : GlanceAppWidget() {
-    override suspend fun provideGlance(
-        context: Context,
-        id: GlanceId,
-    ) {
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
         val summary = loadSummary(context)
         provideContent {
             IronRackWidgetContent(context = context, summary = summary)
@@ -105,10 +102,7 @@ class IronRackGlanceWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun IronRackWidgetContent(
-    context: Context,
-    summary: WidgetGymSummary,
-) {
+private fun IronRackWidgetContent(context: Context, summary: WidgetGymSummary) {
     val bg = ColorProvider(Color(0xFF131518))
     val card = ColorProvider(Color(0xFF1E2229))
     val chalk = ColorProvider(Color(0xFFF2F0EB))
@@ -119,10 +113,10 @@ private fun IronRackWidgetContent(
 
     Column(
         modifier =
-            GlanceModifier
-                .fillMaxSize()
-                .background(bg)
-                .padding(14.dp),
+        GlanceModifier
+            .fillMaxSize()
+            .background(bg)
+            .padding(14.dp),
         verticalAlignment = Alignment.Vertical.CenterVertically,
     ) {
         Row(
@@ -142,11 +136,11 @@ private fun IronRackWidgetContent(
         Spacer(modifier = GlanceModifier.height(6.dp))
         Column(
             modifier =
-                GlanceModifier
-                    .fillMaxWidth()
-                    .background(card)
-                    .cornerRadius(10.dp)
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+            GlanceModifier
+                .fillMaxWidth()
+                .background(card)
+                .cornerRadius(10.dp)
+                .padding(horizontal = 12.dp, vertical = 8.dp),
         ) {
             Text(
                 text = summary.weeklyTonnageLabel,
@@ -163,12 +157,7 @@ private fun IronRackWidgetContent(
 }
 
 @Composable
-private fun WidgetActionsRow(
-    context: Context,
-    crimson: ColorProvider,
-    cobalt: ColorProvider,
-    chalk: ColorProvider,
-) {
+private fun WidgetActionsRow(context: Context, crimson: ColorProvider, cobalt: ColorProvider, chalk: ColorProvider) {
     val startIntent =
         Intent(context, MainActivity::class.java).apply {
             action = MainActivity.ACTION_START_WORKOUT
@@ -186,12 +175,12 @@ private fun WidgetActionsRow(
     ) {
         Column(
             modifier =
-                GlanceModifier
-                    .defaultWeight()
-                    .height(48.dp)
-                    .background(crimson)
-                    .cornerRadius(8.dp)
-                    .clickable(actionStartActivity(startIntent)),
+            GlanceModifier
+                .defaultWeight()
+                .height(48.dp)
+                .background(crimson)
+                .cornerRadius(8.dp)
+                .clickable(actionStartActivity(startIntent)),
             verticalAlignment = Alignment.Vertical.CenterVertically,
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
         ) {
@@ -203,12 +192,12 @@ private fun WidgetActionsRow(
         Spacer(modifier = GlanceModifier.width(8.dp))
         Column(
             modifier =
-                GlanceModifier
-                    .defaultWeight()
-                    .height(48.dp)
-                    .background(cobalt)
-                    .cornerRadius(8.dp)
-                    .clickable(actionStartActivity(platesIntent)),
+            GlanceModifier
+                .defaultWeight()
+                .height(48.dp)
+                .background(cobalt)
+                .cornerRadius(8.dp)
+                .clickable(actionStartActivity(platesIntent)),
             verticalAlignment = Alignment.Vertical.CenterVertically,
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
         ) {

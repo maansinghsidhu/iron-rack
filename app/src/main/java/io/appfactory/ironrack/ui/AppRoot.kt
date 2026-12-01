@@ -42,11 +42,7 @@ import io.appfactory.ironrack.ui.screens.WorkoutScreen
 import io.appfactory.ironrack.ui.theme.IronRackTheme
 
 @Composable
-fun AppRoot(
-    launchAction: String? = null,
-    container: AppContainer? = null,
-    modifier: Modifier = Modifier,
-) {
+fun AppRoot(launchAction: String? = null, container: AppContainer? = null, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val resolvedContainer =
         container ?: (context.applicationContext as? IronRackApplication)?.container
@@ -95,10 +91,7 @@ fun AppRoot(
     }
 }
 
-private fun dispatchLaunchAction(
-    action: String?,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun dispatchLaunchAction(action: String?, onAction: (IronRackAction) -> Unit) {
     when (action) {
         MainActivity.ACTION_START_WORKOUT -> onAction(IronRackAction.StartEmptyWorkout())
         MainActivity.ACTION_OPEN_PLATE_CALC -> onAction(IronRackAction.SelectTab(IronRackTab.PLATES))
@@ -107,12 +100,11 @@ private fun dispatchLaunchAction(
 }
 
 @Composable
-private fun resolveDarkTheme(mode: AppThemeMode): Boolean =
-    when (mode) {
-        AppThemeMode.SYSTEM -> isSystemInDarkTheme()
-        AppThemeMode.DARK -> true
-        AppThemeMode.LIGHT -> false
-    }
+private fun resolveDarkTheme(mode: AppThemeMode): Boolean = when (mode) {
+    AppThemeMode.SYSTEM -> isSystemInDarkTheme()
+    AppThemeMode.DARK -> true
+    AppThemeMode.LIGHT -> false
+}
 
 @Composable
 private fun IronRackTabContent(
@@ -130,10 +122,7 @@ private fun IronRackTabContent(
 }
 
 @Composable
-private fun IronRackBottomBar(
-    selectedTab: IronRackTab,
-    onSelectTab: (IronRackTab) -> Unit,
-) {
+private fun IronRackBottomBar(selectedTab: IronRackTab, onSelectTab: (IronRackTab) -> Unit) {
     NavigationBar {
         IronRackTab.entries.forEach { tab ->
             val icon =

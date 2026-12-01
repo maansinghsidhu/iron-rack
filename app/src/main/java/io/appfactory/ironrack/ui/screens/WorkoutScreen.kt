@@ -66,11 +66,7 @@ import io.appfactory.ironrack.ui.theme.TabularSmallStyle
 import kotlin.math.roundToInt
 
 @Composable
-fun WorkoutScreen(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun WorkoutScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, modifier: Modifier = Modifier) {
     var showExercisePicker by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
@@ -146,10 +142,7 @@ fun WorkoutScreen(
 }
 
 @Composable
-private fun QuickActionRow(
-    restSeconds: Int,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun QuickActionRow(restSeconds: Int, onAction: (IronRackAction) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -174,10 +167,7 @@ private fun QuickActionRow(
 }
 
 @Composable
-private fun RecentSessionsHeader(
-    sessionCount: Int,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun RecentSessionsHeader(sessionCount: Int, onAction: (IronRackAction) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -213,8 +203,8 @@ private fun EmptySessionsCard() {
             Text("No Completed Sessions Yet", style = MaterialTheme.typography.titleMedium)
             Text(
                 text =
-                    "Tap Start Workout or launch any PPL / 5×5 routine above to track sets, " +
-                        "PRs, and weekly tonnage 100% offline.",
+                "Tap Start Workout or launch any PPL / 5×5 routine above to track sets, " +
+                    "PRs, and weekly tonnage 100% offline.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -255,10 +245,10 @@ private fun WorkoutHeaderStrip(state: IronRackUiState) {
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onTertiary,
                     modifier =
-                        Modifier
-                            .background(PlateGold, RoundedCornerShape(6.dp))
-                            .padding(horizontal = 8.dp, vertical = 4.dp)
-                            .testTag("pro_badge"),
+                    Modifier
+                        .background(PlateGold, RoundedCornerShape(6.dp))
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .testTag("pro_badge"),
                 )
             }
         }
@@ -272,17 +262,13 @@ private fun WorkoutHeaderStrip(state: IronRackUiState) {
 }
 
 @Composable
-private fun KpiStatTile(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier,
-) {
+private fun KpiStatTile(label: String, value: String, modifier: Modifier = Modifier) {
     Column(
         modifier =
-            modifier
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(12.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
-                .padding(horizontal = 10.dp, vertical = 8.dp),
+        modifier
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(12.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
+            .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
@@ -303,11 +289,7 @@ private fun KpiStatTile(
 }
 
 @Composable
-private fun FirstRunOnboardingCard(
-    onStartQuick: () -> Unit,
-    onLoadSample: () -> Unit,
-    onDismiss: () -> Unit,
-) {
+private fun FirstRunOnboardingCard(onStartQuick: () -> Unit, onLoadSample: () -> Unit, onDismiss: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         shape = RoundedCornerShape(14.dp),
@@ -320,8 +302,8 @@ private fun FirstRunOnboardingCard(
             Text("Welcome to the Rack", style = MaterialTheme.typography.headlineSmall)
             Text(
                 text =
-                    "Zero subscriptions, zero cloud lock-in. Log sets offline, load competition " +
-                        "plates visually, and track progressive overload.",
+                "Zero subscriptions, zero cloud lock-in. Log sets offline, load competition " +
+                    "plates visually, and track progressive overload.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -348,12 +330,12 @@ private fun ActiveWorkoutCard(
 
     Column(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
-                .border(1.5.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(14.dp))
-                .padding(14.dp)
-                .testTag("active_workout_card"),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.5.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(14.dp))
+            .padding(14.dp)
+            .testTag("active_workout_card"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(
@@ -420,10 +402,10 @@ private fun ActiveExerciseGroupBlock(
     val haptic = LocalHapticFeedback.current
     Column(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(10.dp))
-                .padding(10.dp),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(10.dp))
+            .padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(
@@ -534,10 +516,7 @@ private fun WorkoutSetRow(
 }
 
 @Composable
-private fun RoutineTemplateCard(
-    routine: RoutineTemplate,
-    onStart: () -> Unit,
-) {
+private fun RoutineTemplateCard(routine: RoutineTemplate, onStart: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         shape = RoundedCornerShape(12.dp),
@@ -583,11 +562,7 @@ private fun RoutineTemplateCard(
 }
 
 @Composable
-private fun CompletedSessionCard(
-    session: WorkoutSession,
-    unit: WeightUnit,
-    onDelete: () -> Unit,
-) {
+private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDelete: () -> Unit) {
     val tonnage = unit.fromKg(session.totalTonnageKg).roundToInt()
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -626,11 +601,7 @@ private fun CompletedSessionCard(
 }
 
 @Composable
-private fun ExercisePickerDialog(
-    exercises: List<Exercise>,
-    onSelect: (Exercise) -> Unit,
-    onDismiss: () -> Unit,
-) {
+private fun ExercisePickerDialog(exercises: List<Exercise>, onSelect: (Exercise) -> Unit, onDismiss: () -> Unit) {
     var query by remember { mutableStateOf("") }
     val filtered =
         remember(exercises, query) {

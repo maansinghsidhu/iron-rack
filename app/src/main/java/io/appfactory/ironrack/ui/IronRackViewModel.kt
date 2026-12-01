@@ -26,10 +26,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
 
-class IronRackViewModel(
-    private val appContext: Context,
-    private val container: AppContainer,
-) : ViewModel() {
+class IronRackViewModel(private val appContext: Context, private val container: AppContainer) : ViewModel() {
     private val _uiState = MutableStateFlow(IronRackUiState())
     val uiState: StateFlow<IronRackUiState> = _uiState.asStateFlow()
 
@@ -324,15 +321,15 @@ class IronRackViewModel(
             val saved =
                 container.repository.saveWorkoutSession(
                     session =
-                        WorkoutSession(
-                            id = draft.sessionId,
-                            title = draft.title,
-                            routineId = draft.routineId,
-                            startedAtEpochMs = draft.startedAtEpochMs,
-                            completedAtEpochMs = System.currentTimeMillis(),
-                            notes = draft.notes,
-                            sets = completedSets,
-                        ),
+                    WorkoutSession(
+                        id = draft.sessionId,
+                        title = draft.title,
+                        routineId = draft.routineId,
+                        startedAtEpochMs = draft.startedAtEpochMs,
+                        completedAtEpochMs = System.currentTimeMillis(),
+                        notes = draft.notes,
+                        sets = completedSets,
+                    ),
                     formula = _uiState.value.preferences.oneRmFormula,
                 )
             container.restTimerController.skip()
@@ -367,10 +364,7 @@ class IronRackViewModel(
         }
     }
 
-    class Factory(
-        private val context: Context,
-        private val container: AppContainer,
-    ) : ViewModelProvider.Factory {
+    class Factory(private val context: Context, private val container: AppContainer) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T =
             IronRackViewModel(context.applicationContext, container) as T
