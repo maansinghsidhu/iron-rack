@@ -110,7 +110,11 @@ fun BarbellSleeveVisualizer(
     }
 }
 
-private fun DrawScope.drawBarbellBase(shaftColor: Color, sleeveColor: Color, knurlColor: Color) {
+private fun DrawScope.drawBarbellBase(
+    shaftColor: Color,
+    sleeveColor: Color,
+    knurlColor: Color,
+) {
     val midY = size.height / 2f
     val centerX = size.width / 2f
     val shaftHeight = 14.dp.toPx()
@@ -166,7 +170,10 @@ private fun DrawScope.drawBarbellBase(shaftColor: Color, sleeveColor: Color, knu
     )
 }
 
-private fun DrawScope.drawLoadedPlates(solution: PlateLoadSolution, shaftColor: Color) {
+private fun DrawScope.drawLoadedPlates(
+    solution: PlateLoadSolution,
+    shaftColor: Color,
+) {
     val midY = size.height / 2f
     val centerX = size.width / 2f
     val shoulderHalfSpan = size.width * 0.16f
@@ -214,21 +221,30 @@ private fun DrawScope.drawLoadedPlates(solution: PlateLoadSolution, shaftColor: 
     }
 }
 
-private fun DrawScope.drawPlateRect(x: Float, y: Float, w: Float, h: Float, fill: Color) {
+private fun DrawScope.drawPlateRect(
+    x: Float,
+    y: Float,
+    w: Float,
+    h: Float,
+    fill: Color,
+) {
     drawRoundRect(fill, Offset(x, y), Size(w, h), CornerRadius(4f, 4f))
     drawRoundRect(Color.Black.copy(alpha = 0.35f), Offset(x, y), Size(w, h), CornerRadius(4f, 4f), style = Stroke(1.5f))
 }
 
 @Composable
-private fun PlateBadgePill(spec: PlateSpec, countPerSide: Int) {
+private fun PlateBadgePill(
+    spec: PlateSpec,
+    countPerSide: Int,
+) {
     val bg = Color(spec.colorHex)
     val isLight = spec.colorHex == 0xFFE5E7EB || spec.colorHex == 0xFFEAB308 || spec.colorHex == 0xFF9CA3AF
     val textColor = if (isLight) Color(0xFF131518) else Color.White
     val label =
         if (spec.weight % 1.0 == 0.0) {
-            "${countPerSide}×${spec.weight.toInt()}${spec.unit.shortLabel}"
+            "$countPerSide×${spec.weight.toInt()}${spec.unit.shortLabel}"
         } else {
-            "${countPerSide}×${spec.weight}${spec.unit.shortLabel}"
+            "$countPerSide×${spec.weight}${spec.unit.shortLabel}"
         }
 
     Box(

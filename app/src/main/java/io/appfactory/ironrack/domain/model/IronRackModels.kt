@@ -4,7 +4,9 @@ import kotlinx.serialization.Serializable
 import kotlin.math.roundToInt
 
 @Serializable
-enum class WeightUnit(val shortLabel: String) {
+enum class WeightUnit(
+    val shortLabel: String,
+) {
     KG("kg"),
     LB("lb"),
     ;
@@ -57,7 +59,9 @@ enum class MuscleGroup(
 }
 
 @Serializable
-enum class EquipmentType(val displayName: String) {
+enum class EquipmentType(
+    val displayName: String,
+) {
     BARBELL("Barbell"),
     DUMBBELL("Dumbbell"),
     CABLE("Cable"),
@@ -69,7 +73,9 @@ enum class EquipmentType(val displayName: String) {
 }
 
 @Serializable
-enum class SetType(val badge: String) {
+enum class SetType(
+    val badge: String,
+) {
     WORKING("W"),
     WARMUP("WU"),
     DROP("D"),
@@ -78,7 +84,9 @@ enum class SetType(val badge: String) {
 }
 
 @Serializable
-enum class OneRepMaxFormula(val displayName: String) {
+enum class OneRepMaxFormula(
+    val displayName: String,
+) {
     EPLEY("Epley"),
     BRZYCKI("Brzycki"),
     LOMBARDI("Lombardi"),
@@ -212,7 +220,9 @@ data class MesocycleWeekTarget(
 )
 
 @Serializable
-enum class VolumeZone(val label: String) {
+enum class VolumeZone(
+    val label: String,
+) {
     BELOW_MEV("Under MEV"),
     OPTIMAL("Optimal MAV"),
     HIGH_MRV("Near MRV"),

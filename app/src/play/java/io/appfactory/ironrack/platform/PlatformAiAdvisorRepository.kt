@@ -55,7 +55,12 @@ class PlatformAiAdvisorRepository(
                 Firebase
                     .ai(backend = GenerativeBackend.googleAI())
                     .generativeModel(MODEL_NAME)
-            val responseText = model.generateContent(prompt).text?.trim().orEmpty()
+            val responseText =
+                model
+                    .generateContent(prompt)
+                    .text
+                    ?.trim()
+                    .orEmpty()
             if (responseText.isBlank()) {
                 baseline
             } else {

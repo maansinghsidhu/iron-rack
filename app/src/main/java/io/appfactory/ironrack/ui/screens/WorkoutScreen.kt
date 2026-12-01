@@ -146,7 +146,10 @@ fun WorkoutScreen(
 }
 
 @Composable
-private fun QuickActionRow(restSeconds: Int, onAction: (IronRackAction) -> Unit) {
+private fun QuickActionRow(
+    restSeconds: Int,
+    onAction: (IronRackAction) -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -171,7 +174,10 @@ private fun QuickActionRow(restSeconds: Int, onAction: (IronRackAction) -> Unit)
 }
 
 @Composable
-private fun RecentSessionsHeader(sessionCount: Int, onAction: (IronRackAction) -> Unit) {
+private fun RecentSessionsHeader(
+    sessionCount: Int,
+    onAction: (IronRackAction) -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -266,7 +272,11 @@ private fun WorkoutHeaderStrip(state: IronRackUiState) {
 }
 
 @Composable
-private fun KpiStatTile(label: String, value: String, modifier: Modifier = Modifier) {
+private fun KpiStatTile(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier =
             modifier
@@ -524,7 +534,10 @@ private fun WorkoutSetRow(
 }
 
 @Composable
-private fun RoutineTemplateCard(routine: RoutineTemplate, onStart: () -> Unit) {
+private fun RoutineTemplateCard(
+    routine: RoutineTemplate,
+    onStart: () -> Unit,
+) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         shape = RoundedCornerShape(12.dp),
@@ -570,7 +583,11 @@ private fun RoutineTemplateCard(routine: RoutineTemplate, onStart: () -> Unit) {
 }
 
 @Composable
-private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDelete: () -> Unit) {
+private fun CompletedSessionCard(
+    session: WorkoutSession,
+    unit: WeightUnit,
+    onDelete: () -> Unit,
+) {
     val tonnage = unit.fromKg(session.totalTonnageKg).roundToInt()
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -620,10 +637,11 @@ private fun ExercisePickerDialog(
             if (query.isBlank()) {
                 exercises.take(25)
             } else {
-                exercises.filter {
-                    it.name.contains(query, ignoreCase = true) ||
-                        it.primaryMuscle.displayName.contains(query, ignoreCase = true)
-                }.take(25)
+                exercises
+                    .filter {
+                        it.name.contains(query, ignoreCase = true) ||
+                            it.primaryMuscle.displayName.contains(query, ignoreCase = true)
+                    }.take(25)
             }
         }
 

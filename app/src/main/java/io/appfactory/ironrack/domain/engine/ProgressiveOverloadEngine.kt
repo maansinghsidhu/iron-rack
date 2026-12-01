@@ -104,7 +104,10 @@ object ProgressiveOverloadEngine {
                 )
             }
 
-    fun weeklyTonnageKg(sessions: List<WorkoutSession>, nowEpochMs: Long): Double {
+    fun weeklyTonnageKg(
+        sessions: List<WorkoutSession>,
+        nowEpochMs: Long,
+    ): Double {
         val cutoff = nowEpochMs - SEVEN_DAYS_MS
         return sessions.filter { it.startedAtEpochMs >= cutoff }.sumOf { it.totalTonnageKg }
     }
@@ -208,8 +211,10 @@ object ProgressiveOverloadEngine {
             MuscleVolumeMetric(group, sets, tonnage, zone, ratio)
         }
 
-    private fun sumGroups(counts: Map<MuscleGroup, Int>, vararg groups: MuscleGroup): Int =
-        groups.sumOf { counts[it] ?: 0 }
+    private fun sumGroups(
+        counts: Map<MuscleGroup, Int>,
+        vararg groups: MuscleGroup,
+    ): Int = groups.sumOf { counts[it] ?: 0 }
 
     private fun buildSymmetryNote(
         isEmpty: Boolean,

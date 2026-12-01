@@ -16,8 +16,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -225,7 +225,10 @@ private fun MesocyclePlannerCard(
 }
 
 @Composable
-private fun MesocycleWeekRow(target: MesocycleWeekTarget, isCurrent: Boolean) {
+private fun MesocycleWeekRow(
+    target: MesocycleWeekTarget,
+    isCurrent: Boolean,
+) {
     val border = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
     val weekLabel =
         if (target.isDeload) "Week ${target.weekNumber} · DELOAD" else "Week ${target.weekNumber}"

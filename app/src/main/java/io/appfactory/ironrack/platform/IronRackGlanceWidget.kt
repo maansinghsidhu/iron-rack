@@ -52,7 +52,10 @@ private data class WidgetGymSummary(
  * Jetpack Glance Home Screen Widget: "Next Workout & Weekly Tonnage".
  */
 class IronRackGlanceWidget : GlanceAppWidget() {
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
+    override suspend fun provideGlance(
+        context: Context,
+        id: GlanceId,
+    ) {
         val summary = loadSummary(context)
         provideContent {
             IronRackWidgetContent(context = context, summary = summary)
@@ -63,7 +66,12 @@ class IronRackGlanceWidget : GlanceAppWidget() {
         val db = IronRackDatabase.getInstance(context)
         val prefs = IronRackPreferencesRepository(context).getSnapshot()
         val sessionEntities = db.workoutDao().getSessionsSnapshot()
-        val setEntities = db.workoutDao().getAllSetsSnapshot().map { it.toDomain() }.groupBy { it.sessionId }
+        val setEntities =
+            db
+                .workoutDao()
+                .getAllSetsSnapshot()
+                .map { it.toDomain() }
+                .groupBy { it.sessionId }
         val sessions = sessionEntities.map { it.toDomain(setEntities[it.id].orEmpty()) }
         val now = System.currentTimeMillis()
         val weeklyKg = ProgressiveOverloadEngine.weeklyTonnageKg(sessions, now)
@@ -97,7 +105,10 @@ class IronRackGlanceWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun IronRackWidgetContent(context: Context, summary: WidgetGymSummary) {
+private fun IronRackWidgetContent(
+    context: Context,
+    summary: WidgetGymSummary,
+) {
     val bg = ColorProvider(Color(0xFF131518))
     val card = ColorProvider(Color(0xFF1E2229))
     val chalk = ColorProvider(Color(0xFFF2F0EB))

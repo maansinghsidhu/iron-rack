@@ -15,8 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -58,7 +58,10 @@ fun PlateCalculatorScreen(
 }
 
 @Composable
-private fun PlateCalcHeader(unit: WeightUnit, onAction: (IronRackAction) -> Unit) {
+private fun PlateCalcHeader(
+    unit: WeightUnit,
+    onAction: (IronRackAction) -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -97,7 +100,10 @@ private fun PlateCalcHeader(unit: WeightUnit, onAction: (IronRackAction) -> Unit
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TargetLoadControlsCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
+private fun TargetLoadControlsCard(
+    state: IronRackUiState,
+    onAction: (IronRackAction) -> Unit,
+) {
     val haptic = LocalHapticFeedback.current
     val unit = state.preferences.weightUnit
     val solution = state.plateSolution
@@ -192,7 +198,10 @@ private fun PlateStepButtonsRow(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun BarCollarAndRestCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
+private fun BarCollarAndRestCard(
+    state: IronRackUiState,
+    onAction: (IronRackAction) -> Unit,
+) {
     val unit = state.preferences.weightUnit
     val barPresets = if (unit == WeightUnit.KG) listOf(20.0, 15.0, 10.0) else listOf(45.0, 35.0, 15.0)
     val activeBar = if (unit == WeightUnit.KG) state.preferences.barWeightKg else state.preferences.barWeightLb
@@ -219,7 +228,14 @@ private fun BarCollarAndRestCard(state: IronRackUiState, onAction: (IronRackActi
             FilterChip(
                 selected = collarOn,
                 onClick = {
-                    val next = if (collarOn) 0.0 else if (unit == WeightUnit.KG) 2.5 else 5.0
+                    val next =
+                        if (collarOn) {
+                            0.0
+                        } else if (unit == WeightUnit.KG) {
+                            2.5
+                        } else {
+                            5.0
+                        }
                     onAction(IronRackAction.SetCollarWeight(next))
                 },
                 label = {
@@ -242,7 +258,10 @@ private fun BarCollarAndRestCard(state: IronRackUiState, onAction: (IronRackActi
 }
 
 @Composable
-private fun ProWarmUpAndInventorySection(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
+private fun ProWarmUpAndInventorySection(
+    state: IronRackUiState,
+    onAction: (IronRackAction) -> Unit,
+) {
     val unit = state.preferences.weightUnit
     val borderColor = if (state.isPro) PlateGold else MaterialTheme.colorScheme.outline
 
@@ -299,7 +318,10 @@ private fun ProWarmUpAndInventorySection(state: IronRackUiState, onAction: (Iron
 }
 
 @Composable
-private fun WarmUpStepRow(step: WarmUpStep, unit: WeightUnit) {
+private fun WarmUpStepRow(
+    step: WarmUpStep,
+    unit: WeightUnit,
+) {
     val plateText =
         if (step.solution.perSidePlates.isEmpty()) {
             "Empty bar"
@@ -341,7 +363,10 @@ private fun WarmUpStepRow(step: WarmUpStep, unit: WeightUnit) {
 }
 
 @Composable
-private fun CustomPlateInventoryList(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
+private fun CustomPlateInventoryList(
+    state: IronRackUiState,
+    onAction: (IronRackAction) -> Unit,
+) {
     val unit = state.preferences.weightUnit
     Text("Custom Plate Pairs Available", style = MaterialTheme.typography.titleSmall)
     state.barbellConfig.inventory.forEach { spec ->

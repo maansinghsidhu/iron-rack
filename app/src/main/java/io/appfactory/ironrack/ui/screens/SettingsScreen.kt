@@ -14,8 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -65,7 +65,10 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun TierPreviewSettingsCard(isPro: Boolean, onAction: (IronRackAction) -> Unit) {
+private fun TierPreviewSettingsCard(
+    isPro: Boolean,
+    onAction: (IronRackAction) -> Unit,
+) {
     SettingsCard(title = "TIER PREVIEW (ZERO-BILLING MODE)") {
         Text(
             text = "Test both Free Core and Pro features locally before Play Billing is enabled.",
@@ -90,7 +93,10 @@ private fun TierPreviewSettingsCard(isPro: Boolean, onAction: (IronRackAction) -
 }
 
 @Composable
-private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
+private fun TrainingPreferencesCard(
+    state: IronRackUiState,
+    onAction: (IronRackAction) -> Unit,
+) {
     SettingsCard(title = "TRAINING PREFERENCES") {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             WeightUnit.entries.forEach { u ->
@@ -117,7 +123,10 @@ private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackA
 }
 
 @Composable
-private fun AppearanceSettingsCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
+private fun AppearanceSettingsCard(
+    state: IronRackUiState,
+    onAction: (IronRackAction) -> Unit,
+) {
     SettingsCard(title = "APPEARANCE") {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             AppThemeMode.entries.forEach { mode ->
@@ -148,7 +157,10 @@ private fun AppearanceSettingsCard(state: IronRackUiState, onAction: (IronRackAc
 }
 
 @Composable
-private fun DataExportSettingsCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
+private fun DataExportSettingsCard(
+    state: IronRackUiState,
+    onAction: (IronRackAction) -> Unit,
+) {
     var backupPassphrase by rememberSaveable { mutableStateOf("") }
 
     SettingsCard(title = "OFFLINE EXPORT & ENCRYPTED BACKUP") {
@@ -238,7 +250,10 @@ private fun AccountAndDistributionCard(
 }
 
 @Composable
-private fun SettingsCard(title: String, content: @Composable () -> Unit) {
+private fun SettingsCard(
+    title: String,
+    content: @Composable () -> Unit,
+) {
     Column(
         modifier =
             Modifier

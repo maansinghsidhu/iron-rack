@@ -53,7 +53,10 @@ object BarbellPlateEngine {
                 )
         }
 
-    fun calculateLoad(targetWeight: Double, config: BarbellConfig): PlateLoadSolution {
+    fun calculateLoad(
+        targetWeight: Double,
+        config: BarbellConfig,
+    ): PlateLoadSolution {
         val safeTarget = if (targetWeight.isFinite()) max(0.0, targetWeight) else config.barWeight
         val collarsTotal = max(0.0, config.collarWeightPerSide) * 2.0
         val baseWeight = max(0.0, config.barWeight) + collarsTotal
@@ -103,7 +106,10 @@ object BarbellPlateEngine {
      * Pro Warm-Up Ramp Generator: computes 40%, 60%, 75%, 85%, and 100% sets
      * with exact barbell plate loading solutions.
      */
-    fun generateWarmUpRamp(workingWeight: Double, config: BarbellConfig): List<WarmUpStep> {
+    fun generateWarmUpRamp(
+        workingWeight: Double,
+        config: BarbellConfig,
+    ): List<WarmUpStep> {
         val safeWorking = if (workingWeight.isFinite()) max(config.barWeight, workingWeight) else config.barWeight
         val stages =
             listOf(

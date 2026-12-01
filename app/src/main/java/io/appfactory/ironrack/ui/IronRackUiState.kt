@@ -26,7 +26,10 @@ import io.appfactory.ironrack.platform.AccountState
 import io.appfactory.ironrack.platform.AppTier
 import io.appfactory.ironrack.platform.RestTimerState
 
-enum class IronRackTab(val label: String, val testTag: String) {
+enum class IronRackTab(
+    val label: String,
+    val testTag: String,
+) {
     WORKOUT("Lift", "tab_workout"),
     PLATES("Plates", "tab_plates"),
     LIBRARY("Library", "tab_library"),
@@ -117,19 +120,30 @@ data class IronRackUiState(
 }
 
 sealed interface IronRackAction {
-    data class SelectTab(val tab: IronRackTab) : IronRackAction
+    data class SelectTab(
+        val tab: IronRackTab,
+    ) : IronRackAction
 
     data object DismissOnboarding : IronRackAction
 
     data object LoadSampleData : IronRackAction
 
-    data class StartEmptyWorkout(val title: String = "Freestyle Iron Session") : IronRackAction
+    data class StartEmptyWorkout(
+        val title: String = "Freestyle Iron Session",
+    ) : IronRackAction
 
-    data class StartRoutineWorkout(val routine: RoutineTemplate) : IronRackAction
+    data class StartRoutineWorkout(
+        val routine: RoutineTemplate,
+    ) : IronRackAction
 
-    data class AddExerciseToWorkout(val exercise: Exercise) : IronRackAction
+    data class AddExerciseToWorkout(
+        val exercise: Exercise,
+    ) : IronRackAction
 
-    data class AddSetToExercise(val exerciseId: String, val exerciseName: String) : IronRackAction
+    data class AddSetToExercise(
+        val exerciseId: String,
+        val exerciseName: String,
+    ) : IronRackAction
 
     data class UpdateSet(
         val setId: String,
@@ -140,35 +154,59 @@ sealed interface IronRackAction {
         val supersetGroup: String?,
     ) : IronRackAction
 
-    data class ToggleSetCompleted(val setId: String) : IronRackAction
+    data class ToggleSetCompleted(
+        val setId: String,
+    ) : IronRackAction
 
-    data class RemoveSet(val setId: String) : IronRackAction
+    data class RemoveSet(
+        val setId: String,
+    ) : IronRackAction
 
-    data class UpdateWorkoutNotes(val notes: String) : IronRackAction
+    data class UpdateWorkoutNotes(
+        val notes: String,
+    ) : IronRackAction
 
     data object FinishActiveWorkout : IronRackAction
 
     data object DiscardActiveWorkout : IronRackAction
 
-    data class DeleteSession(val sessionId: String) : IronRackAction
+    data class DeleteSession(
+        val sessionId: String,
+    ) : IronRackAction
 
-    data class StartRestTimer(val seconds: Int, val label: String = "Rest Timer") : IronRackAction
+    data class StartRestTimer(
+        val seconds: Int,
+        val label: String = "Rest Timer",
+    ) : IronRackAction
 
     data object AddRest30s : IronRackAction
 
     data object SkipRestTimer : IronRackAction
 
-    data class SetPlateTargetWeight(val weight: Double) : IronRackAction
+    data class SetPlateTargetWeight(
+        val weight: Double,
+    ) : IronRackAction
 
-    data class StepPlateTargetWeight(val delta: Double) : IronRackAction
+    data class StepPlateTargetWeight(
+        val delta: Double,
+    ) : IronRackAction
 
-    data class SetWeightUnit(val unit: WeightUnit) : IronRackAction
+    data class SetWeightUnit(
+        val unit: WeightUnit,
+    ) : IronRackAction
 
-    data class SetBarWeight(val weight: Double) : IronRackAction
+    data class SetBarWeight(
+        val weight: Double,
+    ) : IronRackAction
 
-    data class SetCollarWeight(val weightPerSide: Double) : IronRackAction
+    data class SetCollarWeight(
+        val weightPerSide: Double,
+    ) : IronRackAction
 
-    data class AdjustPlateInventoryPairs(val plateWeight: Double, val delta: Int) : IronRackAction
+    data class AdjustPlateInventoryPairs(
+        val plateWeight: Double,
+        val delta: Int,
+    ) : IronRackAction
 
     data class AddCustomExercise(
         val name: String,
@@ -185,7 +223,9 @@ sealed interface IronRackAction {
         val defaultReps: Int,
     ) : IronRackAction
 
-    data class SelectAnalyticsExercise(val exerciseId: String) : IronRackAction
+    data class SelectAnalyticsExercise(
+        val exerciseId: String,
+    ) : IronRackAction
 
     data class SaveMesocycle(
         val name: String,
@@ -202,25 +242,44 @@ sealed interface IronRackAction {
 
     data object ExportJsonBackup : IronRackAction
 
-    data class ImportJsonBackup(val rawJson: String) : IronRackAction
+    data class ImportJsonBackup(
+        val rawJson: String,
+    ) : IronRackAction
 
     data object ExportCsvHistory : IronRackAction
 
-    data class ExportEncryptedBackup(val passphrase: String) : IronRackAction
+    data class ExportEncryptedBackup(
+        val passphrase: String,
+    ) : IronRackAction
 
-    data class ImportEncryptedBackup(val blob: String, val passphrase: String) : IronRackAction
+    data class ImportEncryptedBackup(
+        val blob: String,
+        val passphrase: String,
+    ) : IronRackAction
 
-    data class SetTier(val tier: AppTier) : IronRackAction
+    data class SetTier(
+        val tier: AppTier,
+    ) : IronRackAction
 
-    data class SetOneRmFormula(val formula: OneRepMaxFormula) : IronRackAction
+    data class SetOneRmFormula(
+        val formula: OneRepMaxFormula,
+    ) : IronRackAction
 
-    data class SetDefaultRestSeconds(val seconds: Int) : IronRackAction
+    data class SetDefaultRestSeconds(
+        val seconds: Int,
+    ) : IronRackAction
 
-    data class SetThemeMode(val mode: AppThemeMode) : IronRackAction
+    data class SetThemeMode(
+        val mode: AppThemeMode,
+    ) : IronRackAction
 
-    data class SetDynamicColor(val enabled: Boolean) : IronRackAction
+    data class SetDynamicColor(
+        val enabled: Boolean,
+    ) : IronRackAction
 
-    data class SignInAccount(val activity: Activity?) : IronRackAction
+    data class SignInAccount(
+        val activity: Activity?,
+    ) : IronRackAction
 
     data object SignOutAccount : IronRackAction
 

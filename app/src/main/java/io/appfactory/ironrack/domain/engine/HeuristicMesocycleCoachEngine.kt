@@ -61,7 +61,10 @@ object HeuristicMesocycleCoachEngine {
         )
     }
 
-    private fun baselineRecommendation(sourceLabel: String, nowEpochMs: Long): AiCoachRecommendation =
+    private fun baselineRecommendation(
+        sourceLabel: String,
+        nowEpochMs: Long,
+    ): AiCoachRecommendation =
         AiCoachRecommendation(
             headline = "Baseline Calibration Week",
             summary =
@@ -89,7 +92,11 @@ object HeuristicMesocycleCoachEngine {
             generatedAtEpochMs = nowEpochMs,
         )
 
-    private fun buildHeadline(deloadRecommended: Boolean, fatigueScore: Int, avgRpe: Double): String =
+    private fun buildHeadline(
+        deloadRecommended: Boolean,
+        fatigueScore: Int,
+        avgRpe: Double,
+    ): String =
         when {
             deloadRecommended -> "Deload Recommended (Fatigue $fatigueScore/100)"
             avgRpe <= 7.5 -> "Green Light: Aggressive Overload"
@@ -136,7 +143,14 @@ object HeuristicMesocycleCoachEngine {
                     rpe <= 8.5 -> top.weightKg + (incrementKg / 2.0)
                     else -> top.weightKg
                 }
-            val nextReps = if (deload) (top.reps - 1).coerceAtLeast(3) else if (rpe > 8.5) top.reps + 1 else top.reps
+            val nextReps =
+                if (deload) {
+                    (top.reps - 1).coerceAtLeast(3)
+                } else if (rpe > 8.5) {
+                    top.reps + 1
+                } else {
+                    top.reps
+                }
             val nextDisp = unit.format(unit.fromKg(nextWeightKg))
             val rationale =
                 when {

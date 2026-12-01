@@ -33,17 +33,21 @@ abstract class IronRackDatabase : RoomDatabase() {
 
         fun getInstance(context: Context): IronRackDatabase =
             instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
-                    context.applicationContext,
-                    IronRackDatabase::class.java,
-                    DB_NAME,
-                ).build().also { instance = it }
+                instance ?: Room
+                    .databaseBuilder(
+                        context.applicationContext,
+                        IronRackDatabase::class.java,
+                        DB_NAME,
+                    ).build()
+                    .also { instance = it }
             }
 
         fun createInMemory(context: Context): IronRackDatabase =
-            Room.inMemoryDatabaseBuilder(
-                context.applicationContext,
-                IronRackDatabase::class.java,
-            ).allowMainThreadQueries().build()
+            Room
+                .inMemoryDatabaseBuilder(
+                    context.applicationContext,
+                    IronRackDatabase::class.java,
+                ).allowMainThreadQueries()
+                .build()
     }
 }

@@ -48,7 +48,12 @@ class IronRackRepository(
 
     suspend fun getSessionsSnapshot(): List<WorkoutSession> {
         val sessions = database.workoutDao().getSessionsSnapshot()
-        val setsBySession = database.workoutDao().getAllSetsSnapshot().map { it.toDomain() }.groupBy { it.sessionId }
+        val setsBySession =
+            database
+                .workoutDao()
+                .getAllSetsSnapshot()
+                .map { it.toDomain() }
+                .groupBy { it.sessionId }
         return sessions.map { it.toDomain(setsBySession[it.id].orEmpty()) }
     }
 
@@ -57,7 +62,8 @@ class IronRackRepository(
         formula: OneRepMaxFormula = OneRepMaxFormula.EPLEY,
     ): WorkoutSession {
         val historicalSets =
-            database.workoutDao()
+            database
+                .workoutDao()
                 .getAllSetsSnapshot()
                 .map { it.toDomain() }
                 .filter { it.sessionId != session.id }
@@ -146,7 +152,10 @@ suspend fun IronRackRepository.exportEncryptedBackup(passphrase: String): Result
     return EncryptedBackupEngine.encrypt(json, passphrase)
 }
 
-suspend fun IronRackRepository.importEncryptedBackup(blob: String, passphrase: String): Result<Int> =
+suspend fun IronRackRepository.importEncryptedBackup(
+    blob: String,
+    passphrase: String,
+): Result<Int> =
     EncryptedBackupEngine.decrypt(blob, passphrase).fold(
         onSuccess = { json -> importJsonBackup(json) },
         onFailure = { Result.failure(it) },

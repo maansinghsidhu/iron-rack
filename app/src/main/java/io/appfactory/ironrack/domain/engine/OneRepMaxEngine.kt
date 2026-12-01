@@ -37,7 +37,10 @@ object OneRepMaxEngine {
         return roundOneDecimal(raw)
     }
 
-    fun estimateAll(weight: Double, reps: Int): OneRepMaxEstimate {
+    fun estimateAll(
+        weight: Double,
+        reps: Int,
+    ): OneRepMaxEstimate {
         val epley = estimate(weight, reps, OneRepMaxFormula.EPLEY)
         val brzycki = estimate(weight, reps, OneRepMaxFormula.BRZYCKI)
         val lombardi = estimate(weight, reps, OneRepMaxFormula.LOMBARDI)
@@ -50,7 +53,10 @@ object OneRepMaxEngine {
         )
     }
 
-    fun workingWeightForPercent(oneRm: Double, percent: Int): Double {
+    fun workingWeightForPercent(
+        oneRm: Double,
+        percent: Int,
+    ): Double {
         if (!oneRm.isFinite() || oneRm <= 0.0 || percent <= 0) return 0.0
         return roundOneDecimal(oneRm * (percent / 100.0))
     }

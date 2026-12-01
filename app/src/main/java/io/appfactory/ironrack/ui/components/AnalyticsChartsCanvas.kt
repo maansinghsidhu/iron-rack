@@ -126,10 +126,11 @@ private fun DrawScope.drawProgressSeries(
         }
 
     if (coords.size >= 2) {
-        val path = Path().apply {
-            moveTo(coords.first().x, coords.first().y)
-            coords.drop(1).forEach { lineTo(it.x, it.y) }
-        }
+        val path =
+            Path().apply {
+                moveTo(coords.first().x, coords.first().y)
+                coords.drop(1).forEach { lineTo(it.x, it.y) }
+            }
         drawPath(path, color = lineColor, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
     }
 
@@ -190,7 +191,10 @@ fun VolumeSymmetryHeatmapCard(
 }
 
 @Composable
-private fun SymmetryMetricRow(metric: MuscleVolumeMetric, trackColor: Color) {
+private fun SymmetryMetricRow(
+    metric: MuscleVolumeMetric,
+    trackColor: Color,
+) {
     val barColor =
         when (metric.zone) {
             VolumeZone.BELOW_MEV -> PlateCobalt

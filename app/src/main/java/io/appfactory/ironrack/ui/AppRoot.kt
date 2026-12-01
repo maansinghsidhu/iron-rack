@@ -95,7 +95,10 @@ fun AppRoot(
     }
 }
 
-private fun dispatchLaunchAction(action: String?, onAction: (IronRackAction) -> Unit) {
+private fun dispatchLaunchAction(
+    action: String?,
+    onAction: (IronRackAction) -> Unit,
+) {
     when (action) {
         MainActivity.ACTION_START_WORKOUT -> onAction(IronRackAction.StartEmptyWorkout())
         MainActivity.ACTION_OPEN_PLATE_CALC -> onAction(IronRackAction.SelectTab(IronRackTab.PLATES))

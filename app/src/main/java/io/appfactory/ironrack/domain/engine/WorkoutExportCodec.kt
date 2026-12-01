@@ -78,7 +78,12 @@ object WorkoutExportCodec {
 
     fun importCsv(csvText: String): Result<List<WorkoutSession>> =
         runCatching {
-            val lines = csvText.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
+            val lines =
+                csvText
+                    .lineSequence()
+                    .map { it.trim() }
+                    .filter { it.isNotEmpty() }
+                    .toList()
             require(lines.size >= 2) { "CSV has no data rows." }
             val grouped = linkedMapOf<String, Pair<Triple<String, String, Long>, MutableList<WorkoutSet>>>()
             for (line in lines.drop(1)) {
@@ -161,7 +166,10 @@ object EncryptedBackupEngine {
     private const val PBKDF2_ITERATIONS = 65_536
     private const val KEY_BITS = 256
 
-    fun encrypt(plaintext: String, passphrase: String): Result<String> =
+    fun encrypt(
+        plaintext: String,
+        passphrase: String,
+    ): Result<String> =
         runCatching {
             require(passphrase.length >= 6) { "Passphrase must be at least 6 characters." }
             val random = SecureRandom()
@@ -178,7 +186,10 @@ object EncryptedBackupEngine {
             MAGIC_PREFIX + Base64.getEncoder().encodeToString(combined)
         }
 
-    fun decrypt(encryptedBlob: String, passphrase: String): Result<String> =
+    fun decrypt(
+        encryptedBlob: String,
+        passphrase: String,
+    ): Result<String> =
         runCatching {
             require(encryptedBlob.startsWith(MAGIC_PREFIX)) { "Invalid IronRack encrypted backup header." }
             val raw = Base64.getDecoder().decode(encryptedBlob.removePrefix(MAGIC_PREFIX).trim())
@@ -192,7 +203,10 @@ object EncryptedBackupEngine {
             String(cipher.doFinal(ciphertext), Charsets.UTF_8)
         }
 
-    private fun deriveKey(passphrase: String, salt: ByteArray): SecretKeySpec {
+    private fun deriveKey(
+        passphrase: String,
+        salt: ByteArray,
+    ): SecretKeySpec {
         val factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
         val spec = PBEKeySpec(passphrase.toCharArray(), salt, PBKDF2_ITERATIONS, KEY_BITS)
         return SecretKeySpec(factory.generateSecret(spec).encoded, "AES")

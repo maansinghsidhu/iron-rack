@@ -19,8 +19,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -154,7 +154,10 @@ private fun LibrarySearchHeader(
 }
 
 @Composable
-private fun MuscleFilterStrip(selectedMuscle: MuscleGroup?, onSelect: (MuscleGroup?) -> Unit) {
+private fun MuscleFilterStrip(
+    selectedMuscle: MuscleGroup?,
+    onSelect: (MuscleGroup?) -> Unit,
+) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         item {
             FilterChip(

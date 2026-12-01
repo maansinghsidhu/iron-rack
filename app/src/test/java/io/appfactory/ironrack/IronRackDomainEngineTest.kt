@@ -137,7 +137,13 @@ class IronRackDomainEngineTest {
         assertEquals(5, ramp.size)
         assertEquals(listOf(40, 60, 75, 85, 100), ramp.map { it.percentOfWorking })
         assertEquals(listOf(40.0, 60.0, 75.0, 85.0, 100.0), ramp.map { it.targetWeight })
-        assertEquals(listOf(25.0, 15.0), ramp.last().solution.perSidePlates.map { it.weight })
+        assertEquals(
+            listOf(25.0, 15.0),
+            ramp
+                .last()
+                .solution.perSidePlates
+                .map { it.weight },
+        )
     }
 
     @Test

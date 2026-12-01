@@ -55,7 +55,10 @@ class RestTimerController(
 
     private var timerJob: Job? = null
 
-    fun start(seconds: Int, label: String = "Rest Timer") {
+    fun start(
+        seconds: Int,
+        label: String = "Rest Timer",
+    ) {
         val clamped = seconds.coerceIn(10, 600)
         timerJob?.cancel()
         _state.value =
@@ -155,7 +158,8 @@ class RestTimerController(
                 )
 
             val notification =
-                NotificationCompat.Builder(context, CHANNEL_ID)
+                NotificationCompat
+                    .Builder(context, CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_tile_rest_timer)
                     .setContentTitle("${timerState.label} · ${timerState.formattedTime}")
                     .setContentText("Next set ready soon — tap +30s or Skip")
@@ -176,7 +180,8 @@ class RestTimerController(
         runCatching {
             ensureChannel()
             val notification =
-                NotificationCompat.Builder(context, CHANNEL_ID)
+                NotificationCompat
+                    .Builder(context, CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_notif_barbell)
                     .setContentTitle("Rest Complete — Time to Lift")
                     .setContentText("$label finished. Chalk up for your next working set.")
@@ -202,7 +207,10 @@ class RestTimerController(
 }
 
 class RestTimerActionReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent?) {
+    override fun onReceive(
+        context: Context,
+        intent: Intent?,
+    ) {
         val app = context.applicationContext as? IronRackApplication ?: return
         when (intent?.action) {
             RestTimerController.ACTION_ADD_30 -> app.container.restTimerController.addSeconds(30)
