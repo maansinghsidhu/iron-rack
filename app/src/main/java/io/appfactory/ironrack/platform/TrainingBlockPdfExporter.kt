@@ -60,7 +60,8 @@ object TrainingBlockPdfExporter {
             var y = 48f
             canvas.drawText("IRONRACK — TRAINING BLOCK PROGRESS REPORT", 36f, y, titlePaint)
             y += 22f
-            val blockTitle = mesocycle?.let { "${it.name} (Week ${it.currentWeek}/${it.weeksCount})" } ?: "Open Training Log"
+            val blockTitle =
+                mesocycle?.let { "${it.name} (Week ${it.currentWeek}/${it.weeksCount})" } ?: "Open Training Log"
             canvas.drawText(blockTitle, 36f, y, subPaint)
             y += 28f
 
@@ -68,9 +69,14 @@ object TrainingBlockPdfExporter {
             val totalPrs = sessions.sumOf { it.prCount }
             canvas.drawText("SUMMARY METRICS", 36f, y, headerPaint)
             y += 18f
-            canvas.drawText("Logged Sessions: ${sessions.size}   |   Total Tonnage: $totalTonnage ${unit.shortLabel}   |   PRs: $totalPrs", 36f, y, bodyPaint)
+            val summaryLine =
+                "Logged Sessions: ${sessions.size} | Tonnage: $totalTonnage ${unit.shortLabel} | PRs: $totalPrs"
+            canvas.drawText(summaryLine, 36f, y, bodyPaint)
             y += 16f
-            canvas.drawText("Weekly Symmetry Score: ${symmetry.balanceScore}/100   |   Push/Pull: ${symmetry.pushSets}v${symmetry.pullSets}", 36f, y, bodyPaint)
+            val symLine =
+                "Weekly Symmetry Score: ${symmetry.balanceScore}/100 | " +
+                    "Push/Pull: ${symmetry.pushSets}v${symmetry.pullSets}"
+            canvas.drawText(symLine, 36f, y, bodyPaint)
             y += 16f
             canvas.drawText("Coach Note: ${symmetry.coachingNote}", 36f, y, bodyPaint)
             y += 28f
@@ -93,12 +99,10 @@ object TrainingBlockPdfExporter {
             for (session in sessions.take(10)) {
                 if (y > PAGE_HEIGHT - 50f) break
                 val vol = unit.fromKg(session.totalTonnageKg).toLong()
-                canvas.drawText(
-                    "• ${session.title} — ${session.workingSetCount} sets · $vol ${unit.shortLabel} · ${session.prCount} PRs",
-                    44f,
-                    y,
-                    bodyPaint,
-                )
+                val sessionLine =
+                    "• ${session.title} — ${session.workingSetCount} sets · $vol ${unit.shortLabel} · " +
+                        "${session.prCount} PRs"
+                canvas.drawText(sessionLine, 44f, y, bodyPaint)
                 y += 15f
             }
 

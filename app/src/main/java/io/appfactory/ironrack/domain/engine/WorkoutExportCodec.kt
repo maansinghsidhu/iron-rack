@@ -50,7 +50,10 @@ object WorkoutExportCodec {
 
     fun exportCsv(sessions: List<WorkoutSession>): String {
         val sb = StringBuilder()
-        sb.appendLine("session_id,session_title,started_epoch_ms,exercise_id,exercise_name,set_num,weight_kg,reps,rpe,type,pr")
+        sb.appendLine(
+            "session_id,session_title,started_epoch_ms,exercise_id," +
+                "exercise_name,set_num,weight_kg,reps,rpe,type,pr",
+        )
         for (session in sessions.sortedByDescending { it.startedAtEpochMs }) {
             for (set in session.sets) {
                 sb.appendLine(

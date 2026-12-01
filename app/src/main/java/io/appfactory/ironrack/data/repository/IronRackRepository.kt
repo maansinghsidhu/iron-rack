@@ -14,14 +14,13 @@ import io.appfactory.ironrack.domain.model.MesocyclePlan
 import io.appfactory.ironrack.domain.model.OneRepMaxFormula
 import io.appfactory.ironrack.domain.model.RoutineTemplate
 import io.appfactory.ironrack.domain.model.WorkoutSession
-import io.appfactory.ironrack.domain.model.WorkoutSet
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import java.util.UUID
 
 class IronRackRepository(
-    private val database: IronRackDatabase,
+    internal val database: IronRackDatabase,
 ) {
     val allExercises: Flow<List<Exercise>> =
         database.customExerciseDao().observeAll().map { customEntities ->
@@ -52,9 +51,6 @@ class IronRackRepository(
         val setsBySession = database.workoutDao().getAllSetsSnapshot().map { it.toDomain() }.groupBy { it.sessionId }
         return sessions.map { it.toDomain(setsBySession[it.id].orEmpty()) }
     }
-
-    suspend fun getAllExercisesSnapshot(): List<Exercise> =
-        ExerciseCatalog.builtInExercises + database.customExerciseDao().getAllSnapshot().map { it.toDomain() }
 
     suspend fun saveWorkoutSession(
         session: WorkoutSession,
@@ -113,54 +109,45 @@ class IronRackRepository(
             database.mesocycleDao().upsert(StarterPrograms.defaultMesocycle(nowEpochMs).toEntity())
         }
     }
-
-    suspend fun exportJsonBackup(nowEpochMs: Long = System.currentTimeMillis()): String {
-        val payload =
-            IronRackBackupPayload(
-                exportedAtEpochMs = nowEpochMs,
-                customExercises = database.customExerciseDao().getAllSnapshot().map { it.toDomain() },
-                customRoutines = database.customRoutineDao().getAllSnapshot().map { it.toDomain() },
-                sessions = getSessionsSnapshot(),
-                activeMesocycle = database.mesocycleDao().getActiveSnapshot()?.toDomain(),
-            )
-        return WorkoutExportCodec.encodeJson(payload)
-    }
-
-    suspend fun importJsonBackup(rawJson: String): Result<Int> =
-        WorkoutExportCodec.decodeJson(rawJson).mapCatching { payload ->
-            if (payload.customExercises.isNotEmpty()) {
-                database.customExerciseDao().upsertAll(payload.customExercises.map { it.toEntity() })
-            }
-            if (payload.customRoutines.isNotEmpty()) {
-                database.customRoutineDao().upsertAll(payload.customRoutines.map { it.toEntity() })
-            }
-            for (session in payload.sessions) {
-                database.workoutDao().upsertSession(session.toEntity())
-                database.workoutDao().upsertSets(session.sets.map { it.toEntity() })
-            }
-            payload.activeMesocycle?.let { database.mesocycleDao().upsert(it.toEntity()) }
-            payload.sessions.size
-        }
-
-    suspend fun exportCsvHistory(): String = WorkoutExportCodec.exportCsv(getSessionsSnapshot())
-
-    suspend fun importCsvHistory(csvText: String): Result<Int> =
-        WorkoutExportCodec.importCsv(csvText).mapCatching { sessions ->
-            for (session in sessions) {
-                database.workoutDao().upsertSession(session.toEntity())
-                database.workoutDao().upsertSets(session.sets.map { it.toEntity() })
-            }
-            sessions.size
-        }
-
-    suspend fun exportEncryptedBackup(passphrase: String): Result<String> {
-        val json = exportJsonBackup()
-        return EncryptedBackupEngine.encrypt(json, passphrase)
-    }
-
-    suspend fun importEncryptedBackup(blob: String, passphrase: String): Result<Int> =
-        EncryptedBackupEngine.decrypt(blob, passphrase).fold(
-            onSuccess = { json -> importJsonBackup(json) },
-            onFailure = { Result.failure(it) },
-        )
 }
+
+suspend fun IronRackRepository.exportJsonBackup(nowEpochMs: Long = System.currentTimeMillis()): String {
+    val payload =
+        IronRackBackupPayload(
+            exportedAtEpochMs = nowEpochMs,
+            customExercises = database.customExerciseDao().getAllSnapshot().map { it.toDomain() },
+            customRoutines = database.customRoutineDao().getAllSnapshot().map { it.toDomain() },
+            sessions = getSessionsSnapshot(),
+            activeMesocycle = database.mesocycleDao().getActiveSnapshot()?.toDomain(),
+        )
+    return WorkoutExportCodec.encodeJson(payload)
+}
+
+suspend fun IronRackRepository.importJsonBackup(rawJson: String): Result<Int> =
+    WorkoutExportCodec.decodeJson(rawJson).mapCatching { payload ->
+        if (payload.customExercises.isNotEmpty()) {
+            database.customExerciseDao().upsertAll(payload.customExercises.map { it.toEntity() })
+        }
+        if (payload.customRoutines.isNotEmpty()) {
+            database.customRoutineDao().upsertAll(payload.customRoutines.map { it.toEntity() })
+        }
+        for (session in payload.sessions) {
+            database.workoutDao().upsertSession(session.toEntity())
+            database.workoutDao().upsertSets(session.sets.map { it.toEntity() })
+        }
+        payload.activeMesocycle?.let { database.mesocycleDao().upsert(it.toEntity()) }
+        payload.sessions.size
+    }
+
+suspend fun IronRackRepository.exportCsvHistory(): String = WorkoutExportCodec.exportCsv(getSessionsSnapshot())
+
+suspend fun IronRackRepository.exportEncryptedBackup(passphrase: String): Result<String> {
+    val json = exportJsonBackup()
+    return EncryptedBackupEngine.encrypt(json, passphrase)
+}
+
+suspend fun IronRackRepository.importEncryptedBackup(blob: String, passphrase: String): Result<Int> =
+    EncryptedBackupEngine.decrypt(blob, passphrase).fold(
+        onSuccess = { json -> importJsonBackup(json) },
+        onFailure = { Result.failure(it) },
+    )

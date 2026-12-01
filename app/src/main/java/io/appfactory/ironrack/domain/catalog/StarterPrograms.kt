@@ -151,12 +151,12 @@ object StarterPrograms {
                 notes = "Paused reps on bench felt snappy.",
                 sets =
                     listOf(
-                        sampleSet("sp1", "sample_push_1", "barbell_bench_press", "Barbell Bench Press", 1, 90.0, 5, 7.5, false, pushTime),
-                        sampleSet("sp2", "sample_push_1", "barbell_bench_press", "Barbell Bench Press", 2, 95.0, 5, 8.0, false, pushTime),
-                        sampleSet("sp3", "sample_push_1", "barbell_bench_press", "Barbell Bench Press", 3, 100.0, 5, 8.5, true, pushTime),
-                        sampleSet("sp4", "sample_push_1", "overhead_press", "Barbell Overhead Press", 1, 60.0, 6, 8.0, false, pushTime),
-                        sampleSet("sp5", "sample_push_1", "overhead_press", "Barbell Overhead Press", 2, 62.5, 6, 8.5, true, pushTime),
-                        sampleSet("sp6", "sample_push_1", "cable_rope_pushdown", "Cable Rope Pushdown", 1, 32.5, 12, 8.0, false, pushTime),
+                        sampleSet("sp1", "sample_push_1", "barbell_bench_press", 1, 90.0, 5, 7.5, false, pushTime),
+                        sampleSet("sp2", "sample_push_1", "barbell_bench_press", 2, 95.0, 5, 8.0, false, pushTime),
+                        sampleSet("sp3", "sample_push_1", "barbell_bench_press", 3, 100.0, 5, 8.5, true, pushTime),
+                        sampleSet("sp4", "sample_push_1", "overhead_press", 1, 60.0, 6, 8.0, false, pushTime),
+                        sampleSet("sp5", "sample_push_1", "overhead_press", 2, 62.5, 6, 8.5, true, pushTime),
+                        sampleSet("sp6", "sample_push_1", "cable_rope_pushdown", 1, 32.5, 12, 8.0, false, pushTime),
                     ),
             ),
             WorkoutSession(
@@ -168,11 +168,11 @@ object StarterPrograms {
                 notes = "Clean bar speed off the floor.",
                 sets =
                     listOf(
-                        sampleSet("sl1", "sample_pull_1", "conventional_deadlift", "Conventional Barbell Deadlift", 1, 140.0, 5, 7.5, false, pullTime),
-                        sampleSet("sl2", "sample_pull_1", "conventional_deadlift", "Conventional Barbell Deadlift", 2, 150.0, 5, 8.5, true, pullTime),
-                        sampleSet("sl3", "sample_pull_1", "barbell_row", "Barbell Bent-Over Row", 1, 80.0, 8, 8.0, false, pullTime),
-                        sampleSet("sl4", "sample_pull_1", "barbell_row", "Barbell Bent-Over Row", 2, 82.5, 8, 8.5, true, pullTime),
-                        sampleSet("sl5", "sample_pull_1", "ez_bar_curl", "EZ-Bar Standing Curl", 1, 35.0, 10, 8.0, false, pullTime),
+                        sampleSet("sl1", "sample_pull_1", "conventional_deadlift", 1, 140.0, 5, 7.5, false, pullTime),
+                        sampleSet("sl2", "sample_pull_1", "conventional_deadlift", 2, 150.0, 5, 8.5, true, pullTime),
+                        sampleSet("sl3", "sample_pull_1", "barbell_row", 1, 80.0, 8, 8.0, false, pullTime),
+                        sampleSet("sl4", "sample_pull_1", "barbell_row", 2, 82.5, 8, 8.5, true, pullTime),
+                        sampleSet("sl5", "sample_pull_1", "ez_bar_curl", 1, 35.0, 10, 8.0, false, pullTime),
                     ),
             ),
             WorkoutSession(
@@ -184,11 +184,11 @@ object StarterPrograms {
                 notes = "Deep squat depth with 3-min rest.",
                 sets =
                     listOf(
-                        sampleSet("sq1", "sample_legs_1", "barbell_back_squat", "Barbell Back Squat", 1, 115.0, 5, 7.5, false, legsTime),
-                        sampleSet("sq2", "sample_legs_1", "barbell_back_squat", "Barbell Back Squat", 2, 122.5, 5, 8.0, false, legsTime),
-                        sampleSet("sq3", "sample_legs_1", "barbell_back_squat", "Barbell Back Squat", 3, 127.5, 5, 8.5, true, legsTime),
-                        sampleSet("sq4", "sample_legs_1", "romanian_deadlift", "Barbell Romanian Deadlift", 1, 100.0, 8, 8.0, false, legsTime),
-                        sampleSet("sq5", "sample_legs_1", "romanian_deadlift", "Barbell Romanian Deadlift", 2, 105.0, 8, 8.5, true, legsTime),
+                        sampleSet("sq1", "sample_legs_1", "barbell_back_squat", 1, 115.0, 5, 7.5, false, legsTime),
+                        sampleSet("sq2", "sample_legs_1", "barbell_back_squat", 2, 122.5, 5, 8.0, false, legsTime),
+                        sampleSet("sq3", "sample_legs_1", "barbell_back_squat", 3, 127.5, 5, 8.5, true, legsTime),
+                        sampleSet("sq4", "sample_legs_1", "romanian_deadlift", 1, 100.0, 8, 8.0, false, legsTime),
+                        sampleSet("sq5", "sample_legs_1", "romanian_deadlift", 2, 105.0, 8, 8.5, true, legsTime),
                     ),
             ),
         )
@@ -199,7 +199,6 @@ object StarterPrograms {
         id: String,
         sessionId: String,
         exerciseId: String,
-        name: String,
         setNum: Int,
         weightKg: Double,
         reps: Int,
@@ -211,7 +210,7 @@ object StarterPrograms {
             id = id,
             sessionId = sessionId,
             exerciseId = exerciseId,
-            exerciseName = name,
+            exerciseName = ExerciseCatalog.exercisesById[exerciseId]?.name ?: exerciseId,
             setNumber = setNum,
             weightKg = weightKg,
             reps = reps,

@@ -37,31 +37,44 @@ data class PrEvaluation(
 object ProgressiveOverloadEngine {
     private const val SEVEN_DAYS_MS = 7L * 24L * 60L * 60L * 1000L
 
+    private val coreSymmetryGroups =
+        listOf(
+            MuscleGroup.CHEST,
+            MuscleGroup.BACK,
+            MuscleGroup.QUADS,
+            MuscleGroup.HAMSTRINGS,
+            MuscleGroup.GLUTES,
+            MuscleGroup.SHOULDERS,
+            MuscleGroup.BICEPS,
+            MuscleGroup.TRICEPS,
+            MuscleGroup.CORE,
+        )
+
     fun evaluatePr(
         candidate: WorkoutSet,
         historicalSetsForExercise: List<WorkoutSet>,
         formula: OneRepMaxFormula = OneRepMaxFormula.EPLEY,
     ): PrEvaluation {
-        if (!candidate.completed || candidate.setType == SetType.WARMUP || candidate.weightKg <= 0.0) {
-            return PrEvaluation(isWeightPr = false, isOneRmPr = false, isVolumePr = false)
-        }
+        val eligible = candidate.completed && candidate.setType != SetType.WARMUP && candidate.weightKg > 0.0
         val prior =
             historicalSetsForExercise.filter {
                 it.id != candidate.id && it.completed && it.setType != SetType.WARMUP && it.weightKg > 0.0
             }
-        if (prior.isEmpty()) {
-            return PrEvaluation(isWeightPr = true, isOneRmPr = true, isVolumePr = true)
+        return when {
+            !eligible -> PrEvaluation(isWeightPr = false, isOneRmPr = false, isVolumePr = false)
+            prior.isEmpty() -> PrEvaluation(isWeightPr = true, isOneRmPr = true, isVolumePr = true)
+            else -> {
+                val bestWeight = prior.maxOf { it.weightKg }
+                val best1Rm = prior.maxOf { OneRepMaxEngine.estimate(it.weightKg, it.reps, formula) }
+                val bestVol = prior.maxOf { it.volumeKg }
+                val candidate1Rm = OneRepMaxEngine.estimate(candidate.weightKg, candidate.reps, formula)
+                PrEvaluation(
+                    isWeightPr = candidate.weightKg > bestWeight,
+                    isOneRmPr = candidate1Rm > best1Rm,
+                    isVolumePr = candidate.volumeKg > bestVol,
+                )
+            }
         }
-        val bestWeight = prior.maxOf { it.weightKg }
-        val best1Rm = prior.maxOf { OneRepMaxEngine.estimate(it.weightKg, it.reps, formula) }
-        val bestVol = prior.maxOf { it.volumeKg }
-        val candidate1Rm = OneRepMaxEngine.estimate(candidate.weightKg, candidate.reps, formula)
-
-        return PrEvaluation(
-            isWeightPr = candidate.weightKg > bestWeight,
-            isOneRmPr = candidate1Rm > best1Rm,
-            isVolumePr = candidate.volumeKg > bestVol,
-        )
     }
 
     fun buildExerciseHistory(
@@ -74,7 +87,10 @@ object ProgressiveOverloadEngine {
             .mapNotNull { session ->
                 val matching =
                     session.sets.filter {
-                        it.exerciseId == exerciseId && it.completed && it.setType != SetType.WARMUP && it.weightKg > 0.0
+                        it.exerciseId == exerciseId &&
+                            it.completed &&
+                            it.setType != SetType.WARMUP &&
+                            it.weightKg > 0.0
                     }
                 if (matching.isEmpty()) return@mapNotNull null
                 val best1Rm = matching.maxOf { OneRepMaxEngine.estimate(it.weightKg, it.reps, formula) }
@@ -100,8 +116,7 @@ object ProgressiveOverloadEngine {
         val rpeSpan = (plan.targetRpeEnd - plan.targetRpeStart).coerceAtLeast(0.0)
 
         return (1..totalWeeks).map { week ->
-            val isDeload = week == deloadWeek
-            if (isDeload) {
+            if (week == deloadWeek) {
                 MesocycleWeekTarget(
                     weekNumber = week,
                     isDeload = true,
@@ -121,14 +136,7 @@ object ProgressiveOverloadEngine {
                         week == totalWeeks - 1 -> "Overreach peak: push top sets before next week's deload."
                         else -> "Progressive overload: add +${plan.progressionIncrementKg} kg or +1 rep."
                     }
-                MesocycleWeekTarget(
-                    weekNumber = week,
-                    isDeload = false,
-                    intensityPercent = intensity,
-                    volumeMultiplier = volMult,
-                    targetRpe = rpe,
-                    guidance = note,
-                )
+                MesocycleWeekTarget(week, false, intensity, volMult, rpe, note)
             }
         }
     }
@@ -147,50 +155,17 @@ object ProgressiveOverloadEngine {
 
         val setCountMap = mutableMapOf<MuscleGroup, Int>()
         val tonnageMap = mutableMapOf<MuscleGroup, Double>()
-
         for (set in recentSets) {
-            val ex = exercisesById[set.exerciseId] ?: continue
-            setCountMap[ex.primaryMuscle] = (setCountMap[ex.primaryMuscle] ?: 0) + 1
-            tonnageMap[ex.primaryMuscle] = (tonnageMap[ex.primaryMuscle] ?: 0.0) + set.volumeKg
+            val muscle = exercisesById[set.exerciseId]?.primaryMuscle ?: continue
+            setCountMap[muscle] = (setCountMap[muscle] ?: 0) + 1
+            tonnageMap[muscle] = (tonnageMap[muscle] ?: 0.0) + set.volumeKg
         }
 
-        val coreGroups =
-            listOf(
-                MuscleGroup.CHEST,
-                MuscleGroup.BACK,
-                MuscleGroup.QUADS,
-                MuscleGroup.HAMSTRINGS,
-                MuscleGroup.GLUTES,
-                MuscleGroup.SHOULDERS,
-                MuscleGroup.BICEPS,
-                MuscleGroup.TRICEPS,
-                MuscleGroup.CORE,
-            )
-
-        val metrics =
-            coreGroups.map { group ->
-                val sets = setCountMap[group] ?: 0
-                val tonnage = tonnageMap[group] ?: 0.0
-                val zone =
-                    when {
-                        sets < group.weeklyMinSets -> VolumeZone.BELOW_MEV
-                        sets <= group.weeklyOptimalSets -> VolumeZone.OPTIMAL
-                        sets <= group.weeklyMaxSets -> VolumeZone.HIGH_MRV
-                        else -> VolumeZone.OVER_MRV
-                    }
-                val ratio = (sets.toFloat() / group.weeklyMaxSets.toFloat()).coerceIn(0f, 1.15f)
-                MuscleVolumeMetric(group, sets, tonnage, zone, ratio)
-            }
-
-        val pushSets = (setCountMap[MuscleGroup.CHEST] ?: 0) +
-            (setCountMap[MuscleGroup.SHOULDERS] ?: 0) +
-            (setCountMap[MuscleGroup.TRICEPS] ?: 0)
-        val pullSets = (setCountMap[MuscleGroup.BACK] ?: 0) + (setCountMap[MuscleGroup.BICEPS] ?: 0)
-        val lowerSets = (setCountMap[MuscleGroup.QUADS] ?: 0) +
-            (setCountMap[MuscleGroup.HAMSTRINGS] ?: 0) +
-            (setCountMap[MuscleGroup.GLUTES] ?: 0)
+        val metrics = buildMuscleMetrics(setCountMap, tonnageMap)
+        val pushSets = sumGroups(setCountMap, MuscleGroup.CHEST, MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS)
+        val pullSets = sumGroups(setCountMap, MuscleGroup.BACK, MuscleGroup.BICEPS)
+        val lowerSets = sumGroups(setCountMap, MuscleGroup.QUADS, MuscleGroup.HAMSTRINGS, MuscleGroup.GLUTES)
         val upperSets = pushSets + pullSets
-
         val pushPullRatio =
             if (pullSets > 0) ((pushSets.toDouble() / pullSets.toDouble()) * 100.0).roundToInt() / 100.0 else 0.0
 
@@ -200,15 +175,7 @@ object ProgressiveOverloadEngine {
             if (recentSets.isEmpty()) {
                 0
             } else {
-                ((optimalGroups * 100 / coreGroups.size) - ratioPenalty).coerceIn(20, 100)
-            }
-
-        val coachingNote =
-            when {
-                recentSets.isEmpty() -> "Log a week of workouts to unlock muscle-group symmetry analysis."
-                pushSets > pullSets + 4 -> "Push volume exceeds Pull (${pushSets}v$pullSets) — add rows or face pulls."
-                lowerSets < (upperSets / 3).coerceAtLeast(4) -> "Lower-body sets lag upper body — add squat/hinge work."
-                else -> "Solid weekly balance across push, pull, and lower-body patterns."
+                ((optimalGroups * 100 / coreSymmetryGroups.size) - ratioPenalty).coerceIn(20, 100)
             }
 
         return SymmetryReport(
@@ -219,7 +186,42 @@ object ProgressiveOverloadEngine {
             lowerSets = lowerSets,
             upperSets = upperSets,
             balanceScore = balanceScore,
-            coachingNote = coachingNote,
+            coachingNote = buildSymmetryNote(recentSets.isEmpty(), pushSets, pullSets, lowerSets, upperSets),
         )
     }
+
+    private fun buildMuscleMetrics(
+        setCountMap: Map<MuscleGroup, Int>,
+        tonnageMap: Map<MuscleGroup, Double>,
+    ): List<MuscleVolumeMetric> =
+        coreSymmetryGroups.map { group ->
+            val sets = setCountMap[group] ?: 0
+            val tonnage = tonnageMap[group] ?: 0.0
+            val zone =
+                when {
+                    sets < group.weeklyMinSets -> VolumeZone.BELOW_MEV
+                    sets <= group.weeklyOptimalSets -> VolumeZone.OPTIMAL
+                    sets <= group.weeklyMaxSets -> VolumeZone.HIGH_MRV
+                    else -> VolumeZone.OVER_MRV
+                }
+            val ratio = (sets.toFloat() / group.weeklyMaxSets.toFloat()).coerceIn(0f, 1.15f)
+            MuscleVolumeMetric(group, sets, tonnage, zone, ratio)
+        }
+
+    private fun sumGroups(counts: Map<MuscleGroup, Int>, vararg groups: MuscleGroup): Int =
+        groups.sumOf { counts[it] ?: 0 }
+
+    private fun buildSymmetryNote(
+        isEmpty: Boolean,
+        pushSets: Int,
+        pullSets: Int,
+        lowerSets: Int,
+        upperSets: Int,
+    ): String =
+        when {
+            isEmpty -> "Log a week of workouts to unlock muscle-group symmetry analysis."
+            pushSets > pullSets + 4 -> "Push volume exceeds Pull (${pushSets}v$pullSets) — add rows or face pulls."
+            lowerSets < (upperSets / 3).coerceAtLeast(4) -> "Lower-body sets lag upper body — add squat/hinge work."
+            else -> "Solid weekly balance across push, pull, and lower-body patterns."
+        }
 }

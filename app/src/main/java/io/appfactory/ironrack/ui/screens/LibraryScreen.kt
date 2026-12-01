@@ -73,47 +73,20 @@ fun LibraryScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("EXERCISE LIBRARY (${state.exercises.size})", style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    FilledTonalButton(
-                        onClick = { showAddExerciseDialog = true },
-                        modifier = Modifier.weight(1f).height(48.dp).testTag("btn_add_custom_exercise"),
-                    ) { Text("+ Custom Lift", maxLines = 1) }
-                    OutlinedButton(
-                        onClick = { showAddRoutineDialog = true },
-                        modifier = Modifier.weight(1f).height(48.dp).testTag("btn_add_custom_routine"),
-                    ) { Text("+ Custom Routine", maxLines = 1) }
-                }
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    label = { Text("Search exercises or equipment") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("input_library_search"),
-                )
-            }
+            LibrarySearchHeader(
+                exerciseCount = state.exercises.size,
+                query = query,
+                onQueryChange = { query = it },
+                onAddExercise = { showAddExerciseDialog = true },
+                onAddRoutine = { showAddRoutineDialog = true },
+            )
         }
-
         item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                item {
-                    FilterChip(
-                        selected = selectedMuscle == null,
-                        onClick = { selectedMuscleName = null },
-                        label = { Text("All", maxLines = 1) },
-                    )
-                }
-                items(MuscleGroup.entries) { muscle ->
-                    FilterChip(
-                        selected = selectedMuscle == muscle,
-                        onClick = { selectedMuscleName = muscle.name },
-                        label = { Text(muscle.displayName, maxLines = 1) },
-                    )
-                }
-            }
+            MuscleFilterStrip(
+                selectedMuscle = selectedMuscle,
+                onSelect = { selectedMuscleName = it?.name },
+            )
         }
-
         items(filtered, key = { it.id }) { exercise ->
             ExerciseLibraryCard(
                 exercise = exercise,
@@ -146,6 +119,61 @@ fun LibraryScreen(
 }
 
 @Composable
+private fun LibrarySearchHeader(
+    exerciseCount: Int,
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onAddExercise: () -> Unit,
+    onAddRoutine: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = "EXERCISE LIBRARY ($exerciseCount)",
+            style = MaterialTheme.typography.headlineMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            FilledTonalButton(
+                onClick = onAddExercise,
+                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_add_custom_exercise"),
+            ) { Text("+ Custom Lift", maxLines = 1) }
+            OutlinedButton(
+                onClick = onAddRoutine,
+                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_add_custom_routine"),
+            ) { Text("+ Custom Routine", maxLines = 1) }
+        }
+        OutlinedTextField(
+            value = query,
+            onValueChange = onQueryChange,
+            label = { Text("Search exercises or equipment") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("input_library_search"),
+        )
+    }
+}
+
+@Composable
+private fun MuscleFilterStrip(selectedMuscle: MuscleGroup?, onSelect: (MuscleGroup?) -> Unit) {
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        item {
+            FilterChip(
+                selected = selectedMuscle == null,
+                onClick = { onSelect(null) },
+                label = { Text("All", maxLines = 1) },
+            )
+        }
+        items(MuscleGroup.entries) { muscle ->
+            FilterChip(
+                selected = selectedMuscle == muscle,
+                onClick = { onSelect(muscle) },
+                label = { Text(muscle.displayName, maxLines = 1) },
+            )
+        }
+    }
+}
+
+@Composable
 private fun ExerciseLibraryCard(
     exercise: Exercise,
     hasActiveWorkout: Boolean,
@@ -168,9 +196,11 @@ private fun ExerciseLibraryCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                val meta =
+                    "${exercise.primaryMuscle.displayName} · ${exercise.equipment.displayName}" +
+                        if (exercise.isCustom) " · Custom" else ""
                 Text(
-                    text = "${exercise.primaryMuscle.displayName} · ${exercise.equipment.displayName}" +
-                        if (exercise.isCustom) " · Custom" else "",
+                    text = meta,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -203,6 +233,23 @@ private fun AddCustomExerciseDialog(
     var muscle by remember { mutableStateOf(MuscleGroup.CHEST) }
     var equip by remember { mutableStateOf(EquipmentType.BARBELL) }
     var cues by remember { mutableStateOf("") }
+    val muscleChoices =
+        listOf(
+            MuscleGroup.CHEST,
+            MuscleGroup.BACK,
+            MuscleGroup.QUADS,
+            MuscleGroup.SHOULDERS,
+            MuscleGroup.BICEPS,
+            MuscleGroup.CORE,
+        )
+    val equipChoices =
+        listOf(
+            EquipmentType.BARBELL,
+            EquipmentType.DUMBBELL,
+            EquipmentType.CABLE,
+            EquipmentType.MACHINE,
+            EquipmentType.BODYWEIGHT,
+        )
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -218,13 +265,13 @@ private fun AddCustomExerciseDialog(
                 )
                 Text("Primary Muscle", style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    listOf(MuscleGroup.CHEST, MuscleGroup.BACK, MuscleGroup.QUADS, MuscleGroup.SHOULDERS, MuscleGroup.BICEPS, MuscleGroup.CORE).forEach { m ->
+                    muscleChoices.forEach { m ->
                         FilterChip(selected = muscle == m, onClick = { muscle = m }, label = { Text(m.displayName) })
                     }
                 }
                 Text("Equipment", style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    listOf(EquipmentType.BARBELL, EquipmentType.DUMBBELL, EquipmentType.CABLE, EquipmentType.MACHINE, EquipmentType.BODYWEIGHT).forEach { e ->
+                    equipChoices.forEach { e ->
                         FilterChip(selected = equip == e, onClick = { equip = e }, label = { Text(e.displayName) })
                     }
                 }
@@ -238,10 +285,7 @@ private fun AddCustomExerciseDialog(
             }
         },
         confirmButton = {
-            Button(
-                enabled = name.isNotBlank(),
-                onClick = { onConfirm(name, muscle, equip, cues) },
-            ) { Text("Save") }
+            Button(enabled = name.isNotBlank(), onClick = { onConfirm(name, muscle, equip, cues) }) { Text("Save") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
@@ -279,10 +323,7 @@ private fun AddCustomRoutineDialog(
             }
         },
         confirmButton = {
-            Button(
-                enabled = name.isNotBlank(),
-                onClick = { onConfirm(name, desc, defaultIds) },
-            ) { Text("Create") }
+            Button(enabled = name.isNotBlank(), onClick = { onConfirm(name, desc, defaultIds) }) { Text("Create") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )

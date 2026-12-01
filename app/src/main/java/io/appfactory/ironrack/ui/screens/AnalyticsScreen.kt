@@ -64,7 +64,12 @@ fun AnalyticsScreen(
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("PROGRESSIVE OVERLOAD & 1RM", style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    text = "PROGRESSIVE OVERLOAD & 1RM",
+                    style = MaterialTheme.typography.headlineMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OneRepMaxFormula.entries.forEach { formula ->
                         FilterChip(
@@ -139,7 +144,9 @@ private fun ProAnalyticsLockedCard(onEnablePro: () -> Unit) {
     ) {
         Text("IRONRACK PRO ANALYTICS & AI COACH", style = MaterialTheme.typography.titleLarge, color = PlateGold)
         Text(
-            text = "Unlock Multi-Week Mesocycle & Deload Planner, Muscle-Group Weekly Symmetry Heatmap, AI Mesocycle Coach, and Printable PDF Reports.",
+            text =
+                "Unlock Multi-Week Mesocycle & Deload Planner, Muscle-Group Weekly Symmetry " +
+                    "Heatmap, AI Mesocycle Coach, and Printable PDF Reports.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -175,7 +182,12 @@ private fun MesocyclePlannerCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("MESOCYCLE & DELOAD PLANNER", style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    text = "MESOCYCLE & DELOAD PLANNER",
+                    style = MaterialTheme.typography.titleLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     text = plan?.let { "${it.name} · Week ${it.currentWeek}/${it.weeksCount}" } ?: "6-Week Block",
                     style = MaterialTheme.typography.bodySmall,
@@ -188,7 +200,10 @@ private fun MesocyclePlannerCard(
                 text = "PRO",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onTertiary,
-                modifier = Modifier.background(PlateGold, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 3.dp),
+                modifier =
+                    Modifier
+                        .background(PlateGold, RoundedCornerShape(6.dp))
+                        .padding(horizontal = 6.dp, vertical = 3.dp),
             )
         }
 
@@ -205,8 +220,10 @@ private fun MesocyclePlannerCard(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    val weekLabel =
+                        if (target.isDeload) "Week ${target.weekNumber} · DELOAD" else "Week ${target.weekNumber}"
                     Text(
-                        text = if (target.isDeload) "Week ${target.weekNumber} · DELOAD" else "Week ${target.weekNumber}",
+                        text = weekLabel,
                         style = MaterialTheme.typography.titleSmall,
                         color = if (target.isDeload) PlateEmerald else MaterialTheme.colorScheme.onSurface,
                     )
@@ -257,7 +274,9 @@ private fun AiMesocycleCoachCard(
     ) {
         Text("AI MESOCYCLE & DELOAD COACH", style = MaterialTheme.typography.titleLarge)
         Text(
-            text = "Analyzes recent volume, RPE, and PR plateaus to recommend next-week progressions and deload timing.",
+            text =
+                "Analyzes recent volume, RPE, and PR plateaus to recommend next-week " +
+                    "progressions and deload timing.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -284,7 +303,11 @@ private fun AiMesocycleCoachCard(
                         .testTag("ai_coach_result"),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text(recommendation.headline, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                Text(
+                    text = recommendation.headline,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
                 Text(recommendation.sourceLabel, style = TabularSmallStyle, color = MaterialTheme.colorScheme.secondary)
                 Text(recommendation.summary, style = MaterialTheme.typography.bodyMedium)
                 recommendation.progressionTargets.forEach { target ->

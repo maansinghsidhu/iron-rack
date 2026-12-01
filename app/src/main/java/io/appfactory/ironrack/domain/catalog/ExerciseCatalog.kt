@@ -28,28 +28,40 @@ object ExerciseCatalog {
         primary: MuscleGroup,
         equip: EquipmentType,
         compound: Boolean = true,
-        secondary: List<MuscleGroup> = emptyList(),
-        cues: String = "",
+    ): Exercise =
+        Exercise(
+            id = id,
+            name = name,
+            primaryMuscle = primary,
+            equipment = equip,
+            isCompound = compound,
+            isCustom = false,
+        )
+
+    private fun cueEx(
+        id: String,
+        name: String,
+        primary: MuscleGroup,
+        secondary: List<MuscleGroup>,
+        cues: String,
     ): Exercise =
         Exercise(
             id = id,
             name = name,
             primaryMuscle = primary,
             secondaryMuscles = secondary,
-            equipment = equip,
-            isCompound = compound,
+            equipment = EquipmentType.BARBELL,
+            isCompound = true,
             isCustom = false,
             cues = cues,
         )
 
     private fun chestExercises(): List<Exercise> =
         listOf(
-            ex(
+            cueEx(
                 "barbell_bench_press",
                 "Barbell Bench Press",
                 MuscleGroup.CHEST,
-                EquipmentType.BARBELL,
-                true,
                 listOf(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
                 "Retract scapulae, arch subtly, touch lower sternum.",
             ),
@@ -74,12 +86,10 @@ object ExerciseCatalog {
 
     private fun backExercises(): List<Exercise> =
         listOf(
-            ex(
+            cueEx(
                 "conventional_deadlift",
                 "Conventional Barbell Deadlift",
                 MuscleGroup.BACK,
-                EquipmentType.BARBELL,
-                true,
                 listOf(MuscleGroup.HAMSTRINGS, MuscleGroup.GLUTES),
                 "Pull slack out of bar, wedge hips, push floor away.",
             ),
@@ -106,12 +116,10 @@ object ExerciseCatalog {
 
     private fun quadExercises(): List<Exercise> =
         listOf(
-            ex(
+            cueEx(
                 "barbell_back_squat",
                 "Barbell Back Squat",
                 MuscleGroup.QUADS,
-                EquipmentType.BARBELL,
-                true,
                 listOf(MuscleGroup.GLUTES, MuscleGroup.CORE),
                 "Brace 360 degrees, root midfoot, drive knees out.",
             ),
@@ -134,12 +142,10 @@ object ExerciseCatalog {
 
     private fun posteriorChainExercises(): List<Exercise> =
         listOf(
-            ex(
+            cueEx(
                 "romanian_deadlift",
                 "Barbell Romanian Deadlift",
                 MuscleGroup.HAMSTRINGS,
-                EquipmentType.BARBELL,
-                true,
                 listOf(MuscleGroup.GLUTES, MuscleGroup.BACK),
                 "Soft knees, push hips back until deep hamstring stretch.",
             ),
@@ -151,7 +157,13 @@ object ExerciseCatalog {
             ex("single_leg_db_rdl", "Single-Leg DB RDL", MuscleGroup.HAMSTRINGS, EquipmentType.DUMBBELL),
             ex("lying_leg_curl", "Lying Leg Curl", MuscleGroup.HAMSTRINGS, EquipmentType.MACHINE, false),
             ex("seated_leg_curl", "Seated Leg Curl", MuscleGroup.HAMSTRINGS, EquipmentType.MACHINE, false),
-            ex("nordic_hamstring_curl", "Nordic Hamstring Curl", MuscleGroup.HAMSTRINGS, EquipmentType.BODYWEIGHT, false),
+            ex(
+                "nordic_hamstring_curl",
+                "Nordic Hamstring Curl",
+                MuscleGroup.HAMSTRINGS,
+                EquipmentType.BODYWEIGHT,
+                false,
+            ),
             ex("glute_ham_raise", "Glute-Ham Raise", MuscleGroup.HAMSTRINGS, EquipmentType.BODYWEIGHT),
             ex("cable_pull_through", "Cable Pull-Through", MuscleGroup.GLUTES, EquipmentType.CABLE),
             ex("cable_glute_kickback", "Cable Glute Kickback", MuscleGroup.GLUTES, EquipmentType.CABLE, false),
@@ -162,12 +174,10 @@ object ExerciseCatalog {
 
     private fun shoulderExercises(): List<Exercise> =
         listOf(
-            ex(
+            cueEx(
                 "overhead_press",
                 "Barbell Overhead Press",
                 MuscleGroup.SHOULDERS,
-                EquipmentType.BARBELL,
-                true,
                 listOf(MuscleGroup.TRICEPS, MuscleGroup.CORE),
                 "Squeeze glutes, press straight overhead, tuck head through.",
             ),

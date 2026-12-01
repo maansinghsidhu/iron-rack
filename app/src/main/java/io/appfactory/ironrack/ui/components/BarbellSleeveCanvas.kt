@@ -22,6 +22,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -33,11 +34,6 @@ import io.appfactory.ironrack.domain.model.PlateSpec
 import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
 
-/**
- * Signature interactive Canvas Barbell Plate-Loading Sleeve Visualizer.
- * Draws a knurled steel barbell shaft, shoulder collar, sleeve, and proportionally scaled
- * competition-calibrated plates for both sleeves.
- */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BarbellSleeveVisualizer(
@@ -47,17 +43,13 @@ fun BarbellSleeveVisualizer(
     val shaftColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
     val sleeveColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
     val knurlColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
-    val borderStroke = MaterialTheme.colorScheme.outline
 
     Column(
         modifier =
             modifier
                 .fillMaxWidth()
-                .background(
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    shape = RoundedCornerShape(14.dp),
-                )
-                .border(1.dp, borderStroke, RoundedCornerShape(14.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
                 .padding(14.dp)
                 .testTag("barbell_sleeve_canvas"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -74,13 +66,14 @@ fun BarbellSleeveVisualizer(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+            val summaryText =
+                if (solution.perSidePlates.isEmpty()) {
+                    "Empty Bar (${solution.unit.format(solution.barWeight)})"
+                } else {
+                    "${solution.perSidePlates.size} plates / side"
+                }
             Text(
-                text =
-                    if (solution.perSidePlates.isEmpty()) {
-                        "Empty Bar (${solution.unit.format(solution.barWeight)})"
-                    } else {
-                        "${solution.perSidePlates.size} plates / side"
-                    },
+                text = summaryText,
                 style = TabularSmallStyle,
                 color = MaterialTheme.colorScheme.primary,
                 maxLines = 1,
@@ -98,139 +91,10 @@ fun BarbellSleeveVisualizer(
                             "Barbell sleeve visualization loaded to ${solution.unit.format(solution.achievedWeight)}"
                     },
         ) {
-            val midY = size.height / 2f
-            val centerX = size.width / 2f
-            val shaftHeight = 14.dp.toPx()
-            val sleeveHeight = 20.dp.toPx()
-            val maxPlateHeight = size.height * 0.88f
-            val shoulderHalfSpan = size.width * 0.16f
-
-            // Center shaft
-            drawRoundRect(
-                color = shaftColor,
-                topLeft = Offset(centerX - shoulderHalfSpan, midY - shaftHeight / 2f),
-                size = Size(shoulderHalfSpan * 2f, shaftHeight),
-                cornerRadius = CornerRadius(4f, 4f),
-            )
-
-            // Knurling hash marks on center shaft
-            val knurlStep = 6.dp.toPx()
-            var kx = centerX - shoulderHalfSpan + 8.dp.toPx()
-            while (kx < centerX + shoulderHalfSpan - 8.dp.toPx()) {
-                drawLine(
-                    color = knurlColor,
-                    start = Offset(kx, midY - shaftHeight / 2f + 2f),
-                    end = Offset(kx, midY + shaftHeight / 2f - 2f),
-                    strokeWidth = 1.5f,
-                )
-                kx += knurlStep
-            }
-
-            // Left & Right Sleeves
-            val sleeveLength = (size.width / 2f) - shoulderHalfSpan - 8.dp.toPx()
-            drawRoundRect(
-                color = sleeveColor,
-                topLeft = Offset(8.dp.toPx(), midY - sleeveHeight / 2f),
-                size = Size(sleeveLength, sleeveHeight),
-                cornerRadius = CornerRadius(4f, 4f),
-            )
-            drawRoundRect(
-                color = sleeveColor,
-                topLeft = Offset(centerX + shoulderHalfSpan, midY - sleeveHeight / 2f),
-                size = Size(sleeveLength, sleeveHeight),
-                cornerRadius = CornerRadius(4f, 4f),
-            )
-
-            // Inner sleeve shoulders
-            val shoulderWidth = 8.dp.toPx()
-            val shoulderHeight = 36.dp.toPx()
-            drawRoundRect(
-                color = shaftColor,
-                topLeft = Offset(centerX - shoulderHalfSpan - shoulderWidth, midY - shoulderHeight / 2f),
-                size = Size(shoulderWidth, shoulderHeight),
-                cornerRadius = CornerRadius(3f, 3f),
-            )
-            drawRoundRect(
-                color = shaftColor,
-                topLeft = Offset(centerX + shoulderHalfSpan, midY - shoulderHeight / 2f),
-                size = Size(shoulderWidth, shoulderHeight),
-                cornerRadius = CornerRadius(3f, 3f),
-            )
-
-            // Plates stacked outward from both shoulders
-            val plates = solution.perSidePlates
-            val baseSlotWidth =
-                if (plates.isEmpty()) {
-                    14.dp.toPx()
-                } else {
-                    ((sleeveLength - 22.dp.toPx()) / plates.size.coerceAtLeast(1)).coerceIn(8.dp.toPx(), 18.dp.toPx())
-                }
-            val gap = 2.dp.toPx()
-            var rightCursor = centerX + shoulderHalfSpan + shoulderWidth + 3.dp.toPx()
-            var leftCursor = centerX - shoulderHalfSpan - shoulderWidth - 3.dp.toPx()
-
-            for (plate in plates) {
-                val pWidth = (baseSlotWidth * plate.thicknessRatio).coerceIn(7.dp.toPx(), 18.dp.toPx())
-                val pHeight = (maxPlateHeight * plate.heightRatio).coerceIn(34.dp.toPx(), maxPlateHeight)
-                val fillColor = Color(plate.colorHex)
-                val topY = midY - pHeight / 2f
-
-                // Right plate
-                drawRoundRect(
-                    color = fillColor,
-                    topLeft = Offset(rightCursor, topY),
-                    size = Size(pWidth, pHeight),
-                    cornerRadius = CornerRadius(4f, 4f),
-                )
-                drawRoundRect(
-                    color = Color.Black.copy(alpha = 0.35f),
-                    topLeft = Offset(rightCursor, topY),
-                    size = Size(pWidth, pHeight),
-                    cornerRadius = CornerRadius(4f, 4f),
-                    style = Stroke(width = 1.5f),
-                )
-
-                // Left plate
-                val leftX = leftCursor - pWidth
-                drawRoundRect(
-                    color = fillColor,
-                    topLeft = Offset(leftX, topY),
-                    size = Size(pWidth, pHeight),
-                    cornerRadius = CornerRadius(4f, 4f),
-                )
-                drawRoundRect(
-                    color = Color.Black.copy(alpha = 0.35f),
-                    topLeft = Offset(leftX, topY),
-                    size = Size(pWidth, pHeight),
-                    cornerRadius = CornerRadius(4f, 4f),
-                    style = Stroke(width = 1.5f),
-                )
-
-                rightCursor += pWidth + gap
-                leftCursor -= (pWidth + gap)
-            }
-
-            // Competition lock collars when collars enabled or plates present
-            if (solution.collarsTotal > 0.0 || plates.isNotEmpty()) {
-                val collarW = 8.dp.toPx()
-                val collarH = 30.dp.toPx()
-                val collarColor = if (solution.collarsTotal > 0.0) PlateGold else shaftColor
-                drawRoundRect(
-                    color = collarColor,
-                    topLeft = Offset(rightCursor + 2f, midY - collarH / 2f),
-                    size = Size(collarW, collarH),
-                    cornerRadius = CornerRadius(3f, 3f),
-                )
-                drawRoundRect(
-                    color = collarColor,
-                    topLeft = Offset(leftCursor - collarW - 2f, midY - collarH / 2f),
-                    size = Size(collarW, collarH),
-                    cornerRadius = CornerRadius(3f, 3f),
-                )
-            }
+            drawBarbellBase(shaftColor, sleeveColor, knurlColor)
+            drawLoadedPlates(solution, shaftColor)
         }
 
-        // Per-side plate breakdown badges
         if (solution.perSidePlates.isNotEmpty()) {
             val grouped = solution.perSidePlates.groupingBy { it.weight }.eachCount()
             FlowRow(
@@ -246,11 +110,120 @@ fun BarbellSleeveVisualizer(
     }
 }
 
+private fun DrawScope.drawBarbellBase(shaftColor: Color, sleeveColor: Color, knurlColor: Color) {
+    val midY = size.height / 2f
+    val centerX = size.width / 2f
+    val shaftHeight = 14.dp.toPx()
+    val sleeveHeight = 20.dp.toPx()
+    val shoulderHalfSpan = size.width * 0.16f
+    val sleeveLength = (size.width / 2f) - shoulderHalfSpan - 8.dp.toPx()
+
+    drawRoundRect(
+        color = shaftColor,
+        topLeft = Offset(centerX - shoulderHalfSpan, midY - shaftHeight / 2f),
+        size = Size(shoulderHalfSpan * 2f, shaftHeight),
+        cornerRadius = CornerRadius(4f, 4f),
+    )
+
+    val knurlStep = 6.dp.toPx()
+    var kx = centerX - shoulderHalfSpan + 8.dp.toPx()
+    while (kx < centerX + shoulderHalfSpan - 8.dp.toPx()) {
+        drawLine(
+            color = knurlColor,
+            start = Offset(kx, midY - shaftHeight / 2f + 2f),
+            end = Offset(kx, midY + shaftHeight / 2f - 2f),
+            strokeWidth = 1.5f,
+        )
+        kx += knurlStep
+    }
+
+    drawRoundRect(
+        color = sleeveColor,
+        topLeft = Offset(8.dp.toPx(), midY - sleeveHeight / 2f),
+        size = Size(sleeveLength, sleeveHeight),
+        cornerRadius = CornerRadius(4f, 4f),
+    )
+    drawRoundRect(
+        color = sleeveColor,
+        topLeft = Offset(centerX + shoulderHalfSpan, midY - sleeveHeight / 2f),
+        size = Size(sleeveLength, sleeveHeight),
+        cornerRadius = CornerRadius(4f, 4f),
+    )
+
+    val shoulderW = 8.dp.toPx()
+    val shoulderH = 36.dp.toPx()
+    drawRoundRect(
+        color = shaftColor,
+        topLeft = Offset(centerX - shoulderHalfSpan - shoulderW, midY - shoulderH / 2f),
+        size = Size(shoulderW, shoulderH),
+        cornerRadius = CornerRadius(3f, 3f),
+    )
+    drawRoundRect(
+        color = shaftColor,
+        topLeft = Offset(centerX + shoulderHalfSpan, midY - shoulderH / 2f),
+        size = Size(shoulderW, shoulderH),
+        cornerRadius = CornerRadius(3f, 3f),
+    )
+}
+
+private fun DrawScope.drawLoadedPlates(solution: PlateLoadSolution, shaftColor: Color) {
+    val midY = size.height / 2f
+    val centerX = size.width / 2f
+    val shoulderHalfSpan = size.width * 0.16f
+    val sleeveLength = (size.width / 2f) - shoulderHalfSpan - 8.dp.toPx()
+    val shoulderW = 8.dp.toPx()
+    val maxPlateH = size.height * 0.88f
+    val plates = solution.perSidePlates
+    val baseSlotW =
+        if (plates.isEmpty()) {
+            14.dp.toPx()
+        } else {
+            ((sleeveLength - 22.dp.toPx()) / plates.size.coerceAtLeast(1)).coerceIn(8.dp.toPx(), 18.dp.toPx())
+        }
+    val gap = 2.dp.toPx()
+    var rightCursor = centerX + shoulderHalfSpan + shoulderW + 3.dp.toPx()
+    var leftCursor = centerX - shoulderHalfSpan - shoulderW - 3.dp.toPx()
+
+    for (plate in plates) {
+        val pW = (baseSlotW * plate.thicknessRatio).coerceIn(7.dp.toPx(), 18.dp.toPx())
+        val pH = (maxPlateH * plate.heightRatio).coerceIn(34.dp.toPx(), maxPlateH)
+        val fill = Color(plate.colorHex)
+        val topY = midY - pH / 2f
+        drawPlateRect(rightCursor, topY, pW, pH, fill)
+        drawPlateRect(leftCursor - pW, topY, pW, pH, fill)
+        rightCursor += pW + gap
+        leftCursor -= (pW + gap)
+    }
+
+    if (solution.collarsTotal > 0.0 || plates.isNotEmpty()) {
+        val collarW = 8.dp.toPx()
+        val collarH = 30.dp.toPx()
+        val collarColor = if (solution.collarsTotal > 0.0) PlateGold else shaftColor
+        drawRoundRect(
+            color = collarColor,
+            topLeft = Offset(rightCursor + 2f, midY - collarH / 2f),
+            size = Size(collarW, collarH),
+            cornerRadius = CornerRadius(3f, 3f),
+        )
+        drawRoundRect(
+            color = collarColor,
+            topLeft = Offset(leftCursor - collarW - 2f, midY - collarH / 2f),
+            size = Size(collarW, collarH),
+            cornerRadius = CornerRadius(3f, 3f),
+        )
+    }
+}
+
+private fun DrawScope.drawPlateRect(x: Float, y: Float, w: Float, h: Float, fill: Color) {
+    drawRoundRect(fill, Offset(x, y), Size(w, h), CornerRadius(4f, 4f))
+    drawRoundRect(Color.Black.copy(alpha = 0.35f), Offset(x, y), Size(w, h), CornerRadius(4f, 4f), style = Stroke(1.5f))
+}
+
 @Composable
 private fun PlateBadgePill(spec: PlateSpec, countPerSide: Int) {
     val bg = Color(spec.colorHex)
-    val isLightPlate = spec.colorHex == 0xFFE5E7EB || spec.colorHex == 0xFFEAB308 || spec.colorHex == 0xFF9CA3AF
-    val textColor = if (isLightPlate) Color(0xFF131518) else Color.White
+    val isLight = spec.colorHex == 0xFFE5E7EB || spec.colorHex == 0xFFEAB308 || spec.colorHex == 0xFF9CA3AF
+    val textColor = if (isLight) Color(0xFF131518) else Color.White
     val label =
         if (spec.weight % 1.0 == 0.0) {
             "${countPerSide}×${spec.weight.toInt()}${spec.unit.shortLabel}"

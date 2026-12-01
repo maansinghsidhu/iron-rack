@@ -57,12 +57,7 @@ fun AppRoot(
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(launchAction) {
-        when (launchAction) {
-            MainActivity.ACTION_START_WORKOUT -> viewModel.onAction(IronRackAction.StartEmptyWorkout())
-            MainActivity.ACTION_OPEN_PLATE_CALC -> viewModel.onAction(IronRackAction.SelectTab(IronRackTab.PLATES))
-            MainActivity.ACTION_QUICK_REST_TIMER ->
-                viewModel.onAction(IronRackAction.StartRestTimer(90, "Quick 90s Rest"))
-        }
+        dispatchLaunchAction(launchAction, viewModel::onAction)
     }
 
     LaunchedEffect(state.statusMessage) {
@@ -71,13 +66,7 @@ fun AppRoot(
         viewModel.onAction(IronRackAction.ClearStatusMessage)
     }
 
-    val darkTheme =
-        when (state.preferences.themeMode) {
-            AppThemeMode.SYSTEM -> isSystemInDarkTheme()
-            AppThemeMode.DARK -> true
-            AppThemeMode.LIGHT -> false
-        }
-
+    val darkTheme = resolveDarkTheme(state.preferences.themeMode)
     IronRackTheme(darkTheme = darkTheme, dynamicColor = state.preferences.dynamicColor) {
         Scaffold(
             modifier = modifier.fillMaxSize(),
@@ -97,15 +86,43 @@ fun AppRoot(
                 }
             },
         ) { innerPadding ->
-            val contentModifier = Modifier.fillMaxSize().padding(innerPadding)
-            when (state.selectedTab) {
-                IronRackTab.WORKOUT -> WorkoutScreen(state, viewModel::onAction, contentModifier)
-                IronRackTab.PLATES -> PlateCalculatorScreen(state, viewModel::onAction, contentModifier)
-                IronRackTab.LIBRARY -> LibraryScreen(state, viewModel::onAction, contentModifier)
-                IronRackTab.PROGRESS -> AnalyticsScreen(state, viewModel::onAction, contentModifier)
-                IronRackTab.SETTINGS -> SettingsScreen(state, viewModel::onAction, contentModifier)
-            }
+            IronRackTabContent(
+                state = state,
+                onAction = viewModel::onAction,
+                modifier = Modifier.fillMaxSize().padding(innerPadding),
+            )
         }
+    }
+}
+
+private fun dispatchLaunchAction(action: String?, onAction: (IronRackAction) -> Unit) {
+    when (action) {
+        MainActivity.ACTION_START_WORKOUT -> onAction(IronRackAction.StartEmptyWorkout())
+        MainActivity.ACTION_OPEN_PLATE_CALC -> onAction(IronRackAction.SelectTab(IronRackTab.PLATES))
+        MainActivity.ACTION_QUICK_REST_TIMER -> onAction(IronRackAction.StartRestTimer(90, "Quick 90s Rest"))
+    }
+}
+
+@Composable
+private fun resolveDarkTheme(mode: AppThemeMode): Boolean =
+    when (mode) {
+        AppThemeMode.SYSTEM -> isSystemInDarkTheme()
+        AppThemeMode.DARK -> true
+        AppThemeMode.LIGHT -> false
+    }
+
+@Composable
+private fun IronRackTabContent(
+    state: IronRackUiState,
+    onAction: (IronRackAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    when (state.selectedTab) {
+        IronRackTab.WORKOUT -> WorkoutScreen(state, onAction, modifier)
+        IronRackTab.PLATES -> PlateCalculatorScreen(state, onAction, modifier)
+        IronRackTab.LIBRARY -> LibraryScreen(state, onAction, modifier)
+        IronRackTab.PROGRESS -> AnalyticsScreen(state, onAction, modifier)
+        IronRackTab.SETTINGS -> SettingsScreen(state, onAction, modifier)
     }
 }
 

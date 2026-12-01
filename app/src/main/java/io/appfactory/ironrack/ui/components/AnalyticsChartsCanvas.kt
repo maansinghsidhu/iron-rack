@@ -18,13 +18,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ironrack.domain.engine.ExerciseProgressPoint
+import io.appfactory.ironrack.domain.model.MuscleVolumeMetric
 import io.appfactory.ironrack.domain.model.SymmetryReport
 import io.appfactory.ironrack.domain.model.VolumeZone
 import io.appfactory.ironrack.domain.model.WeightUnit
@@ -43,7 +46,6 @@ fun ExerciseProgressChartCard(
 ) {
     val lineColor = MaterialTheme.colorScheme.primary
     val gridColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
-    val pointColor = PlateGold
 
     Column(
         modifier =
@@ -84,54 +86,55 @@ fun ExerciseProgressChartCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         } else {
-            Canvas(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .height(120.dp),
-            ) {
-                val values = points.map { unit.fromKg(it.bestEstimated1RmKg).toFloat() }
-                val minVal = (values.minOrNull() ?: 0f) * 0.9f
-                val maxVal = ((values.maxOrNull() ?: 100f) * 1.05f).coerceAtLeast(minVal + 5f)
-                val span = maxVal - minVal
-                val padX = 12.dp.toPx()
-                val padY = 12.dp.toPx()
-                val chartW = size.width - padX * 2f
-                val chartH = size.height - padY * 2f
-
-                for (i in 0..2) {
-                    val y = padY + (chartH * i / 2f)
-                    drawLine(gridColor, Offset(padX, y), Offset(size.width - padX, y), strokeWidth = 1f)
-                }
-
-                val path = Path()
-                values.forEachIndexed { idx, value ->
-                    val x =
-                        if (values.size == 1) {
-                            size.width / 2f
-                        } else {
-                            padX + (chartW * idx / (values.size - 1).toFloat())
-                        }
-                    val y = padY + chartH - ((value - minVal) / span) * chartH
-                    if (idx == 0) path.moveTo(x, y) else path.lineTo(x, y)
-                }
-
-                if (values.size >= 2) {
-                    drawPath(path, color = lineColor, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
-                }
-
-                values.forEachIndexed { idx, value ->
-                    val x =
-                        if (values.size == 1) {
-                            size.width / 2f
-                        } else {
-                            padX + (chartW * idx / (values.size - 1).toFloat())
-                        }
-                    val y = padY + chartH - ((value - minVal) / span) * chartH
-                    drawCircle(color = pointColor, radius = 5.dp.toPx(), center = Offset(x, y))
-                }
+            val values = points.map { unit.fromKg(it.bestEstimated1RmKg).toFloat() }
+            Canvas(modifier = Modifier.fillMaxWidth().height(120.dp)) {
+                drawProgressSeries(values, lineColor, gridColor, PlateGold)
             }
         }
+    }
+}
+
+private fun DrawScope.drawProgressSeries(
+    values: List<Float>,
+    lineColor: Color,
+    gridColor: Color,
+    pointColor: Color,
+) {
+    val minVal = (values.minOrNull() ?: 0f) * 0.9f
+    val maxVal = ((values.maxOrNull() ?: 100f) * 1.05f).coerceAtLeast(minVal + 5f)
+    val span = maxVal - minVal
+    val padX = 12.dp.toPx()
+    val padY = 12.dp.toPx()
+    val chartW = size.width - padX * 2f
+    val chartH = size.height - padY * 2f
+
+    for (i in 0..2) {
+        val y = padY + (chartH * i / 2f)
+        drawLine(gridColor, Offset(padX, y), Offset(size.width - padX, y), strokeWidth = 1f)
+    }
+
+    val coords =
+        values.mapIndexed { idx, value ->
+            val x =
+                if (values.size == 1) {
+                    size.width / 2f
+                } else {
+                    padX + (chartW * idx / (values.size - 1).toFloat())
+                }
+            val y = padY + chartH - ((value - minVal) / span) * chartH
+            Offset(x, y)
+        }
+
+    if (coords.size >= 2) {
+        val path = Path().apply {
+            moveTo(coords.first().x, coords.first().y)
+            coords.drop(1).forEach { lineTo(it.x, it.y) }
+        }
+        drawPath(path, color = lineColor, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
+    }
+
+    coords.forEach { pt ->
+        drawCircle(color = pointColor, radius = 5.dp.toPx(), center = pt)
     }
 }
 
@@ -181,54 +184,50 @@ fun VolumeSymmetryHeatmapCard(
         )
 
         report.metrics.forEach { metric ->
-            val barColor =
-                when (metric.zone) {
-                    VolumeZone.BELOW_MEV -> PlateCobalt
-                    VolumeZone.OPTIMAL -> PlateEmerald
-                    VolumeZone.HIGH_MRV -> PlateGold
-                    VolumeZone.OVER_MRV -> PlateCrimsonBright
-                }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    text = metric.muscle.displayName,
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(0.32f),
-                )
-                Canvas(
-                    modifier =
-                        Modifier
-                            .weight(0.46f)
-                            .height(12.dp),
-                ) {
-                    drawRoundRect(
-                        color = trackColor,
-                        size = size,
-                        cornerRadius = CornerRadius(6f, 6f),
-                    )
-                    val clampedWidth = (size.width * metric.fillRatio.coerceIn(0f, 1f))
-                    if (clampedWidth > 0f) {
-                        drawRoundRect(
-                            color = barColor,
-                            size = Size(clampedWidth, size.height),
-                            cornerRadius = CornerRadius(6f, 6f),
-                        )
-                    }
-                }
-                Text(
-                    text = "${metric.weeklySets}s",
-                    style = TabularSmallStyle,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(0.22f),
+            SymmetryMetricRow(metric = metric, trackColor = trackColor)
+        }
+    }
+}
+
+@Composable
+private fun SymmetryMetricRow(metric: MuscleVolumeMetric, trackColor: Color) {
+    val barColor =
+        when (metric.zone) {
+            VolumeZone.BELOW_MEV -> PlateCobalt
+            VolumeZone.OPTIMAL -> PlateEmerald
+            VolumeZone.HIGH_MRV -> PlateGold
+            VolumeZone.OVER_MRV -> PlateCrimsonBright
+        }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = metric.muscle.displayName,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(0.32f),
+        )
+        Canvas(modifier = Modifier.weight(0.46f).height(12.dp)) {
+            drawRoundRect(color = trackColor, size = size, cornerRadius = CornerRadius(6f, 6f))
+            val clampedWidth = size.width * metric.fillRatio.coerceIn(0f, 1f)
+            if (clampedWidth > 0f) {
+                drawRoundRect(
+                    color = barColor,
+                    size = Size(clampedWidth, size.height),
+                    cornerRadius = CornerRadius(6f, 6f),
                 )
             }
         }
+        Text(
+            text = "${metric.weeklySets}s",
+            style = TabularSmallStyle,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(0.22f),
+        )
     }
 }

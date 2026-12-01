@@ -21,8 +21,8 @@ object HeuristicMesocycleCoachEngine {
         mesocycle: MesocyclePlan?,
         unit: WeightUnit,
         sourceLabel: String = "Offline Strength Heuristic Engine",
-        nowEpochMs: Long = System.currentTimeMillis(),
     ): AiCoachRecommendation {
+        val nowEpochMs = System.currentTimeMillis()
         val recentSessions = sessions.sortedByDescending { it.startedAtEpochMs }.take(8)
         val workingSets =
             recentSessions
@@ -30,78 +30,28 @@ object HeuristicMesocycleCoachEngine {
                 .filter { it.completed && it.setType != SetType.WARMUP && it.weightKg > 0.0 }
 
         if (workingSets.isEmpty()) {
-            return AiCoachRecommendation(
-                headline = "Baseline Calibration Week",
-                summary =
-                    "Log 2–3 sessions with RPE tags so IronRack can detect progressive overload trends, " +
-                        "plateaus, and optimal deload timing.",
-                sourceLabel = sourceLabel,
-                isCloudGemini = false,
-                deloadRecommended = false,
-                fatigueScore = 15,
-                progressionTargets =
-                    listOf(
-                        ProgressionSuggestion(
-                            exerciseName = "Barbell Back Squat",
-                            currentTopSet = "Baseline",
-                            recommendedNext = "3×5 @ RPE 7.5",
-                            rationale = "Establish clean bar speed before adding weekly load.",
-                        ),
-                        ProgressionSuggestion(
-                            exerciseName = "Barbell Bench Press",
-                            currentTopSet = "Baseline",
-                            recommendedNext = "3×6 @ RPE 7.5",
-                            rationale = "Leave 2–3 reps in reserve for Week 1 accumulation.",
-                        ),
-                    ),
-                generatedAtEpochMs = nowEpochMs,
-            )
+            return baselineRecommendation(sourceLabel, nowEpochMs)
         }
 
         val rpeValues = workingSets.mapNotNull { it.rpe }
         val avgRpe = if (rpeValues.isNotEmpty()) rpeValues.average() else 7.8
-        val highRpeRatio = if (rpeValues.isNotEmpty()) rpeValues.count { it >= 9.0 }.toDouble() / rpeValues.size else 0.0
+        val highRpeRatio =
+            if (rpeValues.isNotEmpty()) rpeValues.count { it >= 9.0 }.toDouble() / rpeValues.size else 0.0
         val symmetry = ProgressiveOverloadEngine.computeWeeklySymmetry(sessions, exercisesById, nowEpochMs)
         val isDeloadWeek = mesocycle != null && mesocycle.currentWeek >= mesocycle.deloadWeekNumber
 
         val fatigueScore =
-            (
-                ((avgRpe - 5.5) * 18.0) +
-                    (highRpeRatio * 30.0) +
-                    (recentSessions.size * 2.5)
-                ).roundToInt().coerceIn(15, 98)
+            (((avgRpe - 5.5) * 18.0) + (highRpeRatio * 30.0) + (recentSessions.size * 2.5))
+                .roundToInt()
+                .coerceIn(15, 98)
 
         val deloadRecommended = isDeloadWeek || fatigueScore >= 78 || (avgRpe >= 8.8 && recentSessions.size >= 4)
-
         val incrementKg = mesocycle?.progressionIncrementKg ?: 2.5
         val suggestions = buildProgressionTargets(recentSessions, unit, incrementKg, deloadRecommended)
 
-        val headline =
-            when {
-                deloadRecommended -> "Deload Recommended (Fatigue $fatigueScore/100)"
-                avgRpe <= 7.5 -> "Green Light: Aggressive Overload"
-                else -> "Steady Linear Progression"
-            }
-
-        val summary =
-            buildString {
-                if (deloadRecommended) {
-                    append(
-                        "Average working RPE (${"%.1f".format(avgRpe)}) and accumulated fatigue indicate " +
-                            "a 5–7 day deload at 65% intensity and half volume before pushing new PRs. ",
-                    )
-                } else {
-                    append(
-                        "Avg working RPE is ${"%.1f".format(avgRpe)} across ${recentSessions.size} recent sessions. " +
-                            "Progressive overload targets are ready for next week. ",
-                    )
-                }
-                append(symmetry.coachingNote)
-            }
-
         return AiCoachRecommendation(
-            headline = headline,
-            summary = summary,
+            headline = buildHeadline(deloadRecommended, fatigueScore, avgRpe),
+            summary = buildSummary(deloadRecommended, avgRpe, recentSessions.size, symmetry.coachingNote),
             sourceLabel = sourceLabel,
             isCloudGemini = false,
             deloadRecommended = deloadRecommended,
@@ -109,6 +59,58 @@ object HeuristicMesocycleCoachEngine {
             progressionTargets = suggestions,
             generatedAtEpochMs = nowEpochMs,
         )
+    }
+
+    private fun baselineRecommendation(sourceLabel: String, nowEpochMs: Long): AiCoachRecommendation =
+        AiCoachRecommendation(
+            headline = "Baseline Calibration Week",
+            summary =
+                "Log 2–3 sessions with RPE tags so IronRack can detect progressive overload trends, " +
+                    "plateaus, and optimal deload timing.",
+            sourceLabel = sourceLabel,
+            isCloudGemini = false,
+            deloadRecommended = false,
+            fatigueScore = 15,
+            progressionTargets =
+                listOf(
+                    ProgressionSuggestion(
+                        exerciseName = "Barbell Back Squat",
+                        currentTopSet = "Baseline",
+                        recommendedNext = "3×5 @ RPE 7.5",
+                        rationale = "Establish clean bar speed before adding weekly load.",
+                    ),
+                    ProgressionSuggestion(
+                        exerciseName = "Barbell Bench Press",
+                        currentTopSet = "Baseline",
+                        recommendedNext = "3×6 @ RPE 7.5",
+                        rationale = "Leave 2–3 reps in reserve for Week 1 accumulation.",
+                    ),
+                ),
+            generatedAtEpochMs = nowEpochMs,
+        )
+
+    private fun buildHeadline(deloadRecommended: Boolean, fatigueScore: Int, avgRpe: Double): String =
+        when {
+            deloadRecommended -> "Deload Recommended (Fatigue $fatigueScore/100)"
+            avgRpe <= 7.5 -> "Green Light: Aggressive Overload"
+            else -> "Steady Linear Progression"
+        }
+
+    private fun buildSummary(
+        deloadRecommended: Boolean,
+        avgRpe: Double,
+        sessionCount: Int,
+        symmetryNote: String,
+    ): String {
+        val lead =
+            if (deloadRecommended) {
+                "Average working RPE (${"%.1f".format(avgRpe)}) and accumulated fatigue indicate " +
+                    "a 5–7 day deload at 65% intensity and half volume before pushing new PRs. "
+            } else {
+                "Avg working RPE is ${"%.1f".format(avgRpe)} across $sessionCount recent sessions. " +
+                    "Progressive overload targets are ready for next week. "
+            }
+        return lead + symmetryNote
     }
 
     private fun buildProgressionTargets(

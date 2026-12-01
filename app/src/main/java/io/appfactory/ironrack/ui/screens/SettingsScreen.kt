@@ -49,168 +49,196 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     val activity = LocalContext.current as? Activity
-    var backupPassphrase by rememberSaveable { mutableStateOf("") }
 
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("settings_screen"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item {
-            Text("SETTINGS & DATA", style = MaterialTheme.typography.headlineMedium)
-        }
+        item { Text("SETTINGS & DATA", style = MaterialTheme.typography.headlineMedium) }
+        item { TierPreviewSettingsCard(isPro = state.isPro, onAction = onAction) }
+        item { TrainingPreferencesCard(state = state, onAction = onAction) }
+        item { AppearanceSettingsCard(state = state, onAction = onAction) }
+        item { DataExportSettingsCard(state = state, onAction = onAction) }
+        item { AccountAndDistributionCard(accountState = state.accountState, activity = activity, onAction = onAction) }
+    }
+}
 
-        item {
-            SettingsCard(title = "TIER PREVIEW (ZERO-BILLING MODE)") {
-                Text(
-                    text = "Test both Free Core and Pro features locally before Play Billing is enabled.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+@Composable
+private fun TierPreviewSettingsCard(isPro: Boolean, onAction: (IronRackAction) -> Unit) {
+    SettingsCard(title = "TIER PREVIEW (ZERO-BILLING MODE)") {
+        Text(
+            text = "Test both Free Core and Pro features locally before Play Billing is enabled.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = !isPro,
+                onClick = { onAction(IronRackAction.SetTier(AppTier.FREE)) },
+                label = { Text("Free Core", maxLines = 1) },
+                modifier = Modifier.weight(1f).testTag("tier_switch_free"),
+            )
+            FilterChip(
+                selected = isPro,
+                onClick = { onAction(IronRackAction.SetTier(AppTier.PRO)) },
+                label = { Text("Pro Preview", maxLines = 1) },
+                modifier = Modifier.weight(1f).testTag("tier_switch_pro"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
+    SettingsCard(title = "TRAINING PREFERENCES") {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            WeightUnit.entries.forEach { u ->
+                FilterChip(
+                    selected = state.preferences.weightUnit == u,
+                    onClick = { onAction(IronRackAction.SetWeightUnit(u)) },
+                    label = { Text(u.shortLabel.uppercase(), maxLines = 1) },
+                    modifier = Modifier.weight(1f),
                 )
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(
-                        selected = !state.isPro,
-                        onClick = { onAction(IronRackAction.SetTier(AppTier.FREE)) },
-                        label = { Text("Free Core", maxLines = 1) },
-                        modifier = Modifier.weight(1f).testTag("tier_switch_free"),
-                    )
-                    FilterChip(
-                        selected = state.isPro,
-                        onClick = { onAction(IronRackAction.SetTier(AppTier.PRO)) },
-                        label = { Text("Pro Preview", maxLines = 1) },
-                        modifier = Modifier.weight(1f).testTag("tier_switch_pro"),
-                    )
-                }
             }
         }
-
-        item {
-            SettingsCard(title = "TRAINING PREFERENCES") {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    WeightUnit.entries.forEach { u ->
-                        FilterChip(
-                            selected = state.preferences.weightUnit == u,
-                            onClick = { onAction(IronRackAction.SetWeightUnit(u)) },
-                            label = { Text(u.shortLabel.uppercase(), maxLines = 1) },
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-                Text("Default Rest Timer", style = MaterialTheme.typography.labelLarge)
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(60, 90, 120, 180).forEach { sec ->
-                        FilterChip(
-                            selected = state.preferences.defaultRestSeconds == sec,
-                            onClick = { onAction(IronRackAction.SetDefaultRestSeconds(sec)) },
-                            label = { Text("${sec}s", maxLines = 1) },
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-            }
-        }
-
-        item {
-            SettingsCard(title = "APPEARANCE") {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    AppThemeMode.entries.forEach { mode ->
-                        FilterChip(
-                            selected = state.preferences.themeMode == mode,
-                            onClick = { onAction(IronRackAction.SetThemeMode(mode)) },
-                            label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text("Material You Dynamic Color", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                    Switch(
-                        checked = state.preferences.dynamicColor,
-                        onCheckedChange = { onAction(IronRackAction.SetDynamicColor(it)) },
-                    )
-                }
-            }
-        }
-
-        item {
-            SettingsCard(title = "OFFLINE EXPORT & ENCRYPTED BACKUP") {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton(
-                        onClick = { onAction(IronRackAction.ExportJsonBackup) },
-                        modifier = Modifier.weight(1f).height(48.dp).testTag("btn_export_json"),
-                    ) { Text("Export JSON", maxLines = 1) }
-                    OutlinedButton(
-                        onClick = { onAction(IronRackAction.ExportCsvHistory) },
-                        modifier = Modifier.weight(1f).height(48.dp).testTag("btn_export_csv"),
-                    ) { Text("Export CSV", maxLines = 1) }
-                }
-
-                if (state.isPro) {
-                    Text("AES-256-GCM Encrypted Backup (PRO)", style = MaterialTheme.typography.labelLarge, color = PlateGold)
-                    OutlinedTextField(
-                        value = backupPassphrase,
-                        onValueChange = { backupPassphrase = it },
-                        label = { Text("Passphrase (min 6 chars)") },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth().testTag("input_backup_passphrase"),
-                    )
-                    Button(
-                        enabled = backupPassphrase.length >= 6,
-                        onClick = { onAction(IronRackAction.ExportEncryptedBackup(backupPassphrase)) },
-                        modifier = Modifier.fillMaxWidth().height(48.dp).testTag("btn_export_encrypted"),
-                    ) { Text("Encrypt Backup (AES-256-GCM)", maxLines = 1) }
-                }
-
-                if (!state.lastExportPreview.isNullOrBlank()) {
-                    Text(
-                        text = state.lastExportPreview.take(180) + if (state.lastExportPreview.length > 180) "..." else "",
-                        style = TabularSmallStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 4,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.testTag("export_preview_text"),
-                    )
-                }
-            }
-        }
-
-        item {
-            SettingsCard(title = "OPTIONAL ACCOUNT & DISTRIBUTION") {
-                Text("Channel: ${DistributionInfo.CHANNEL}", style = TabularSmallStyle, color = MaterialTheme.colorScheme.primary)
-                when (val acc = state.accountState) {
-                    AccountState.SignedOut -> {
-                        Text(
-                            text = "Offline-first — sign-in is 100% optional.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        OutlinedButton(
-                            onClick = { onAction(IronRackAction.SignInAccount(activity)) },
-                            modifier = Modifier.fillMaxWidth().height(48.dp),
-                        ) { Text("Sign In (Optional)", maxLines = 1) }
-                    }
-                    is AccountState.SignedIn -> {
-                        Text("${acc.displayName} (${acc.provider})", style = MaterialTheme.typography.bodyMedium)
-                        OutlinedButton(
-                            onClick = { onAction(IronRackAction.SignOutAccount) },
-                            modifier = Modifier.fillMaxWidth().height(48.dp),
-                        ) { Text("Sign Out", maxLines = 1) }
-                    }
-                }
+        Text("Default Rest Timer", style = MaterialTheme.typography.labelLarge)
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(60, 90, 120, 180).forEach { sec ->
+                FilterChip(
+                    selected = state.preferences.defaultRestSeconds == sec,
+                    onClick = { onAction(IronRackAction.SetDefaultRestSeconds(sec)) },
+                    label = { Text("${sec}s", maxLines = 1) },
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
     }
 }
 
 @Composable
-private fun SettingsCard(
-    title: String,
-    content: @Composable () -> Unit,
+private fun AppearanceSettingsCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
+    SettingsCard(title = "APPEARANCE") {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            AppThemeMode.entries.forEach { mode ->
+                FilterChip(
+                    selected = state.preferences.themeMode == mode,
+                    onClick = { onAction(IronRackAction.SetThemeMode(mode)) },
+                    label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "Material You Dynamic Color",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
+            Switch(
+                checked = state.preferences.dynamicColor,
+                onCheckedChange = { onAction(IronRackAction.SetDynamicColor(it)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun DataExportSettingsCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
+    var backupPassphrase by rememberSaveable { mutableStateOf("") }
+
+    SettingsCard(title = "OFFLINE EXPORT & ENCRYPTED BACKUP") {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilledTonalButton(
+                onClick = { onAction(IronRackAction.ExportJsonBackup) },
+                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_export_json"),
+            ) { Text("Export JSON", maxLines = 1) }
+            OutlinedButton(
+                onClick = { onAction(IronRackAction.ExportCsvHistory) },
+                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_export_csv"),
+            ) { Text("Export CSV", maxLines = 1) }
+        }
+
+        if (state.isPro) {
+            Text(
+                text = "AES-256-GCM Encrypted Backup (PRO)",
+                style = MaterialTheme.typography.labelLarge,
+                color = PlateGold,
+            )
+            OutlinedTextField(
+                value = backupPassphrase,
+                onValueChange = { backupPassphrase = it },
+                label = { Text("Passphrase (min 6 chars)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("input_backup_passphrase"),
+            )
+            Button(
+                enabled = backupPassphrase.length >= 6,
+                onClick = { onAction(IronRackAction.ExportEncryptedBackup(backupPassphrase)) },
+                modifier = Modifier.fillMaxWidth().height(48.dp).testTag("btn_export_encrypted"),
+            ) { Text("Encrypt Backup (AES-256-GCM)", maxLines = 1) }
+        }
+
+        if (!state.lastExportPreview.isNullOrBlank()) {
+            val preview =
+                state.lastExportPreview.take(180) +
+                    if (state.lastExportPreview.length > 180) "..." else ""
+            Text(
+                text = preview,
+                style = TabularSmallStyle,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 4,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("export_preview_text"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AccountAndDistributionCard(
+    accountState: AccountState,
+    activity: Activity?,
+    onAction: (IronRackAction) -> Unit,
 ) {
+    SettingsCard(title = "OPTIONAL ACCOUNT & DISTRIBUTION") {
+        Text(
+            text = "Channel: ${DistributionInfo.CHANNEL}",
+            style = TabularSmallStyle,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        when (accountState) {
+            AccountState.SignedOut -> {
+                Text(
+                    text = "Offline-first — sign-in is 100% optional.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                OutlinedButton(
+                    onClick = { onAction(IronRackAction.SignInAccount(activity)) },
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                ) { Text("Sign In (Optional)", maxLines = 1) }
+            }
+            is AccountState.SignedIn -> {
+                Text(
+                    text = "${accountState.displayName} (${accountState.provider})",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                OutlinedButton(
+                    onClick = { onAction(IronRackAction.SignOutAccount) },
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                ) { Text("Sign Out", maxLines = 1) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsCard(title: String, content: @Composable () -> Unit) {
     Column(
         modifier =
             Modifier

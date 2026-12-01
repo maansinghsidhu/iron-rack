@@ -20,6 +20,19 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private val Context.ironRackPrefsDataStore by preferencesDataStore(name = "ironrack_prefs")
+private val prefsJson = Json { ignoreUnknownKeys = true }
+
+private val KEY_WEIGHT_UNIT = stringPreferencesKey("weight_unit")
+private val KEY_ONE_RM_FORMULA = stringPreferencesKey("one_rm_formula")
+private val KEY_DEFAULT_REST = intPreferencesKey("default_rest_seconds")
+private val KEY_BAR_KG = doublePreferencesKey("bar_weight_kg")
+private val KEY_BAR_LB = doublePreferencesKey("bar_weight_lb")
+private val KEY_COLLAR_SIDE = doublePreferencesKey("collar_weight_per_side")
+private val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+private val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
+private val KEY_ONBOARDING_DISMISSED = booleanPreferencesKey("onboarding_dismissed")
+private val KEY_KG_INVENTORY = stringPreferencesKey("kg_plate_inventory")
+private val KEY_LB_INVENTORY = stringPreferencesKey("lb_plate_inventory")
 
 enum class AppThemeMode(val label: String) {
     SYSTEM("System"),
@@ -45,8 +58,6 @@ class IronRackPreferencesRepository(
     private val dataStore: DataStore<Preferences>,
 ) {
     constructor(context: Context) : this(context.applicationContext.ironRackPrefsDataStore)
-
-    private val json = Json { ignoreUnknownKeys = true }
 
     val preferences: Flow<IronRackPreferences> =
         dataStore.data.map { prefs -> mapPreferences(prefs) }
@@ -92,7 +103,7 @@ class IronRackPreferencesRepository(
     }
 
     suspend fun saveCustomPlateInventory(unit: WeightUnit, inventory: List<PlateSpec>) {
-        val encoded = json.encodeToString(inventory)
+        val encoded = prefsJson.encodeToString(inventory)
         dataStore.edit {
             if (unit == WeightUnit.KG) {
                 it[KEY_KG_INVENTORY] = encoded
@@ -101,49 +112,38 @@ class IronRackPreferencesRepository(
             }
         }
     }
+}
 
-    private fun mapPreferences(prefs: Preferences): IronRackPreferences {
-        val unit = runCatching { WeightUnit.valueOf(prefs[KEY_WEIGHT_UNIT] ?: WeightUnit.KG.name) }
+private fun mapPreferences(prefs: Preferences): IronRackPreferences {
+    val unit =
+        runCatching { WeightUnit.valueOf(prefs[KEY_WEIGHT_UNIT] ?: WeightUnit.KG.name) }
             .getOrDefault(WeightUnit.KG)
-        val formula = runCatching { OneRepMaxFormula.valueOf(prefs[KEY_ONE_RM_FORMULA] ?: OneRepMaxFormula.EPLEY.name) }
+    val formula =
+        runCatching { OneRepMaxFormula.valueOf(prefs[KEY_ONE_RM_FORMULA] ?: OneRepMaxFormula.EPLEY.name) }
             .getOrDefault(OneRepMaxFormula.EPLEY)
-        val theme = runCatching { AppThemeMode.valueOf(prefs[KEY_THEME_MODE] ?: AppThemeMode.DARK.name) }
+    val theme =
+        runCatching { AppThemeMode.valueOf(prefs[KEY_THEME_MODE] ?: AppThemeMode.DARK.name) }
             .getOrDefault(AppThemeMode.DARK)
-        val kgInv =
-            prefs[KEY_KG_INVENTORY]?.let { raw ->
-                runCatching { json.decodeFromString<List<PlateSpec>>(raw) }.getOrNull()
-            } ?: BarbellPlateEngine.standardKgInventory()
-        val lbInv =
-            prefs[KEY_LB_INVENTORY]?.let { raw ->
-                runCatching { json.decodeFromString<List<PlateSpec>>(raw) }.getOrNull()
-            } ?: BarbellPlateEngine.standardLbInventory()
+    val kgInv =
+        prefs[KEY_KG_INVENTORY]?.let { raw ->
+            runCatching { prefsJson.decodeFromString<List<PlateSpec>>(raw) }.getOrNull()
+        } ?: BarbellPlateEngine.standardKgInventory()
+    val lbInv =
+        prefs[KEY_LB_INVENTORY]?.let { raw ->
+            runCatching { prefsJson.decodeFromString<List<PlateSpec>>(raw) }.getOrNull()
+        } ?: BarbellPlateEngine.standardLbInventory()
 
-        return IronRackPreferences(
-            weightUnit = unit,
-            oneRmFormula = formula,
-            defaultRestSeconds = prefs[KEY_DEFAULT_REST] ?: 90,
-            barWeightKg = prefs[KEY_BAR_KG] ?: 20.0,
-            barWeightLb = prefs[KEY_BAR_LB] ?: 45.0,
-            collarWeightPerSide = prefs[KEY_COLLAR_SIDE] ?: 0.0,
-            dynamicColor = prefs[KEY_DYNAMIC_COLOR] ?: false,
-            themeMode = theme,
-            onboardingDismissed = prefs[KEY_ONBOARDING_DISMISSED] ?: false,
-            customKgInventory = kgInv,
-            customLbInventory = lbInv,
-        )
-    }
-
-    companion object {
-        private val KEY_WEIGHT_UNIT = stringPreferencesKey("weight_unit")
-        private val KEY_ONE_RM_FORMULA = stringPreferencesKey("one_rm_formula")
-        private val KEY_DEFAULT_REST = intPreferencesKey("default_rest_seconds")
-        private val KEY_BAR_KG = doublePreferencesKey("bar_weight_kg")
-        private val KEY_BAR_LB = doublePreferencesKey("bar_weight_lb")
-        private val KEY_COLLAR_SIDE = doublePreferencesKey("collar_weight_per_side")
-        private val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
-        private val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
-        private val KEY_ONBOARDING_DISMISSED = booleanPreferencesKey("onboarding_dismissed")
-        private val KEY_KG_INVENTORY = stringPreferencesKey("kg_plate_inventory")
-        private val KEY_LB_INVENTORY = stringPreferencesKey("lb_plate_inventory")
-    }
+    return IronRackPreferences(
+        weightUnit = unit,
+        oneRmFormula = formula,
+        defaultRestSeconds = prefs[KEY_DEFAULT_REST] ?: 90,
+        barWeightKg = prefs[KEY_BAR_KG] ?: 20.0,
+        barWeightLb = prefs[KEY_BAR_LB] ?: 45.0,
+        collarWeightPerSide = prefs[KEY_COLLAR_SIDE] ?: 0.0,
+        dynamicColor = prefs[KEY_DYNAMIC_COLOR] ?: false,
+        themeMode = theme,
+        onboardingDismissed = prefs[KEY_ONBOARDING_DISMISSED] ?: false,
+        customKgInventory = kgInv,
+        customLbInventory = lbInv,
+    )
 }

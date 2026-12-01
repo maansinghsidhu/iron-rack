@@ -23,17 +23,16 @@ object OneRepMaxEngine {
         reps: Int,
         formula: OneRepMaxFormula = OneRepMaxFormula.EPLEY,
     ): Double {
-        if (!weight.isFinite() || weight <= 0.0 || reps <= 0) return 0.0
-        if (reps == 1) return roundOneDecimal(weight)
-
         val raw =
-            when (formula) {
-                OneRepMaxFormula.EPLEY -> weight * (1.0 + reps / 30.0)
-                OneRepMaxFormula.BRZYCKI -> {
+            when {
+                !weight.isFinite() || weight <= 0.0 || reps <= 0 -> 0.0
+                reps == 1 -> weight
+                formula == OneRepMaxFormula.EPLEY -> weight * (1.0 + reps / 30.0)
+                formula == OneRepMaxFormula.BRZYCKI -> {
                     val safeReps = reps.coerceAtMost(MAX_BRZYCKI_REPS)
                     weight * (36.0 / (37.0 - safeReps))
                 }
-                OneRepMaxFormula.LOMBARDI -> weight * reps.toDouble().pow(0.10)
+                else -> weight * reps.toDouble().pow(0.10)
             }
         return roundOneDecimal(raw)
     }

@@ -78,9 +78,7 @@ fun WorkoutScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item {
-            WorkoutHeaderStrip(state = state, onAction = onAction)
-        }
+        item { WorkoutHeaderStrip(state = state) }
 
         if (!state.preferences.onboardingDismissed && state.sessions.isEmpty() && state.activeWorkout == null) {
             item {
@@ -103,30 +101,7 @@ fun WorkoutScreen(
                 )
             }
         } else {
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Button(
-                        onClick = { onAction(IronRackAction.StartEmptyWorkout()) },
-                        modifier = Modifier.weight(1f).height(50.dp).testTag("btn_start_empty_workout"),
-                    ) {
-                        Icon(Icons.Default.FitnessCenter, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Start Workout", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                    FilledTonalButton(
-                        onClick = { onAction(IronRackAction.StartRestTimer(state.preferences.defaultRestSeconds, "Quick Rest")) },
-                        modifier = Modifier.height(50.dp).testTag("btn_quick_rest"),
-                    ) {
-                        Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text("${state.preferences.defaultRestSeconds}s", maxLines = 1)
-                    }
-                }
-            }
-
+            item { QuickActionRow(restSeconds = state.preferences.defaultRestSeconds, onAction = onAction) }
             item {
                 Text(
                     text = "STARTER & CUSTOM ROUTINES",
@@ -135,7 +110,6 @@ fun WorkoutScreen(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-
             items(state.routines, key = { it.id }) { routine ->
                 RoutineTemplateCard(
                     routine = routine,
@@ -144,48 +118,10 @@ fun WorkoutScreen(
             }
         }
 
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "RECENT SESSIONS (${state.sessions.size})",
-                    style = MaterialTheme.typography.titleLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (state.sessions.isEmpty()) {
-                    TextButton(
-                        onClick = { onAction(IronRackAction.LoadSampleData) },
-                        modifier = Modifier.testTag("btn_load_sample_data"),
-                    ) {
-                        Text("Load Demo Log", maxLines = 1)
-                    }
-                }
-            }
-        }
+        item { RecentSessionsHeader(sessionCount = state.sessions.size, onAction = onAction) }
 
         if (state.sessions.isEmpty()) {
-            item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                    shape = RoundedCornerShape(14.dp),
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text("No Completed Sessions Yet", style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            text = "Tap Start Workout or launch any PPL / 5×5 routine above to track sets, PRs, and weekly tonnage 100% offline.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
+            item { EmptySessionsCard() }
         } else {
             items(state.sessions.take(8), key = { it.id }) { session ->
                 CompletedSessionCard(
@@ -210,10 +146,78 @@ fun WorkoutScreen(
 }
 
 @Composable
-private fun WorkoutHeaderStrip(
-    state: IronRackUiState,
-    onAction: (IronRackAction) -> Unit,
-) {
+private fun QuickActionRow(restSeconds: Int, onAction: (IronRackAction) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Button(
+            onClick = { onAction(IronRackAction.StartEmptyWorkout()) },
+            modifier = Modifier.weight(1f).height(50.dp).testTag("btn_start_empty_workout"),
+        ) {
+            Icon(Icons.Default.FitnessCenter, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text("Start Workout", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        FilledTonalButton(
+            onClick = { onAction(IronRackAction.StartRestTimer(restSeconds, "Quick Rest")) },
+            modifier = Modifier.height(50.dp).testTag("btn_quick_rest"),
+        ) {
+            Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(4.dp))
+            Text("${restSeconds}s", maxLines = 1)
+        }
+    }
+}
+
+@Composable
+private fun RecentSessionsHeader(sessionCount: Int, onAction: (IronRackAction) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = "RECENT SESSIONS ($sessionCount)",
+            style = MaterialTheme.typography.titleLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (sessionCount == 0) {
+            TextButton(
+                onClick = { onAction(IronRackAction.LoadSampleData) },
+                modifier = Modifier.testTag("btn_load_sample_data"),
+            ) {
+                Text("Load Demo Log", maxLines = 1)
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptySessionsCard() {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        shape = RoundedCornerShape(14.dp),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text("No Completed Sessions Yet", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text =
+                    "Tap Start Workout or launch any PPL / 5×5 routine above to track sets, " +
+                        "PRs, and weekly tonnage 100% offline.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun WorkoutHeaderStrip(state: IronRackUiState) {
     val unit = state.preferences.weightUnit
     val weeklyVol = unit.fromKg(state.weeklyTonnageKg).roundToInt()
 
@@ -253,25 +257,10 @@ private fun WorkoutHeaderStrip(
             }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            KpiStatTile(
-                label = "7D TONNAGE",
-                value = "$weeklyVol ${unit.shortLabel}",
-                modifier = Modifier.weight(1f),
-            )
-            KpiStatTile(
-                label = "SESSIONS",
-                value = "${state.sessions.size}",
-                modifier = Modifier.weight(0.7f),
-            )
-            KpiStatTile(
-                label = "PRS",
-                value = "${state.totalPrCount}",
-                modifier = Modifier.weight(0.7f),
-            )
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            KpiStatTile("7D TONNAGE", "$weeklyVol ${unit.shortLabel}", Modifier.weight(1f))
+            KpiStatTile("SESSIONS", "${state.sessions.size}", Modifier.weight(0.7f))
+            KpiStatTile("PRS", "${state.totalPrCount}", Modifier.weight(0.7f))
         }
     }
 }
@@ -320,21 +309,19 @@ private fun FirstRunOnboardingCard(
         ) {
             Text("Welcome to the Rack", style = MaterialTheme.typography.headlineSmall)
             Text(
-                text = "Zero subscriptions, zero cloud lock-in. Log sets offline, load competition plates visually, and track progressive overload.",
+                text =
+                    "Zero subscriptions, zero cloud lock-in. Log sets offline, load competition " +
+                        "plates visually, and track progressive overload.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onStartQuick, modifier = Modifier.weight(1f)) {
-                    Text("First Lift", maxLines = 1)
-                }
+                Button(onClick = onStartQuick, modifier = Modifier.weight(1f)) { Text("First Lift", maxLines = 1) }
                 OutlinedButton(onClick = onLoadSample, modifier = Modifier.weight(1f)) {
                     Text("Demo Log", maxLines = 1)
                 }
             }
-            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
-                Text("Dismiss", maxLines = 1)
-            }
+            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text("Dismiss", maxLines = 1) }
         }
     }
 }
@@ -365,7 +352,11 @@ private fun ActiveWorkoutCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("ACTIVE SESSION", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                Text(
+                    text = "ACTIVE SESSION",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
                 Text(
                     text = draft.title,
                     style = MaterialTheme.typography.headlineSmall,
@@ -373,70 +364,20 @@ private fun ActiveWorkoutCard(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            TextButton(onClick = { onAction(IronRackAction.DiscardActiveWorkout) }) {
-                Text("Cancel", maxLines = 1)
-            }
+            TextButton(onClick = { onAction(IronRackAction.DiscardActiveWorkout) }) { Text("Cancel", maxLines = 1) }
         }
 
         grouped.forEach { (pair, sets) ->
-            val (exId, exName) = pair
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(10.dp))
-                        .padding(10.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = exName,
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
-                    )
-                    TextButton(
-                        onClick = { onAction(IronRackAction.AddSetToExercise(exId, exName)) },
-                        modifier = Modifier.testTag("btn_add_set_$exId"),
-                    ) {
-                        Text("+ Set", maxLines = 1)
-                    }
-                }
-
-                sets.forEach { set ->
-                    WorkoutSetRow(
-                        set = set,
-                        unit = unit,
-                        onUpdate = { w, r, rpe ->
-                            onAction(
-                                IronRackAction.UpdateSet(
-                                    setId = set.id,
-                                    weightInUnit = w,
-                                    reps = r,
-                                    rpe = rpe,
-                                    setType = set.setType,
-                                    supersetGroup = set.supersetGroup,
-                                ),
-                            )
-                        },
-                        onToggleComplete = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onAction(IronRackAction.ToggleSetCompleted(set.id))
-                        },
-                    )
-                }
-            }
+            ActiveExerciseGroupBlock(
+                exerciseId = pair.first,
+                exerciseName = pair.second,
+                sets = sets,
+                unit = unit,
+                onAction = onAction,
+            )
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                 onClick = onOpenExercisePicker,
                 modifier = Modifier.weight(1f).height(48.dp).testTag("btn_add_exercise_to_workout"),
@@ -459,16 +400,67 @@ private fun ActiveWorkoutCard(
 }
 
 @Composable
+private fun ActiveExerciseGroupBlock(
+    exerciseId: String,
+    exerciseName: String,
+    sets: List<WorkoutSet>,
+    unit: WeightUnit,
+    onAction: (IronRackAction) -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(10.dp))
+                .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = exerciseName,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(
+                onClick = { onAction(IronRackAction.AddSetToExercise(exerciseId, exerciseName)) },
+                modifier = Modifier.testTag("btn_add_set_$exerciseId"),
+            ) { Text("+ Set", maxLines = 1) }
+        }
+        sets.forEach { set ->
+            WorkoutSetRow(
+                set = set,
+                unit = unit,
+                onUpdate = { w, r, rpe ->
+                    onAction(IronRackAction.UpdateSet(set.id, w, r, rpe, set.setType, set.supersetGroup))
+                },
+                onToggleComplete = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onAction(IronRackAction.ToggleSetCompleted(set.id))
+                },
+            )
+        }
+    }
+}
+
+@Composable
 private fun WorkoutSetRow(
     set: WorkoutSet,
     unit: WeightUnit,
     onUpdate: (Double, Int, Double?) -> Unit,
     onToggleComplete: () -> Unit,
 ) {
-    val initialWeight = remember(set.id, unit) {
-        val v = unit.fromKg(set.weightKg)
-        if (v % 1.0 == 0.0) v.toInt().toString() else "%.1f".format(v)
-    }
+    val initialWeight =
+        remember(set.id, unit) {
+            val v = unit.fromKg(set.weightKg)
+            if (v % 1.0 == 0.0) v.toInt().toString() else "%.1f".format(v)
+        }
     var weightText by remember(set.id, unit) { mutableStateOf(initialWeight) }
     var repsText by remember(set.id) { mutableStateOf(set.reps.toString()) }
     val est1Rm = OneRepMaxEngine.estimate(unit.fromKg(set.weightKg), set.reps)
@@ -532,10 +524,7 @@ private fun WorkoutSetRow(
 }
 
 @Composable
-private fun RoutineTemplateCard(
-    routine: RoutineTemplate,
-    onStart: () -> Unit,
-) {
+private fun RoutineTemplateCard(routine: RoutineTemplate, onStart: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         shape = RoundedCornerShape(12.dp),
@@ -560,8 +549,11 @@ private fun RoutineTemplateCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                val summary =
+                    "${routine.exerciseIds.size} lifts · ${routine.defaultSets}×${routine.defaultReps} · " +
+                        "${routine.restSeconds}s rest"
                 Text(
-                    text = "${routine.exerciseIds.size} lifts · ${routine.defaultSets}×${routine.defaultReps} · ${routine.restSeconds}s rest",
+                    text = summary,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -572,19 +564,13 @@ private fun RoutineTemplateCard(
             FilledTonalButton(
                 onClick = onStart,
                 modifier = Modifier.height(48.dp).testTag("btn_start_routine_${routine.id}"),
-            ) {
-                Text("Start", maxLines = 1)
-            }
+            ) { Text("Start", maxLines = 1) }
         }
     }
 }
 
 @Composable
-private fun CompletedSessionCard(
-    session: WorkoutSession,
-    unit: WeightUnit,
-    onDelete: () -> Unit,
-) {
+private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDelete: () -> Unit) {
     val tonnage = unit.fromKg(session.totalTonnageKg).roundToInt()
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -655,10 +641,7 @@ private fun ExercisePickerDialog(
                 )
                 LazyColumn(modifier = Modifier.height(260.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     items(filtered, key = { it.id }) { ex ->
-                        TextButton(
-                            onClick = { onSelect(ex) },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
+                        TextButton(onClick = { onSelect(ex) }, modifier = Modifier.fillMaxWidth()) {
                             Column(modifier = Modifier.fillMaxWidth()) {
                                 Text(ex.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text(
@@ -673,8 +656,6 @@ private fun ExercisePickerDialog(
                 }
             }
         },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Close") }
-        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
     )
 }
