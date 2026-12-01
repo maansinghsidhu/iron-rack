@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -92,7 +93,11 @@ class AppRootUiTest {
 
         composeRule.onNodeWithTag("btn_finish_workout").performClick()
 
-        waitUntilText("RECENT SESSIONS (1)")
+        composeRule.waitUntil(timeoutMillis = 8_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag("active_workout_card").fetchSemanticsNodes().isEmpty()
+        }
+        composeRule.onNodeWithTag("workout_screen").performScrollToNode(hasText("Freestyle Iron Session"))
         composeRule.onNodeWithText("RECENT SESSIONS (1)").assertIsDisplayed()
         composeRule.onNodeWithText("Freestyle Iron Session").assertIsDisplayed()
         composeRule.onNodeWithTag("active_workout_card").assertDoesNotExist()
