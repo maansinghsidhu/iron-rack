@@ -167,7 +167,11 @@ class RestTimerController(
                     .addAction(0, "Skip", skipIntent)
                     .build()
 
-            NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+            try {
+                NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+            } catch (_: SecurityException) {
+                // Runtime POST_NOTIFICATIONS permission not granted
+            }
         }
     }
 
@@ -183,7 +187,11 @@ class RestTimerController(
                     .setContentText("$label finished. Chalk up for your next working set.")
                     .setAutoCancel(true)
                     .build()
-            NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+            try {
+                NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+            } catch (_: SecurityException) {
+                // Runtime POST_NOTIFICATIONS permission not granted
+            }
         }
     }
 
