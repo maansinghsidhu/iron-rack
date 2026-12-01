@@ -425,7 +425,6 @@ class IronRackDomainEngineTest {
                 exercisesById = ExerciseCatalog.exercisesById,
                 mesocycle = StarterPrograms.defaultMesocycle(now),
                 unit = WeightUnit.KG,
-                nowEpochMs = now,
             )
         assertTrue(highRpeRec.deloadRecommended)
         assertTrue(highRpeRec.fatigueScore >= 78)
