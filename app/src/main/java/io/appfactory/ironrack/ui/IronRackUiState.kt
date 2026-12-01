@@ -1,0 +1,224 @@
+package io.appfactory.ironrack.ui
+
+import android.app.Activity
+import io.appfactory.ironrack.data.preferences.AppThemeMode
+import io.appfactory.ironrack.data.preferences.IronRackPreferences
+import io.appfactory.ironrack.domain.engine.BarbellPlateEngine
+import io.appfactory.ironrack.domain.engine.ExerciseProgressPoint
+import io.appfactory.ironrack.domain.engine.ProgressiveOverloadEngine
+import io.appfactory.ironrack.domain.model.AiCoachRecommendation
+import io.appfactory.ironrack.domain.model.BarbellConfig
+import io.appfactory.ironrack.domain.model.EquipmentType
+import io.appfactory.ironrack.domain.model.Exercise
+import io.appfactory.ironrack.domain.model.MesocyclePlan
+import io.appfactory.ironrack.domain.model.MesocycleWeekTarget
+import io.appfactory.ironrack.domain.model.MuscleGroup
+import io.appfactory.ironrack.domain.model.OneRepMaxFormula
+import io.appfactory.ironrack.domain.model.PlateLoadSolution
+import io.appfactory.ironrack.domain.model.RoutineTemplate
+import io.appfactory.ironrack.domain.model.SetType
+import io.appfactory.ironrack.domain.model.SymmetryReport
+import io.appfactory.ironrack.domain.model.WarmUpStep
+import io.appfactory.ironrack.domain.model.WeightUnit
+import io.appfactory.ironrack.domain.model.WorkoutSession
+import io.appfactory.ironrack.domain.model.WorkoutSet
+import io.appfactory.ironrack.platform.AccountState
+import io.appfactory.ironrack.platform.AppTier
+import io.appfactory.ironrack.platform.RestTimerState
+
+enum class IronRackTab(val label: String, val testTag: String) {
+    WORKOUT("Lift", "tab_workout"),
+    PLATES("Plates", "tab_plates"),
+    LIBRARY("Library", "tab_library"),
+    PROGRESS("Progress", "tab_progress"),
+    SETTINGS("Settings", "tab_settings"),
+}
+
+data class ActiveWorkoutDraft(
+    val sessionId: String,
+    val title: String,
+    val routineId: String? = null,
+    val startedAtEpochMs: Long,
+    val notes: String = "",
+    val sets: List<WorkoutSet> = emptyList(),
+)
+
+data class IronRackUiState(
+    val selectedTab: IronRackTab = IronRackTab.WORKOUT,
+    val preferences: IronRackPreferences = IronRackPreferences(),
+    val tier: AppTier = AppTier.FREE,
+    val accountState: AccountState = AccountState.SignedOut,
+    val exercises: List<Exercise> = emptyList(),
+    val routines: List<RoutineTemplate> = emptyList(),
+    val sessions: List<WorkoutSession> = emptyList(),
+    val activeWorkout: ActiveWorkoutDraft? = null,
+    val restTimer: RestTimerState = RestTimerState(),
+    val plateTargetWeight: Double = 100.0,
+    val selectedAnalyticsExerciseId: String = "barbell_back_squat",
+    val activeMesocycle: MesocyclePlan? = null,
+    val aiCoachRecommendation: AiCoachRecommendation? = null,
+    val isAiCoachLoading: Boolean = false,
+    val lastExportPreview: String? = null,
+    val statusMessage: String? = null,
+) {
+    val isPro: Boolean get() = tier == AppTier.PRO
+
+    val weeklyTonnageKg: Double
+        get() = ProgressiveOverloadEngine.weeklyTonnageKg(sessions, System.currentTimeMillis())
+
+    val totalPrCount: Int
+        get() = sessions.sumOf { it.prCount }
+
+    val barbellConfig: BarbellConfig
+        get() {
+            val unit = preferences.weightUnit
+            val inv =
+                if (isPro) {
+                    if (unit == WeightUnit.KG) preferences.customKgInventory else preferences.customLbInventory
+                } else {
+                    if (unit == WeightUnit.KG) {
+                        BarbellPlateEngine.standardKgInventory()
+                    } else {
+                        BarbellPlateEngine.standardLbInventory()
+                    }
+                }
+            return BarbellConfig(
+                barWeight = if (unit == WeightUnit.KG) preferences.barWeightKg else preferences.barWeightLb,
+                collarWeightPerSide = preferences.collarWeightPerSide,
+                unit = unit,
+                inventory = inv,
+            )
+        }
+
+    val plateSolution: PlateLoadSolution
+        get() = BarbellPlateEngine.calculateLoad(plateTargetWeight, barbellConfig)
+
+    val warmUpRamp: List<WarmUpStep>
+        get() = BarbellPlateEngine.generateWarmUpRamp(plateTargetWeight, barbellConfig)
+
+    val selectedExerciseHistory: List<ExerciseProgressPoint>
+        get() =
+            ProgressiveOverloadEngine.buildExerciseHistory(
+                exerciseId = selectedAnalyticsExerciseId,
+                sessions = sessions,
+                formula = preferences.oneRmFormula,
+            )
+
+    val mesocycleSchedule: List<MesocycleWeekTarget>
+        get() = activeMesocycle?.let { ProgressiveOverloadEngine.buildMesocycleSchedule(it) }.orEmpty()
+
+    val symmetryReport: SymmetryReport
+        get() =
+            ProgressiveOverloadEngine.computeWeeklySymmetry(
+                sessions = sessions,
+                exercisesById = exercises.associateBy { it.id },
+                nowEpochMs = System.currentTimeMillis(),
+            )
+}
+
+sealed interface IronRackAction {
+    data class SelectTab(val tab: IronRackTab) : IronRackAction
+
+    data object DismissOnboarding : IronRackAction
+
+    data object LoadSampleData : IronRackAction
+
+    data class StartEmptyWorkout(val title: String = "Freestyle Iron Session") : IronRackAction
+
+    data class StartRoutineWorkout(val routine: RoutineTemplate) : IronRackAction
+
+    data class AddExerciseToWorkout(val exercise: Exercise) : IronRackAction
+
+    data class AddSetToExercise(val exerciseId: String, val exerciseName: String) : IronRackAction
+
+    data class UpdateSet(
+        val setId: String,
+        val weightInUnit: Double,
+        val reps: Int,
+        val rpe: Double?,
+        val setType: SetType,
+        val supersetGroup: String?,
+    ) : IronRackAction
+
+    data class ToggleSetCompleted(val setId: String) : IronRackAction
+
+    data class RemoveSet(val setId: String) : IronRackAction
+
+    data class UpdateWorkoutNotes(val notes: String) : IronRackAction
+
+    data object FinishActiveWorkout : IronRackAction
+
+    data object DiscardActiveWorkout : IronRackAction
+
+    data class DeleteSession(val sessionId: String) : IronRackAction
+
+    data class StartRestTimer(val seconds: Int, val label: String = "Rest Timer") : IronRackAction
+
+    data object AddRest30s : IronRackAction
+
+    data object SkipRestTimer : IronRackAction
+
+    data class SetPlateTargetWeight(val weight: Double) : IronRackAction
+
+    data class StepPlateTargetWeight(val delta: Double) : IronRackAction
+
+    data class SetWeightUnit(val unit: WeightUnit) : IronRackAction
+
+    data class SetBarWeight(val weight: Double) : IronRackAction
+
+    data class SetCollarWeight(val weightPerSide: Double) : IronRackAction
+
+    data class AdjustPlateInventoryPairs(val plateWeight: Double, val delta: Int) : IronRackAction
+
+    data class AddCustomExercise(
+        val name: String,
+        val primaryMuscle: MuscleGroup,
+        val equipment: EquipmentType,
+        val cues: String,
+    ) : IronRackAction
+
+    data class AddCustomRoutine(
+        val name: String,
+        val description: String,
+        val exerciseIds: List<String>,
+        val defaultSets: Int,
+        val defaultReps: Int,
+    ) : IronRackAction
+
+    data class SelectAnalyticsExercise(val exerciseId: String) : IronRackAction
+
+    data class SaveMesocycle(val name: String, val weeksCount: Int, val currentWeek: Int, val incrementKg: Double) :
+        IronRackAction
+
+    data object AdvanceMesocycleWeek : IronRackAction
+
+    data object RunAiMesocycleCoach : IronRackAction
+
+    data object ExportPdfReport : IronRackAction
+
+    data object ExportJsonBackup : IronRackAction
+
+    data class ImportJsonBackup(val rawJson: String) : IronRackAction
+
+    data object ExportCsvHistory : IronRackAction
+
+    data class ExportEncryptedBackup(val passphrase: String) : IronRackAction
+
+    data class ImportEncryptedBackup(val blob: String, val passphrase: String) : IronRackAction
+
+    data class SetTier(val tier: AppTier) : IronRackAction
+
+    data class SetOneRmFormula(val formula: OneRepMaxFormula) : IronRackAction
+
+    data class SetDefaultRestSeconds(val seconds: Int) : IronRackAction
+
+    data class SetThemeMode(val mode: AppThemeMode) : IronRackAction
+
+    data class SetDynamicColor(val enabled: Boolean) : IronRackAction
+
+    data class SignInAccount(val activity: Activity?) : IronRackAction
+
+    data object SignOutAccount : IronRackAction
+
+    data object ClearStatusMessage : IronRackAction
+}

@@ -1,1 +1,6 @@
-Initial release of IronRack.
+Initial v1.0.0 release of IronRack! 
+• Offline gym workout logger & progressive overload tracker
+• Interactive visual barbell plate calculator (kg/lb)
+• 120+ offline exercises and PPL/Upper-Lower templates
+• Glance widget, Quick Settings rest-timer tile & live notification countdown
+• Zero ads, zero subscriptions, 100% offline privacy guarantee

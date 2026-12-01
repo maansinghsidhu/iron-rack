@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">IronRack</string>
+    <string name="widget_label">IronRack — Next Workout &amp; Tonnage</string>
+    <string name="widget_description">Track weekly tonnage and jump into your next workout or barbell plate calculator.</string>
+    <string name="tile_rest_label">90s Rest</string>
+    <string name="shortcut_start_workout_short">Start Workout</string>
+    <string name="shortcut_start_workout_long">Log Gym Workout</string>
+    <string name="shortcut_plate_calc_short">Plate Calc</string>
+    <string name="shortcut_plate_calc_long">Barbell Plate Calculator</string>
+    <string name="shortcut_rest_timer_short">90s Rest</string>
+    <string name="shortcut_rest_timer_long">Quick 90s Rest Timer</string>
+    <string name="notif_channel_rest_name">Rest Timer</string>
+    <string name="notif_channel_rest_desc">Live rest countdown timer with +30s and Skip actions.</string>
 </resources>

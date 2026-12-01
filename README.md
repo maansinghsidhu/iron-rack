@@ -1,0 +1,71 @@
+# IronRack 🏋️‍♂️⚙️
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026%2B)-brightgreen.svg)]()
+[![Flavor: FOSS & Play](https://img.shields.io/badge/Flavors-FOSS%20%7C%20Play-orange.svg)]()
+
+**IronRack** is an elite offline-first gym workout log, progressive overload tracker, and interactive visual barbell plate calculator built for strength athletes who value absolute privacy and zero subscription paywalls. Designed as the ultimate open-source alternative to Strong and Hevy, IronRack requires no account, operates 100% offline, and features a raw industrial aesthetic.
+
+---
+
+## 🎨 Design Identity: Forged Iron & Chalkboard Gym
+IronRack steps away from generic fitness SaaS designs with a bespoke aesthetic:
+- **Surfaces**: Raw cast-iron graphite (`#131518`) paired with chalk-linen (`#F5F3EE`) typography.
+- **Accents**: International competition plate color-coding (25kg crimson `#DC2626`, 20kg cobalt `#2563EB`, 15kg gold `#EAB308`, 10kg emerald `#16A34A`).
+- **Typography**: Condensed industrial **Barlow Condensed** display headings paired with **JetBrains Mono** tabular weight readouts.
+- **Superpower**: Interactive Canvas Barbell Plate-Loading Sleeve Visualizer.
+
+---
+
+## ✨ Features
+
+### Free Tier (100% Offline, Zero Ads, Zero Subscriptions)
+- **Unlimited Workout Logging**: Track sets, reps, weight, RPE (Rate of Perceived Exertion), and RIR with superset support.
+- **Visual Barbell Plate Calculator**: Interactive canvas sleeve visualizer for kg and lb plates, custom bar weights, and fractional collars.
+- **Offline Exercise Library**: 120+ pre-loaded exercises organized by muscle group, plus starter routines (PPL, Upper/Lower, 5x5).
+- **Automatic PRs & 1RM**: Real-time personal record detection and estimated 1-Rep Max calculations (Epley, Brzycki, Lombardi).
+- **Rest Timer Suite**: Built-in rest timer with Quick Settings tile shortcut and live foreground notification countdown (`+30s` / `Skip`).
+- **Data Freedom**: Full offline JSON and CSV backup export/import.
+
+### Pro Tier (Testable via Free ↔ Pro Preview Switcher in Settings)
+- **Mesocycle & Periodization Planner**: Multi-week training blocks with auto-calculated progressive overload targets.
+- **Volume Heatmap & Analytics**: Weekly muscle-group volume balance and tonnage distribution.
+- **Warm-Up Generator**: Auto-computes warm-up sets (40%, 60%, 75%, 85%) with exact plate loads.
+- **AI Mesocycle Coach**: Volume and PR plateau analysis (Gemini-powered in Play flavor, offline heuristic rule-engine in FOSS flavor).
+- **Encrypted Local Backups & PDF Reports**.
+
+---
+
+## 🛠️ Dual Flavors (`foss` vs `play`)
+- **`foss`**: 100% open-source, zero analytics/trackers, zero Firebase/Play Services dependencies, reproducible APK for F-Droid & GitHub Releases.
+- **`play`**: Google Play AAB release supporting optional Google OAuth (Credential Manager), Firebase Cloud Sync, and AI Coaching via Firebase AI Logic.
+
+---
+
+## 🚀 Building & Testing
+
+### Prerequisites
+- JDK 17
+- Android SDK (compileSdk 35, targetSdk 35, minSdk 26)
+
+### Build Commands
+```bash
+# Build FOSS Debug APK
+./gradlew assembleFossDebug
+
+# Build FOSS Release APK (Reproducible)
+./gradlew assembleFossRelease
+
+# Run JVM Unit & Robolectric Tests
+./gradlew testFossDebugUnitTest
+```
+
+---
+
+## 🛡️ Privacy Guarantee
+IronRack has **no cloud requirement**, **no telemetry**, and **no third-party ad SDKs**. Your workouts belong exclusively to you.
+
+---
+
+## 📄 License
+Licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

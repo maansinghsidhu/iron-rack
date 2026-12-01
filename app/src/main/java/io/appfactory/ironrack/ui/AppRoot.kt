@@ -1,38 +1,144 @@
 package io.appfactory.ironrack.ui
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.ShowChart
+import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import io.appfactory.ironrack.platform.DistributionInfo
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import io.appfactory.ironrack.AppContainer
+import io.appfactory.ironrack.IronRackApplication
+import io.appfactory.ironrack.MainActivity
+import io.appfactory.ironrack.data.preferences.AppThemeMode
+import io.appfactory.ironrack.ui.components.RestTimerBanner
+import io.appfactory.ironrack.ui.screens.AnalyticsScreen
+import io.appfactory.ironrack.ui.screens.LibraryScreen
+import io.appfactory.ironrack.ui.screens.PlateCalculatorScreen
+import io.appfactory.ironrack.ui.screens.SettingsScreen
+import io.appfactory.ironrack.ui.screens.WorkoutScreen
+import io.appfactory.ironrack.ui.theme.IronRackTheme
 
 @Composable
-fun AppRoot(modifier: Modifier = Modifier) {
-    Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
-        Column(
-            modifier =
-            Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                text = "IronRack",
-                style = MaterialTheme.typography.headlineMedium,
+fun AppRoot(launchAction: String? = null, container: AppContainer? = null, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val resolvedContainer =
+        container ?: (context.applicationContext as? IronRackApplication)?.container
+            ?: remember(context) { AppContainer(context) }
+    val viewModel: IronRackViewModel =
+        viewModel(factory = IronRackViewModel.Factory(context, resolvedContainer))
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(launchAction) {
+        dispatchLaunchAction(launchAction, viewModel::onAction)
+    }
+
+    LaunchedEffect(state.statusMessage) {
+        val msg = state.statusMessage ?: return@LaunchedEffect
+        snackbarHostState.showSnackbar(msg)
+        viewModel.onAction(IronRackAction.ClearStatusMessage)
+    }
+
+    val darkTheme = resolveDarkTheme(state.preferences.themeMode)
+    IronRackTheme(darkTheme = darkTheme, dynamicColor = state.preferences.dynamicColor) {
+        Scaffold(
+            modifier = modifier.fillMaxSize(),
+            contentWindowInsets = WindowInsets.safeDrawing,
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+            bottomBar = {
+                Column {
+                    RestTimerBanner(
+                        state = state.restTimer,
+                        onAdd30s = { viewModel.onAction(IronRackAction.AddRest30s) },
+                        onSkip = { viewModel.onAction(IronRackAction.SkipRestTimer) },
+                    )
+                    IronRackBottomBar(
+                        selectedTab = state.selectedTab,
+                        onSelectTab = { viewModel.onAction(IronRackAction.SelectTab(it)) },
+                    )
+                }
+            },
+        ) { innerPadding ->
+            IronRackTabContent(
+                state = state,
+                onAction = viewModel::onAction,
+                modifier = Modifier.fillMaxSize().padding(innerPadding),
             )
-            Text(
-                text = "Distribution: ${DistributionInfo.CHANNEL}",
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(top = 8.dp),
+        }
+    }
+}
+
+private fun dispatchLaunchAction(action: String?, onAction: (IronRackAction) -> Unit) {
+    when (action) {
+        MainActivity.ACTION_START_WORKOUT -> onAction(IronRackAction.StartEmptyWorkout())
+        MainActivity.ACTION_OPEN_PLATE_CALC -> onAction(IronRackAction.SelectTab(IronRackTab.PLATES))
+        MainActivity.ACTION_QUICK_REST_TIMER -> onAction(IronRackAction.StartRestTimer(90, "Quick 90s Rest"))
+    }
+}
+
+@Composable
+private fun resolveDarkTheme(mode: AppThemeMode): Boolean = when (mode) {
+    AppThemeMode.SYSTEM -> isSystemInDarkTheme()
+    AppThemeMode.DARK -> true
+    AppThemeMode.LIGHT -> false
+}
+
+@Composable
+private fun IronRackTabContent(
+    state: IronRackUiState,
+    onAction: (IronRackAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    when (state.selectedTab) {
+        IronRackTab.WORKOUT -> WorkoutScreen(state, onAction, modifier)
+        IronRackTab.PLATES -> PlateCalculatorScreen(state, onAction, modifier)
+        IronRackTab.LIBRARY -> LibraryScreen(state, onAction, modifier)
+        IronRackTab.PROGRESS -> AnalyticsScreen(state, onAction, modifier)
+        IronRackTab.SETTINGS -> SettingsScreen(state, onAction, modifier)
+    }
+}
+
+@Composable
+private fun IronRackBottomBar(selectedTab: IronRackTab, onSelectTab: (IronRackTab) -> Unit) {
+    NavigationBar {
+        IronRackTab.entries.forEach { tab ->
+            val icon =
+                when (tab) {
+                    IronRackTab.WORKOUT -> Icons.Default.FitnessCenter
+                    IronRackTab.PLATES -> Icons.Default.Calculate
+                    IronRackTab.LIBRARY -> Icons.AutoMirrored.Filled.MenuBook
+                    IronRackTab.PROGRESS -> Icons.AutoMirrored.Filled.ShowChart
+                    IronRackTab.SETTINGS -> Icons.Default.Settings
+                }
+            NavigationBarItem(
+                selected = selectedTab == tab,
+                onClick = { onSelectTab(tab) },
+                icon = { Icon(icon, contentDescription = tab.label) },
+                label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag(tab.testTag),
             )
         }
     }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Barbell shaft -->
+    <path
+        android:fillColor="#E5E7EB"
+        android:pathData="M20,51h68v6h-68z" />
+    <!-- Outer cobalt 20kg plates -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M24,35h6v38h-6z" />
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M78,35h6v38h-6z" />
+    <!-- Inner crimson 25kg competition plates -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M32,29h8v50h-8z" />
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M68,29h8v50h-8z" />
+    <!-- Gold competition collars -->
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M19,46h4v16h-4z" />
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M85,46h4v16h-4z" />
+</vector>
