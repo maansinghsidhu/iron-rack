@@ -142,36 +142,14 @@ private fun TargetLoadControlsCard(state: IronRackUiState, onAction: (IronRackAc
             }
         }
 
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            OutlinedButton(
-                onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onAction(IronRackAction.StepPlateTargetWeight(-bigStep))
-                },
-                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_minus_big"),
-            ) { Text("-${bigStep.toInt()}", maxLines = 1) }
-            OutlinedButton(
-                onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onAction(IronRackAction.StepPlateTargetWeight(-smallStep))
-                },
-                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_minus_small"),
-            ) { Text("-$smallStep", maxLines = 1) }
-            FilledTonalButton(
-                onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onAction(IronRackAction.StepPlateTargetWeight(smallStep))
-                },
-                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_plus_small"),
-            ) { Text("+$smallStep", maxLines = 1) }
-            Button(
-                onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onAction(IronRackAction.StepPlateTargetWeight(bigStep))
-                },
-                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_plus_big"),
-            ) { Text("+${bigStep.toInt()}", maxLines = 1) }
-        }
+        PlateStepButtonsRow(
+            bigStep = bigStep,
+            smallStep = smallStep,
+            onStep = { delta ->
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onAction(IronRackAction.StepPlateTargetWeight(delta))
+            },
+        )
 
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             presets.forEach { preset ->
@@ -183,6 +161,32 @@ private fun TargetLoadControlsCard(state: IronRackUiState, onAction: (IronRackAc
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun PlateStepButtonsRow(
+    bigStep: Double,
+    smallStep: Double,
+    onStep: (Double) -> Unit,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        OutlinedButton(
+            onClick = { onStep(-bigStep) },
+            modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_minus_big"),
+        ) { Text("-${bigStep.toInt()}", maxLines = 1) }
+        OutlinedButton(
+            onClick = { onStep(-smallStep) },
+            modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_minus_small"),
+        ) { Text("-$smallStep", maxLines = 1) }
+        FilledTonalButton(
+            onClick = { onStep(smallStep) },
+            modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_plus_small"),
+        ) { Text("+$smallStep", maxLines = 1) }
+        Button(
+            onClick = { onStep(bigStep) },
+            modifier = Modifier.weight(1f).height(48.dp).testTag("btn_plate_plus_big"),
+        ) { Text("+${bigStep.toInt()}", maxLines = 1) }
     }
 }
 

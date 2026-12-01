@@ -208,39 +208,7 @@ private fun MesocyclePlannerCard(
         }
 
         schedule.forEach { target ->
-            val isCurrent = plan?.currentWeek == target.weekNumber
-            val border = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(8.dp))
-                        .border(1.dp, border, RoundedCornerShape(8.dp))
-                        .padding(10.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    val weekLabel =
-                        if (target.isDeload) "Week ${target.weekNumber} · DELOAD" else "Week ${target.weekNumber}"
-                    Text(
-                        text = weekLabel,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = if (target.isDeload) PlateEmerald else MaterialTheme.colorScheme.onSurface,
-                    )
-                    Text(
-                        text = "${target.intensityPercent}% 1RM · RPE ${target.targetRpe}",
-                        style = TabularSmallStyle,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-                Text(
-                    text = target.guidance,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            MesocycleWeekRow(target = target, isCurrent = plan?.currentWeek == target.weekNumber)
         }
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -253,6 +221,43 @@ private fun MesocyclePlannerCard(
                 modifier = Modifier.weight(1f).height(48.dp).testTag("btn_export_pdf_report"),
             ) { Text("PDF Report", maxLines = 1) }
         }
+    }
+}
+
+@Composable
+private fun MesocycleWeekRow(target: MesocycleWeekTarget, isCurrent: Boolean) {
+    val border = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+    val weekLabel =
+        if (target.isDeload) "Week ${target.weekNumber} · DELOAD" else "Week ${target.weekNumber}"
+
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(8.dp))
+                .border(1.dp, border, RoundedCornerShape(8.dp))
+                .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(
+                text = weekLabel,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (target.isDeload) PlateEmerald else MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = "${target.intensityPercent}% 1RM · RPE ${target.targetRpe}",
+                style = TabularSmallStyle,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Text(
+            text = target.guidance,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

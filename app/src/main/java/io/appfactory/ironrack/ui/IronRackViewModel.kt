@@ -83,11 +83,14 @@ class IronRackViewModel(
     }
 
     fun onAction(action: IronRackAction) {
-        if (handleNavigationAndSessionAction(action)) return
-        if (handleActiveDraftAction(action)) return
-        if (handlePlateAndLibraryAction(action)) return
-        if (handleAnalyticsAndBackupAction(action)) return
-        handleSettingsAction(action)
+        when {
+            handleNavigationAndSessionAction(action) -> Unit
+            handleActiveDraftAction(action) -> Unit
+            handlePlateAndLibraryAction(action) -> Unit
+            handleAnalyticsAction(action) -> Unit
+            handleBackupAction(action, container, _uiState) -> Unit
+            else -> handleSettingsAction(action)
+        }
     }
 
     private fun handleNavigationAndSessionAction(action: IronRackAction): Boolean {
@@ -146,15 +149,15 @@ class IronRackViewModel(
                         }
                     s.copy(activeWorkout = next)
                 }
-            is IronRackAction.ToggleSetCompleted -> {
-                val draft = _uiState.value.activeWorkout ?: return true
-                val (updated, completedName) = WorkoutDraftReducer.toggleSetCompleted(draft, action.setId)
-                _uiState.update { it.copy(activeWorkout = updated) }
-                if (completedName != null) {
-                    val restSec = _uiState.value.preferences.defaultRestSeconds
-                    container.restTimerController.start(restSec, "Rest · $completedName")
+            is IronRackAction.ToggleSetCompleted ->
+                _uiState.value.activeWorkout?.let { draft ->
+                    val (updated, completedName) = WorkoutDraftReducer.toggleSetCompleted(draft, action.setId)
+                    _uiState.update { it.copy(activeWorkout = updated) }
+                    if (completedName != null) {
+                        val restSec = _uiState.value.preferences.defaultRestSeconds
+                        container.restTimerController.start(restSec, "Rest · $completedName")
+                    }
                 }
-            }
             is IronRackAction.RemoveSet ->
                 _uiState.update { s ->
                     val filtered = s.activeWorkout?.sets?.filterNot { it.id == action.setId }
@@ -234,7 +237,7 @@ class IronRackViewModel(
         return true
     }
 
-    private fun handleAnalyticsAndBackupAction(action: IronRackAction): Boolean {
+    private fun handleAnalyticsAction(action: IronRackAction): Boolean {
         when (action) {
             is IronRackAction.SelectAnalyticsExercise ->
                 _uiState.update { it.copy(selectedAnalyticsExerciseId = action.exerciseId) }
@@ -255,14 +258,14 @@ class IronRackViewModel(
                     container.repository.saveMesocycle(plan)
                     _uiState.postStatus("Updated Mesocycle: ${plan.name}")
                 }
-            IronRackAction.AdvanceMesocycleWeek -> {
-                val meso = _uiState.value.activeMesocycle ?: return true
-                val nextWeek = if (meso.currentWeek >= meso.weeksCount) 1 else meso.currentWeek + 1
-                launchIo {
-                    container.repository.saveMesocycle(meso.copy(currentWeek = nextWeek))
-                    _uiState.postStatus("Advanced mesocycle to Week $nextWeek/${meso.weeksCount}")
+            IronRackAction.AdvanceMesocycleWeek ->
+                _uiState.value.activeMesocycle?.let { meso ->
+                    val nextWeek = if (meso.currentWeek >= meso.weeksCount) 1 else meso.currentWeek + 1
+                    launchIo {
+                        container.repository.saveMesocycle(meso.copy(currentWeek = nextWeek))
+                        _uiState.postStatus("Advanced mesocycle to Week $nextWeek/${meso.weeksCount}")
+                    }
                 }
-            }
             IronRackAction.RunAiMesocycleCoach -> runAiCoach()
             IronRackAction.ExportPdfReport ->
                 launchIo {
@@ -275,41 +278,8 @@ class IronRackViewModel(
                             s.symmetryReport,
                             s.preferences.weightUnit,
                         )
-                    _uiState.postStatus(res.fold({ "PDF Report saved: ${it.name}" }, { "PDF export failed: ${it.message}" }))
-                }
-            IronRackAction.ExportJsonBackup ->
-                launchIo {
-                    val json = container.repository.exportJsonBackup()
-                    val msg = "JSON exported (${json.length} chars)"
-                    _uiState.update { it.copy(lastExportPreview = json, statusMessage = msg) }
-                }
-            is IronRackAction.ImportJsonBackup ->
-                launchIo {
-                    val res = container.repository.importJsonBackup(action.rawJson)
-                    val msg = res.fold({ "Imported $it sessions." }, { "JSON import failed: ${it.message}" })
+                    val msg = res.fold({ "PDF Report saved: ${it.name}" }, { "PDF export failed: ${it.message}" })
                     _uiState.postStatus(msg)
-                }
-            IronRackAction.ExportCsvHistory ->
-                launchIo {
-                    val csv = container.repository.exportCsvHistory()
-                    val msg = "CSV exported (${csv.lines().size - 1} rows)"
-                    _uiState.update { it.copy(lastExportPreview = csv, statusMessage = msg) }
-                }
-            is IronRackAction.ExportEncryptedBackup ->
-                launchIo {
-                    container.repository.exportEncryptedBackup(action.passphrase).fold(
-                        onSuccess = { blob ->
-                            _uiState.update {
-                                it.copy(lastExportPreview = blob, statusMessage = "AES-256-GCM backup ready.")
-                            }
-                        },
-                        onFailure = { _uiState.postStatus("Encryption failed: ${it.message}") },
-                    )
-                }
-            is IronRackAction.ImportEncryptedBackup ->
-                launchIo {
-                    val res = container.repository.importEncryptedBackup(action.blob, action.passphrase)
-                    _uiState.postStatus(res.fold({ "Decrypted & restored $it sessions." }, { "Decrypt failed: ${it.message}" }))
                 }
             else -> return false
         }
@@ -330,7 +300,8 @@ class IronRackViewModel(
             is IronRackAction.SignInAccount ->
                 launchIo {
                     val res = container.accountAuthRepository.signIn(action.activity)
-                    _uiState.postStatus(res.fold({ "Signed in as ${it.displayName}" }, { "Sign-in cancelled or failed" }))
+                    val msg = res.fold({ "Signed in as ${it.displayName}" }, { "Sign-in cancelled or failed" })
+                    _uiState.postStatus(msg)
                 }
             IronRackAction.SignOutAccount ->
                 launchIo {
@@ -404,6 +375,52 @@ class IronRackViewModel(
         override fun <T : ViewModel> create(modelClass: Class<T>): T =
             IronRackViewModel(context.applicationContext, container) as T
     }
+}
+
+private fun ViewModel.handleBackupAction(
+    action: IronRackAction,
+    container: AppContainer,
+    uiState: MutableStateFlow<IronRackUiState>,
+): Boolean {
+    when (action) {
+        IronRackAction.ExportJsonBackup ->
+            launchIo {
+                val json = container.repository.exportJsonBackup()
+                val msg = "JSON exported (${json.length} chars)"
+                uiState.update { it.copy(lastExportPreview = json, statusMessage = msg) }
+            }
+        is IronRackAction.ImportJsonBackup ->
+            launchIo {
+                val res = container.repository.importJsonBackup(action.rawJson)
+                val msg = res.fold({ "Imported $it sessions." }, { "JSON import failed: ${it.message}" })
+                uiState.postStatus(msg)
+            }
+        IronRackAction.ExportCsvHistory ->
+            launchIo {
+                val csv = container.repository.exportCsvHistory()
+                val msg = "CSV exported (${csv.lines().size - 1} rows)"
+                uiState.update { it.copy(lastExportPreview = csv, statusMessage = msg) }
+            }
+        is IronRackAction.ExportEncryptedBackup ->
+            launchIo {
+                container.repository.exportEncryptedBackup(action.passphrase).fold(
+                    onSuccess = { blob ->
+                        uiState.update {
+                            it.copy(lastExportPreview = blob, statusMessage = "AES-256-GCM backup ready.")
+                        }
+                    },
+                    onFailure = { uiState.postStatus("Encryption failed: ${it.message}") },
+                )
+            }
+        is IronRackAction.ImportEncryptedBackup ->
+            launchIo {
+                val res = container.repository.importEncryptedBackup(action.blob, action.passphrase)
+                val msg = res.fold({ "Decrypted & restored $it sessions." }, { "Decrypt failed: ${it.message}" })
+                uiState.postStatus(msg)
+            }
+        else -> return false
+    }
+    return true
 }
 
 private fun ViewModel.launchIo(block: suspend () -> Unit) {
