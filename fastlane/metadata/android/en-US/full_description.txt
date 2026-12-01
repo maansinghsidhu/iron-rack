@@ -1,8 +1,23 @@
-IronRack is an open-source, offline-first Android app built for speed, clarity, and privacy.
+IronRack is the ultimate offline gym workout tracker, progressive overload log, and visual barbell plate calculator built for strength athletes, powerlifters, and bodybuilders who demand absolute privacy and zero subscription paywalls. 
 
-Features:
-- Works 100% offline with zero account required
-- Zero ads, zero analytics, zero tracking
-- Modern Material 3 design with dark mode
+Whether you are looking for a reliable Strong app alternative or Hevy alternative with no account required, IronRack delivers 100% offline-first performance with zero tracking, zero telemetry, and zero mandatory sign-up walls.
 
-Open source under an OSI-approved license.
+🔑 CORE FEATURES (FREE & 100% OFFLINE)
+• Unlimited Workout Logging: Log sets, reps, weight, RPE (Rate of Perceived Exertion), and RIR (Reps in Reserve) with superset support.
+• Visual Barbell Plate Calculator: Never do math between sets again! Interactive canvas sleeve visualizer for kg and lb plates, custom bar weights, and fractional collars.
+• Built-In Exercise Library & Starters: Over 120+ pre-loaded offline exercises by muscle group, plus proven starter templates (Push/Pull/Legs, Upper/Lower, 5x5 Strength).
+• Automatic PR & 1RM Tracking: Real-time personal record detection and estimated 1-Rep Max calculations using Epley, Brzycki, and Lombardi formulas.
+• Rest Timer & Notifications: Built-in rest timer with Quick Settings tile shortcut and live foreground notification countdown with +30s / Skip controls.
+• Data Ownership: Full offline JSON and CSV backup export and import.
+
+💎 PRO FEATURES (TESTABLE VIA FREE <-> PRO PREVIEW SWITCHER)
+• Mesocycle & Periodization Planner: Plan multi-week training blocks with auto-calculated progressive overload targets and deload weeks.
+• Volume Heatmap & Analytics: Deep-dive weekly muscle-group volume balance, tonnage distribution, and fatigue tracking.
+• Custom Plate Inventory & Warm-Up Generator: Configure your gym's exact plate inventory and auto-generate warm-up sets (40%, 60%, 75%, 85%) with exact plate loads.
+• AI Mesocycle & Deload Coach: Analyzes recent volume, RPE trends, and PR plateaus to recommend next-week weight/rep progressions (Gemini-powered in Play flavor, advanced heuristic rule-engine in FOSS flavor).
+• Printable Training Block Reports & Encrypted Local Backups.
+
+🛡️ FOSS PRIVACY GUARANTEE
+IronRack is built with absolute respect for your data. No accounts, no cloud database required, no third-party analytics trackers, and no subscription traps. Your workouts stay on your device.
+
+Download IronRack today and conquer your personal records!

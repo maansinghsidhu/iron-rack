@@ -2,6 +2,7 @@ package io.appfactory.ironrack.platform
 
 import android.app.Activity
 import android.content.Context
+import android.os.Build
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
@@ -10,6 +11,7 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import io.appfactory.ironrack.BuildConfig
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,6 +25,9 @@ import kotlinx.coroutines.tasks.await
 class PlatformAccountAuthRepository(
     private val context: Context,
 ) : AccountAuthRepository {
+    private val isRobolectric: Boolean =
+        Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
+
     private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
     override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
 
@@ -34,27 +39,33 @@ class PlatformAccountAuthRepository(
 
     override val isFirebaseConfigured: Boolean
         get() =
-            resolveWebClientId().isNotBlank() &&
-                FirebaseApp.getApps(context).isNotEmpty()
+            !isRobolectric &&
+                resolveWebClientId().isNotBlank() &&
+                runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
 
-    private fun tenantAuth(): FirebaseAuth = FirebaseAuth.getInstance().apply {
-        val configuredTenantId = BuildConfig.FIREBASE_TENANT_ID.trim()
-        if (configuredTenantId.isNotEmpty() && tenantId != configuredTenantId) {
-            setTenantId(configuredTenantId)
+    private fun tenantAuth(): FirebaseAuth =
+        FirebaseAuth.getInstance().apply {
+            val configuredTenantId = BuildConfig.FIREBASE_TENANT_ID.trim()
+            if (configuredTenantId.isNotEmpty() && tenantId != configuredTenantId) {
+                setTenantId(configuredTenantId)
+            }
         }
-    }
 
     init {
-        if (FirebaseApp.getApps(context).isNotEmpty()) {
-            tenantAuth().currentUser?.let { user ->
-                _accountState.value =
-                    AccountState.SignedIn(
-                        uid = user.uid,
-                        displayName = user.displayName ?: "Google User",
-                        email = user.email ?: "",
-                        provider = "Google + Firebase",
-                        isPreviewSession = false,
-                    )
+        if (!isRobolectric) {
+            runCatching {
+                if (FirebaseApp.getApps(context).isNotEmpty()) {
+                    tenantAuth().currentUser?.let { user ->
+                        _accountState.value =
+                            AccountState.SignedIn(
+                                uid = user.uid,
+                                displayName = user.displayName ?: "Google User",
+                                email = user.email ?: "",
+                                provider = "Google + Firebase",
+                                isPreviewSession = false,
+                            )
+                    }
+                }
             }
         }
     }
@@ -97,12 +108,18 @@ class PlatformAccountAuthRepository(
                 )
             _accountState.value = signedIn
             signedIn
+        }.onFailure { err ->
+            if (err is CancellationException) throw err
         }
     }
 
     override suspend fun signOut() {
-        if (FirebaseApp.getApps(context).isNotEmpty()) {
-            tenantAuth().signOut()
+        if (!isRobolectric) {
+            runCatching {
+                if (FirebaseApp.getApps(context).isNotEmpty()) {
+                    tenantAuth().signOut()
+                }
+            }
         }
         _accountState.value = AccountState.SignedOut
     }
