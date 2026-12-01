@@ -323,35 +323,34 @@ class IronRackViewModel(private val appContext: Context, private val container: 
         val completedSets = draft.sets.filter { it.completed }
         if (completedSets.isEmpty()) {
             _uiState.postStatus("Check off at least 1 completed set before finishing.")
-            return
-        }
-        if (!isSavingWorkout.compareAndSet(false, true)) return
-        launchIo {
-            try {
-                val saved =
-                    container.repository.saveWorkoutSession(
-                        session =
-                        WorkoutSession(
-                            id = draft.sessionId,
-                            title = draft.title,
-                            routineId = draft.routineId,
-                            startedAtEpochMs = draft.startedAtEpochMs,
-                            completedAtEpochMs = System.currentTimeMillis(),
-                            notes = draft.notes,
-                            sets = completedSets,
-                        ),
-                        formula = _uiState.value.preferences.oneRmFormula,
-                    )
-                container.restTimerController.skip()
-                IronRackGlanceWidget.refreshAll(appContext)
-                _uiState.update {
-                    it.copy(
-                        activeWorkout = null,
-                        statusMessage = "Workout saved! ${saved.workingSetCount} sets · ${saved.prCount} PRs",
-                    )
+        } else if (isSavingWorkout.compareAndSet(false, true)) {
+            launchIo {
+                try {
+                    val saved =
+                        container.repository.saveWorkoutSession(
+                            session =
+                            WorkoutSession(
+                                id = draft.sessionId,
+                                title = draft.title,
+                                routineId = draft.routineId,
+                                startedAtEpochMs = draft.startedAtEpochMs,
+                                completedAtEpochMs = System.currentTimeMillis(),
+                                notes = draft.notes,
+                                sets = completedSets,
+                            ),
+                            formula = _uiState.value.preferences.oneRmFormula,
+                        )
+                    container.restTimerController.skip()
+                    IronRackGlanceWidget.refreshAll(appContext)
+                    _uiState.update {
+                        it.copy(
+                            activeWorkout = null,
+                            statusMessage = "Workout saved! ${saved.workingSetCount} sets · ${saved.prCount} PRs",
+                        )
+                    }
+                } finally {
+                    isSavingWorkout.set(false)
                 }
-            } finally {
-                isSavingWorkout.set(false)
             }
         }
     }
