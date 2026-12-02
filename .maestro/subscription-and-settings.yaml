@@ -1,0 +1,45 @@
+appId: io.appfactory.ironrack
+---
+- launchApp:
+    clearState: true
+- assertVisible: "IRONRACK"
+- tapOn:
+    id: "tab_settings"
+- assertVisible:
+    id: "btn_foss_local_backup"
+- takeScreenshot: "10-settings-foss-vault"
+- scrollUntilVisible:
+    element:
+      id: "btn_open_subscription"
+    direction: DOWN
+- tapOn:
+    id: "btn_open_subscription"
+- assertVisible:
+    id: "subscription_screen"
+- assertVisible:
+    id: "subscription_plan_badge"
+- takeScreenshot: "11-subscription-free"
+- scrollUntilVisible:
+    element:
+      id: "btn_subscription_upgrade"
+    direction: DOWN
+- tapOn:
+    id: "btn_subscription_upgrade"
+- scrollUntilVisible:
+    element:
+      id: "subscription_plan_badge"
+    direction: UP
+- assertVisible: "PRO ACTIVE"
+- takeScreenshot: "12-subscription-pro-active"
+- tapOn:
+    id: "btn_subscription_back"
+- scrollUntilVisible:
+    element:
+      id: "btn_privacy_policy"
+    direction: DOWN
+- tapOn:
+    id: "btn_privacy_policy"
+- assertVisible: "Privacy Policy"
+- assertVisible: "Offline-First Storage"
+- takeScreenshot: "13-settings-privacy-dialog"
+- tapOn: "Close"

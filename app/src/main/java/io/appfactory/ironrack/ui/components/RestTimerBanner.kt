@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ironrack.platform.RestTimerState
 import io.appfactory.ironrack.ui.theme.TabularMetricStyle
+import io.appfactory.ironrack.ui.theme.accentPrimaryTextColor
 
 @Composable
 fun RestTimerBanner(state: RestTimerState, onAdd30s: () -> Unit, onSkip: () -> Unit, modifier: Modifier = Modifier) {
@@ -54,7 +55,7 @@ fun RestTimerBanner(state: RestTimerState, onAdd30s: () -> Unit, onSkip: () -> U
                 Text(
                     text = state.formattedTime,
                     style = TabularMetricStyle,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = accentPrimaryTextColor(),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("rest_timer_countdown"),

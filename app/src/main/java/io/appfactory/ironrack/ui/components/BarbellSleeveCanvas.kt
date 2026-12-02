@@ -33,6 +33,7 @@ import io.appfactory.ironrack.domain.model.PlateLoadSolution
 import io.appfactory.ironrack.domain.model.PlateSpec
 import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
+import io.appfactory.ironrack.ui.theme.accentPrimaryTextColor
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -72,7 +73,7 @@ fun BarbellSleeveVisualizer(solution: PlateLoadSolution, modifier: Modifier = Mo
             Text(
                 text = summaryText,
                 style = TabularSmallStyle,
-                color = MaterialTheme.colorScheme.primary,
+                color = accentPrimaryTextColor(),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -171,18 +172,21 @@ private fun DrawScope.drawLoadedPlates(solution: PlateLoadSolution, shaftColor: 
     val shoulderW = 8.dp.toPx()
     val maxPlateH = size.height * 0.88f
     val plates = solution.perSidePlates
-    val baseSlotW =
+    val gap = 2.dp.toPx()
+    val usableSleeve = (sleeveLength - 22.dp.toPx()).coerceAtLeast(24.dp.toPx())
+    val totalThicknessUnits = plates.sumOf { it.thicknessRatio.toDouble() }.toFloat().coerceAtLeast(1f)
+    val totalGap = gap * (plates.size - 1).coerceAtLeast(0)
+    val unitSlotW =
         if (plates.isEmpty()) {
             14.dp.toPx()
         } else {
-            ((sleeveLength - 22.dp.toPx()) / plates.size.coerceAtLeast(1)).coerceIn(8.dp.toPx(), 18.dp.toPx())
+            ((usableSleeve - totalGap) / totalThicknessUnits).coerceIn(4.dp.toPx(), 16.dp.toPx())
         }
-    val gap = 2.dp.toPx()
     var rightCursor = centerX + shoulderHalfSpan + shoulderW + 3.dp.toPx()
     var leftCursor = centerX - shoulderHalfSpan - shoulderW - 3.dp.toPx()
 
     for (plate in plates) {
-        val pW = (baseSlotW * plate.thicknessRatio).coerceIn(7.dp.toPx(), 18.dp.toPx())
+        val pW = (unitSlotW * plate.thicknessRatio).coerceIn(4.dp.toPx(), 18.dp.toPx())
         val pH = (maxPlateH * plate.heightRatio).coerceIn(34.dp.toPx(), maxPlateH)
         val fill = Color(plate.colorHex)
         val topY = midY - pH / 2f

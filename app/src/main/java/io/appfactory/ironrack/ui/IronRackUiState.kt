@@ -24,6 +24,8 @@ import io.appfactory.ironrack.domain.model.WorkoutSession
 import io.appfactory.ironrack.domain.model.WorkoutSet
 import io.appfactory.ironrack.platform.AccountState
 import io.appfactory.ironrack.platform.AppTier
+import io.appfactory.ironrack.platform.CloudSyncState
+import io.appfactory.ironrack.platform.DeleteAccountOutcome
 import io.appfactory.ironrack.platform.RestTimerState
 
 enum class IronRackTab(val label: String, val testTag: String) {
@@ -32,6 +34,18 @@ enum class IronRackTab(val label: String, val testTag: String) {
     LIBRARY("Library", "tab_library"),
     PROGRESS("Progress", "tab_progress"),
     SETTINGS("Settings", "tab_settings"),
+}
+
+enum class IronRackOverlay {
+    NONE,
+    AUTH,
+    SUBSCRIPTION,
+}
+
+enum class ExportKind(val fileName: String, val mimeType: String) {
+    JSON("ironrack-backup.json", "application/json"),
+    CSV("ironrack-history.csv", "text/csv"),
+    ENCRYPTED("ironrack-encrypted-backup.irbak", "text/plain"),
 }
 
 data class ActiveWorkoutDraft(
@@ -45,9 +59,14 @@ data class ActiveWorkoutDraft(
 
 data class IronRackUiState(
     val selectedTab: IronRackTab = IronRackTab.WORKOUT,
+    val activeOverlay: IronRackOverlay = IronRackOverlay.NONE,
     val preferences: IronRackPreferences = IronRackPreferences(),
     val tier: AppTier = AppTier.FREE,
     val accountState: AccountState = AccountState.SignedOut,
+    val cloudSyncState: CloudSyncState = CloudSyncState(),
+    val authBusy: Boolean = false,
+    val authError: String? = null,
+    val deleteReauthPrompt: DeleteAccountOutcome.RequiresRecentLogin? = null,
     val exercises: List<Exercise> = emptyList(),
     val routines: List<RoutineTemplate> = emptyList(),
     val sessions: List<WorkoutSession> = emptyList(),
@@ -59,6 +78,7 @@ data class IronRackUiState(
     val aiCoachRecommendation: AiCoachRecommendation? = null,
     val isAiCoachLoading: Boolean = false,
     val lastExportPreview: String? = null,
+    val lastExportKind: ExportKind? = null,
     val statusMessage: String? = null,
 ) {
     val isPro: Boolean get() = tier == AppTier.PRO
@@ -118,6 +138,10 @@ data class IronRackUiState(
 
 sealed interface IronRackAction {
     data class SelectTab(val tab: IronRackTab) : IronRackAction
+
+    data class OpenOverlay(val overlay: IronRackOverlay) : IronRackAction
+
+    data object CloseOverlay : IronRackAction
 
     data object DismissOnboarding : IronRackAction
 
@@ -196,6 +220,8 @@ sealed interface IronRackAction {
 
     data object ExportPdfReport : IronRackAction
 
+    data object SharePdfReport : IronRackAction
+
     data object ExportJsonBackup : IronRackAction
 
     data class ImportJsonBackup(val rawJson: String) : IronRackAction
@@ -206,7 +232,13 @@ sealed interface IronRackAction {
 
     data class ImportEncryptedBackup(val blob: String, val passphrase: String) : IronRackAction
 
+    data object ShareLastExport : IronRackAction
+
+    data object ClearExportCache : IronRackAction
+
     data class SetTier(val tier: AppTier) : IronRackAction
+
+    data object RestorePurchases : IronRackAction
 
     data class SetOneRmFormula(val formula: OneRepMaxFormula) : IronRackAction
 
@@ -216,9 +248,31 @@ sealed interface IronRackAction {
 
     data class SetDynamicColor(val enabled: Boolean) : IronRackAction
 
+    data class SetHapticsEnabled(val enabled: Boolean) : IronRackAction
+
     data class SignInAccount(val activity: Activity?) : IronRackAction
 
+    data class SignInWithEmail(val email: String, val password: String) : IronRackAction
+
+    data class SignUpWithEmail(val displayName: String, val email: String, val password: String) : IronRackAction
+
+    data class SendPasswordReset(val email: String) : IronRackAction
+
+    data object ClearAuthError : IronRackAction
+
+    data object SyncCloudNow : IronRackAction
+
+    data object RestoreFromCloud : IronRackAction
+
     data object SignOutAccount : IronRackAction
+
+    data object RequestDeleteAccount : IronRackAction
+
+    data class ReauthenticateAndDeleteGoogle(val activity: Activity?) : IronRackAction
+
+    data class ReauthenticateAndDeletePassword(val password: String) : IronRackAction
+
+    data object DismissDeleteReauth : IronRackAction
 
     data object ClearStatusMessage : IronRackAction
 }

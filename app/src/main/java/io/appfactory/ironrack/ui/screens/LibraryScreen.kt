@@ -1,6 +1,7 @@
 package io.appfactory.ironrack.ui.screens
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -19,6 +21,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,6 +46,7 @@ import io.appfactory.ironrack.domain.model.Exercise
 import io.appfactory.ironrack.domain.model.MuscleGroup
 import io.appfactory.ironrack.ui.IronRackAction
 import io.appfactory.ironrack.ui.IronRackUiState
+import io.appfactory.ironrack.ui.theme.accentSecondaryTextColor
 
 @Composable
 fun LibraryScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, modifier: Modifier = Modifier) {
@@ -105,8 +110,8 @@ fun LibraryScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, mo
     if (showAddRoutineDialog) {
         AddCustomRoutineDialog(
             exercises = state.exercises,
-            onConfirm = { name, desc, ids ->
-                onAction(IronRackAction.AddCustomRoutine(name, desc, ids, defaultSets = 3, defaultReps = 8))
+            onConfirm = { name, desc, ids, sets, reps ->
+                onAction(IronRackAction.AddCustomRoutine(name, desc, ids, defaultSets = sets, defaultReps = reps))
                 showAddRoutineDialog = false
             },
             onDismiss = { showAddRoutineDialog = false },
@@ -133,11 +138,11 @@ private fun LibrarySearchHeader(
             FilledTonalButton(
                 onClick = onAddExercise,
                 modifier = Modifier.weight(1f).height(48.dp).testTag("btn_add_custom_exercise"),
-            ) { Text("+ Custom Lift", maxLines = 1) }
+            ) { Text("+ Custom Lift", maxLines = 1, overflow = TextOverflow.Ellipsis) }
             OutlinedButton(
                 onClick = onAddRoutine,
                 modifier = Modifier.weight(1f).height(48.dp).testTag("btn_add_custom_routine"),
-            ) { Text("+ Custom Routine", maxLines = 1) }
+            ) { Text("+ Custom Routine", maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
         OutlinedTextField(
             value = query,
@@ -202,7 +207,7 @@ private fun ExerciseLibraryCard(exercise: Exercise, hasActiveWorkout: Boolean, o
                     Text(
                         text = exercise.cues,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.secondary,
+                        color = accentSecondaryTextColor(),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -292,37 +297,128 @@ private fun AddCustomExerciseDialog(
 @Composable
 private fun AddCustomRoutineDialog(
     exercises: List<Exercise>,
-    onConfirm: (String, String, List<String>) -> Unit,
+    onConfirm: (String, String, List<String>, Int, Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var desc by rememberSaveable { mutableStateOf("") }
-    val defaultIds = remember(exercises) { exercises.take(4).map { it.id } }
+    var filterQuery by rememberSaveable { mutableStateOf("") }
+    var setsCount by rememberSaveable { mutableIntStateOf(3) }
+    var repsCount by rememberSaveable { mutableIntStateOf(8) }
+    var selectedIds by rememberSaveable { mutableStateOf(exercises.take(3).map { it.id }) }
+    val visibleExercises =
+        remember(exercises, filterQuery) {
+            if (filterQuery.isBlank()) {
+                exercises.take(25)
+            } else {
+                exercises.filter { it.name.contains(filterQuery, ignoreCase = true) }.take(25)
+            }
+        }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("New Custom Routine") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Routine name (e.g., Arms & Shoulders)") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = desc,
-                    onValueChange = { desc = it },
-                    label = { Text("Focus description") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            CustomRoutineDialogContent(
+                name = name,
+                desc = desc,
+                filterQuery = filterQuery,
+                setsCount = setsCount,
+                repsCount = repsCount,
+                selectedIds = selectedIds,
+                visibleExercises = visibleExercises,
+                onNameChange = { name = it },
+                onDescChange = { desc = it },
+                onQueryChange = { filterQuery = it },
+                onCycleSets = { setsCount = if (setsCount >= 6) 2 else setsCount + 1 },
+                onCycleReps = { repsCount = if (repsCount >= 15) 5 else repsCount + 1 },
+                onToggleExercise = { id ->
+                    selectedIds = if (id in selectedIds) selectedIds - id else selectedIds + id
+                },
+            )
         },
         confirmButton = {
-            Button(enabled = name.isNotBlank(), onClick = { onConfirm(name, desc, defaultIds) }) { Text("Create") }
+            Button(
+                enabled = name.isNotBlank() && selectedIds.isNotEmpty(),
+                onClick = { onConfirm(name, desc, selectedIds, setsCount, repsCount) },
+            ) { Text("Create") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
+}
+
+@Composable
+private fun CustomRoutineDialogContent(
+    name: String,
+    desc: String,
+    filterQuery: String,
+    setsCount: Int,
+    repsCount: Int,
+    selectedIds: List<String>,
+    visibleExercises: List<Exercise>,
+    onNameChange: (String) -> Unit,
+    onDescChange: (String) -> Unit,
+    onQueryChange: (String) -> Unit,
+    onCycleSets: () -> Unit,
+    onCycleReps: () -> Unit,
+    onToggleExercise: (String) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = name,
+            onValueChange = onNameChange,
+            label = { Text("Routine name (e.g., Arms & Shoulders)") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedTextField(
+            value = desc,
+            onValueChange = onDescChange,
+            label = { Text("Focus description") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = false,
+                onClick = onCycleSets,
+                label = { Text("Sets: $setsCount", maxLines = 1) },
+                modifier = Modifier.weight(1f),
+            )
+            FilterChip(
+                selected = false,
+                onClick = onCycleReps,
+                label = { Text("Reps: $repsCount", maxLines = 1) },
+                modifier = Modifier.weight(1f),
+            )
+        }
+        OutlinedTextField(
+            value = filterQuery,
+            onValueChange = onQueryChange,
+            label = { Text("Select lifts (${selectedIds.size} chosen)") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth().heightIn(max = 170.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            items(visibleExercises, key = { it.id }) { ex ->
+                val isChecked = ex.id in selectedIds
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable { onToggleExercise(ex.id) },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(checked = isChecked, onCheckedChange = { onToggleExercise(ex.id) })
+                    Text(
+                        text = ex.name,
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+    }
 }

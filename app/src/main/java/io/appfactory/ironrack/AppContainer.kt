@@ -8,6 +8,7 @@ import io.appfactory.ironrack.data.preferences.IronRackPreferencesRepository
 import io.appfactory.ironrack.data.repository.IronRackRepository
 import io.appfactory.ironrack.platform.AccountAuthRepository
 import io.appfactory.ironrack.platform.AiAdvisorRepository
+import io.appfactory.ironrack.platform.CloudSyncRepository
 import io.appfactory.ironrack.platform.EntitlementRepository
 import io.appfactory.ironrack.platform.LocalPreviewEntitlementRepository
 import io.appfactory.ironrack.platform.PlatformFactory
@@ -21,8 +22,12 @@ class AppContainer(
     useInMemoryDb: Boolean = false,
     prefsDataStore: DataStore<Preferences>? = null,
     entitlementDataStore: DataStore<Preferences>? = null,
+    customAccountAuthRepository: AccountAuthRepository? = null,
+    customCloudSyncRepository: CloudSyncRepository? = null,
 ) {
     private val appContext = context.applicationContext
+
+    fun appContextForWidget(): Context = appContext
     private val containerScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val database: IronRackDatabase =
@@ -49,7 +54,10 @@ class AppContainer(
         }
 
     val accountAuthRepository: AccountAuthRepository =
-        PlatformFactory.createAccountAuthRepository(appContext)
+        customAccountAuthRepository ?: PlatformFactory.createAccountAuthRepository(appContext)
+
+    val cloudSyncRepository: CloudSyncRepository =
+        customCloudSyncRepository ?: PlatformFactory.createCloudSyncRepository(appContext)
 
     val aiAdvisorRepository: AiAdvisorRepository =
         PlatformFactory.createAiAdvisorRepository(appContext)

@@ -29,6 +29,7 @@ private val KEY_BAR_KG = doublePreferencesKey("bar_weight_kg")
 private val KEY_BAR_LB = doublePreferencesKey("bar_weight_lb")
 private val KEY_COLLAR_SIDE = doublePreferencesKey("collar_weight_per_side")
 private val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+private val KEY_HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")
 private val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
 private val KEY_ONBOARDING_DISMISSED = booleanPreferencesKey("onboarding_dismissed")
 private val KEY_KG_INVENTORY = stringPreferencesKey("kg_plate_inventory")
@@ -48,6 +49,7 @@ data class IronRackPreferences(
     val barWeightLb: Double = 45.0,
     val collarWeightPerSide: Double = 0.0,
     val dynamicColor: Boolean = false,
+    val hapticsEnabled: Boolean = true,
     val themeMode: AppThemeMode = AppThemeMode.DARK,
     val onboardingDismissed: Boolean = false,
     val customKgInventory: List<PlateSpec> = BarbellPlateEngine.standardKgInventory(),
@@ -90,6 +92,10 @@ class IronRackPreferencesRepository(private val dataStore: DataStore<Preferences
 
     suspend fun setDynamicColor(enabled: Boolean) {
         dataStore.edit { it[KEY_DYNAMIC_COLOR] = enabled }
+    }
+
+    suspend fun setHapticsEnabled(enabled: Boolean) {
+        dataStore.edit { it[KEY_HAPTICS_ENABLED] = enabled }
     }
 
     suspend fun setThemeMode(mode: AppThemeMode) {
@@ -139,6 +145,7 @@ private fun mapPreferences(prefs: Preferences): IronRackPreferences {
         barWeightLb = prefs[KEY_BAR_LB] ?: 45.0,
         collarWeightPerSide = prefs[KEY_COLLAR_SIDE] ?: 0.0,
         dynamicColor = prefs[KEY_DYNAMIC_COLOR] ?: false,
+        hapticsEnabled = prefs[KEY_HAPTICS_ENABLED] ?: true,
         themeMode = theme,
         onboardingDismissed = prefs[KEY_ONBOARDING_DISMISSED] ?: false,
         customKgInventory = kgInv,

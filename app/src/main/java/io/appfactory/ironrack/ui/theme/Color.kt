@@ -1,8 +1,11 @@
 package io.appfactory.ironrack.ui.theme
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 
 // Competition Calibrated Plate Accents
 val PlateCrimson = Color(0xFFDC2626)
@@ -35,11 +38,11 @@ val LinenOutline = Color(0xFFC8C3B6)
 
 val IronRackDarkColors =
     darkColorScheme(
-        primary = PlateCrimsonBright,
+        primary = PlateCrimson,
         onPrimary = Color.White,
         primaryContainer = Color(0xFF451417),
         onPrimaryContainer = Color(0xFFFFDAD8),
-        secondary = PlateCobaltBright,
+        secondary = PlateCobalt,
         onSecondary = Color.White,
         secondaryContainer = Color(0xFF172B4D),
         onSecondaryContainer = Color(0xFFD6E4FF),
@@ -66,15 +69,15 @@ val IronRackDarkColors =
 
 val IronRackLightColors =
     lightColorScheme(
-        primary = PlateCrimson,
+        primary = Color(0xFFB91C1C),
         onPrimary = Color.White,
         primaryContainer = Color(0xFFFEE2E2),
         onPrimaryContainer = Color(0xFF7F1D1D),
-        secondary = PlateCobalt,
+        secondary = Color(0xFF1D4ED8),
         onSecondary = Color.White,
         secondaryContainer = Color(0xFFDBEAFE),
         onSecondaryContainer = Color(0xFF1E3A8A),
-        tertiary = PlateGoldDark,
+        tertiary = Color(0xFF92400E),
         onTertiary = Color.White,
         tertiaryContainer = Color(0xFFFEF3C7),
         onTertiaryContainer = Color(0xFF78350F),
@@ -94,3 +97,19 @@ val IronRackLightColors =
         error = Color(0xFFB91C1C),
         onError = Color.White,
     )
+
+@Composable
+fun accentPrimaryTextColor(): Color =
+    if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) {
+        Color(0xFFF87171)
+    } else {
+        MaterialTheme.colorScheme.primary
+    }
+
+@Composable
+fun accentSecondaryTextColor(): Color =
+    if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) {
+        Color(0xFF93C5FD)
+    } else {
+        MaterialTheme.colorScheme.secondary
+    }

@@ -5,8 +5,16 @@ appId: io.appfactory.ironrack
 - assertVisible: "IRONRACK"
 - tapOn:
     id: "tab_settings"
-- assertVisible:
-    id: "tier_switch_pro"
+- scrollUntilVisible:
+    element:
+      id: "developer_preview_toggle"
+    direction: DOWN
+- tapOn:
+    id: "developer_preview_toggle"
+- scrollUntilVisible:
+    element:
+      id: "tier_switch_pro"
+    direction: DOWN
 - tapOn:
     id: "tier_switch_pro"
 - takeScreenshot: "07-settings-pro-preview"

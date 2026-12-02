@@ -3,17 +3,22 @@ package io.appfactory.ironrack
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.core.app.ApplicationProvider
+import io.appfactory.ironrack.platform.DistributionInfo
 import io.appfactory.ironrack.ui.AppRoot
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -139,7 +144,11 @@ class AppRootUiTest {
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("tab_settings").performClick()
+        waitUntilNodeWithTag("settings_screen")
+        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("developer_preview_toggle"))
+        composeRule.onNodeWithTag("developer_preview_toggle").performClick()
         waitUntilNodeWithTag("tier_switch_pro")
+        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("tier_switch_pro"))
         composeRule.onNodeWithTag("tier_switch_pro").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
@@ -158,6 +167,86 @@ class AppRootUiTest {
         waitUntilNodeWithTag("ai_coach_result")
         composeRule.onNodeWithTag("analytics_screen").performScrollToNode(hasTestTag("ai_coach_result"))
         composeRule.onNodeWithTag("ai_coach_result").assertIsDisplayed()
+    }
+
+    @Test
+    fun appRoot_settingsOpensSubscriptionAndPrivacyDialogs() {
+        composeRule.setContent {
+            AppRoot(container = container)
+        }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("tab_settings").performClick()
+        waitUntilNodeWithTag("settings_screen")
+        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("btn_open_subscription"))
+        composeRule.onNodeWithTag("btn_open_subscription").performClick()
+
+        waitUntilNodeWithTag("subscription_screen")
+        composeRule.onNodeWithTag("subscription_screen").assertIsDisplayed()
+        composeRule.onNodeWithTag("subscription_plan_badge").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("btn_subscription_upgrade").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule
+                .onAllNodes(hasTestTag("subscription_plan_badge") and hasText("PRO ACTIVE"))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        composeRule.onNodeWithTag("subscription_plan_badge").performScrollTo().assertTextEquals("PRO ACTIVE")
+
+        composeRule.onNodeWithTag("btn_subscription_back").performScrollTo().performClick()
+        waitUntilNodeWithTag("settings_screen")
+
+        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("btn_privacy_policy"))
+        composeRule.onNodeWithTag("btn_privacy_policy").performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule
+                .onAllNodes(hasAnyAncestor(isDialog()) and hasText("Privacy Policy"))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        composeRule.onNode(hasAnyAncestor(isDialog()) and hasText("Privacy Policy")).assertIsDisplayed()
+        composeRule.onNodeWithText("Close").performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty()
+        }
+        composeRule.onNode(isDialog()).assertDoesNotExist()
+    }
+
+    @Test
+    fun appRoot_playAuthScreenAllowsEmailSignUpAndLogout() {
+        if (DistributionInfo.IS_FOSS) return
+
+        composeRule.setContent {
+            AppRoot(container = container)
+        }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("tab_settings").performClick()
+        waitUntilNodeWithTag("btn_open_auth")
+        composeRule.onNodeWithTag("btn_open_auth").performClick()
+
+        waitUntilNodeWithTag("auth_screen")
+        composeRule.onNodeWithTag("auth_mode_signup").performClick()
+        waitUntilNodeWithTag("input_auth_name")
+        composeRule.onNodeWithTag("input_auth_email").performScrollTo().performTextInput("lifter@ironrack.app")
+        composeRule.onNodeWithTag("input_auth_password").performScrollTo().performTextInput("ironrack123")
+        composeRule.onNodeWithTag("btn_auth_submit").performScrollTo().performClick()
+
+        waitUntilNodeWithTag("btn_logout")
+        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("btn_logout"))
+        composeRule.onNodeWithTag("btn_logout").assertIsDisplayed().performClick()
+
+        waitUntilNodeWithTag("btn_confirm_logout")
+        composeRule.onNodeWithTag("btn_confirm_logout").performClick()
+
+        waitUntilNodeWithTag("btn_open_auth")
+        composeRule.onNodeWithTag("btn_open_auth").assertIsDisplayed()
     }
 
     private fun waitUntilNodeWithTag(tag: String) {

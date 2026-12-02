@@ -16,6 +16,7 @@ import io.appfactory.ironrack.domain.model.MesocyclePlan
 import io.appfactory.ironrack.domain.model.RoutineTemplate
 import io.appfactory.ironrack.domain.model.WeightUnit
 import io.appfactory.ironrack.domain.model.WorkoutSession
+import io.appfactory.ironrack.platform.AppTier
 import io.appfactory.ironrack.platform.IronRackGlanceWidget
 import io.appfactory.ironrack.platform.TrainingBlockPdfExporter
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +32,7 @@ class IronRackViewModel(private val appContext: Context, private val container: 
     private val _uiState = MutableStateFlow(IronRackUiState())
     val uiState: StateFlow<IronRackUiState> = _uiState.asStateFlow()
     private val isSavingWorkout = AtomicBoolean(false)
+    private val authSyncHandler = IronRackAuthSyncHandler(appContext, container, _uiState, viewModelScope)
 
     init {
         observeCoreFlows()
@@ -56,6 +58,11 @@ class IronRackViewModel(private val appContext: Context, private val container: 
         viewModelScope.launch {
             container.accountAuthRepository.accountState.collect { acc ->
                 _uiState.update { it.copy(accountState = acc) }
+            }
+        }
+        viewModelScope.launch {
+            container.cloudSyncRepository.syncState.collect { sync ->
+                _uiState.update { it.copy(cloudSyncState = sync) }
             }
         }
         viewModelScope.launch {
@@ -88,13 +95,19 @@ class IronRackViewModel(private val appContext: Context, private val container: 
             handlePlateAndLibraryAction(action) -> Unit
             handleAnalyticsAction(action) -> Unit
             handleBackupAction(action, container, _uiState) -> Unit
+            authSyncHandler.handle(action) -> Unit
             else -> handleSettingsAction(action)
         }
     }
 
     private fun handleNavigationAndSessionAction(action: IronRackAction): Boolean {
         when (action) {
-            is IronRackAction.SelectTab -> _uiState.update { it.copy(selectedTab = action.tab) }
+            is IronRackAction.SelectTab ->
+                _uiState.update { it.copy(selectedTab = action.tab, activeOverlay = IronRackOverlay.NONE) }
+            is IronRackAction.OpenOverlay ->
+                _uiState.update { it.copy(activeOverlay = action.overlay, authError = null) }
+            IronRackAction.CloseOverlay ->
+                _uiState.update { it.copy(activeOverlay = IronRackOverlay.NONE, authError = null) }
             IronRackAction.DismissOnboarding -> launchIo { container.preferencesRepository.dismissOnboarding() }
             IronRackAction.LoadSampleData ->
                 launchIo {
@@ -107,6 +120,7 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                 _uiState.update {
                     it.copy(
                         selectedTab = IronRackTab.WORKOUT,
+                        activeOverlay = IronRackOverlay.NONE,
                         activeWorkout = WorkoutDraftReducer.startEmpty(action.title, it.exercises),
                     )
                 }
@@ -114,12 +128,18 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                 _uiState.update {
                     it.copy(
                         selectedTab = IronRackTab.WORKOUT,
+                        activeOverlay = IronRackOverlay.NONE,
                         activeWorkout = WorkoutDraftReducer.startRoutine(action.routine, it.exercises),
                     )
                 }
             IronRackAction.FinishActiveWorkout -> finishActiveWorkout()
             IronRackAction.DiscardActiveWorkout -> _uiState.update { it.copy(activeWorkout = null) }
-            is IronRackAction.DeleteSession -> launchIo { container.repository.deleteSession(action.sessionId) }
+            is IronRackAction.DeleteSession ->
+                launchIo {
+                    container.repository.deleteSession(action.sessionId)
+                    IronRackGlanceWidget.refreshAll(appContext)
+                    _uiState.postStatus("Workout session deleted.")
+                }
             else -> return false
         }
         return true
@@ -130,7 +150,8 @@ class IronRackViewModel(private val appContext: Context, private val container: 
             is IronRackAction.AddExerciseToWorkout ->
                 _uiState.update { s ->
                     val next = s.activeWorkout?.let { WorkoutDraftReducer.addExercise(it, action.exercise) }
-                    s.copy(activeWorkout = next)
+                    val msg = if (next != null) "Added ${action.exercise.name} to workout." else s.statusMessage
+                    s.copy(activeWorkout = next, statusMessage = msg)
                 }
             is IronRackAction.AddSetToExercise ->
                 _uiState.update { s ->
@@ -291,9 +312,19 @@ class IronRackViewModel(private val appContext: Context, private val container: 
             is IronRackAction.SetTier ->
                 launchIo {
                     container.entitlementRepository.setPreviewTier(action.tier)
-                    if (action.tier == io.appfactory.ironrack.platform.AppTier.FREE) {
+                    if (action.tier == AppTier.FREE) {
                         _uiState.update { it.copy(aiCoachRecommendation = null, lastExportPreview = null) }
                     }
+                }
+            IronRackAction.RestorePurchases ->
+                launchIo {
+                    container.entitlementRepository.refreshEntitlements()
+                    val label = if (container.entitlementRepository.tier.value == AppTier.PRO) {
+                        "IronRack Pro entitlement restored."
+                    } else {
+                        "Checked purchases: Free Core plan active."
+                    }
+                    _uiState.postStatus(label)
                 }
             is IronRackAction.SetOneRmFormula ->
                 launchIo { container.preferencesRepository.setOneRmFormula(action.formula) }
@@ -302,17 +333,8 @@ class IronRackViewModel(private val appContext: Context, private val container: 
             is IronRackAction.SetThemeMode -> launchIo { container.preferencesRepository.setThemeMode(action.mode) }
             is IronRackAction.SetDynamicColor ->
                 launchIo { container.preferencesRepository.setDynamicColor(action.enabled) }
-            is IronRackAction.SignInAccount ->
-                launchIo {
-                    val res = container.accountAuthRepository.signIn(action.activity)
-                    val msg = res.fold({ "Signed in as ${it.displayName}" }, { "Sign-in cancelled or failed" })
-                    _uiState.postStatus(msg)
-                }
-            IronRackAction.SignOutAccount ->
-                launchIo {
-                    container.accountAuthRepository.signOut()
-                    _uiState.postStatus("Signed out")
-                }
+            is IronRackAction.SetHapticsEnabled ->
+                launchIo { container.preferencesRepository.setHapticsEnabled(action.enabled) }
             IronRackAction.ClearStatusMessage -> _uiState.update { it.copy(statusMessage = null) }
             else -> Unit
         }
@@ -399,11 +421,14 @@ private fun ViewModel.handleBackupAction(
             launchIo {
                 val json = container.repository.exportJsonBackup()
                 val msg = "JSON exported (${json.length} chars)"
-                uiState.update { it.copy(lastExportPreview = json, statusMessage = msg) }
+                uiState.update {
+                    it.copy(lastExportPreview = json, lastExportKind = ExportKind.JSON, statusMessage = msg)
+                }
             }
         is IronRackAction.ImportJsonBackup ->
             launchIo {
                 val res = container.repository.importJsonBackup(action.rawJson)
+                if (res.isSuccess) IronRackGlanceWidget.refreshAll(container.appContextForWidget())
                 val msg = res.fold({ "Imported $it sessions." }, { "JSON import failed: ${it.message}" })
                 uiState.postStatus(msg)
             }
@@ -411,14 +436,20 @@ private fun ViewModel.handleBackupAction(
             launchIo {
                 val csv = container.repository.exportCsvHistory()
                 val msg = "CSV exported (${csv.lines().size - 1} rows)"
-                uiState.update { it.copy(lastExportPreview = csv, statusMessage = msg) }
+                uiState.update {
+                    it.copy(lastExportPreview = csv, lastExportKind = ExportKind.CSV, statusMessage = msg)
+                }
             }
         is IronRackAction.ExportEncryptedBackup ->
             launchIo {
                 container.repository.exportEncryptedBackup(action.passphrase).fold(
                     onSuccess = { blob ->
                         uiState.update {
-                            it.copy(lastExportPreview = blob, statusMessage = "AES-256-GCM backup ready.")
+                            it.copy(
+                                lastExportPreview = blob,
+                                lastExportKind = ExportKind.ENCRYPTED,
+                                statusMessage = "AES-256-GCM backup ready.",
+                            )
                         }
                     },
                     onFailure = { uiState.postStatus("Encryption failed: ${it.message}") },
@@ -427,6 +458,7 @@ private fun ViewModel.handleBackupAction(
         is IronRackAction.ImportEncryptedBackup ->
             launchIo {
                 val res = container.repository.importEncryptedBackup(action.blob, action.passphrase)
+                if (res.isSuccess) IronRackGlanceWidget.refreshAll(container.appContextForWidget())
                 val msg = res.fold({ "Decrypted & restored $it sessions." }, { "Decrypt failed: ${it.message}" })
                 uiState.postStatus(msg)
             }
