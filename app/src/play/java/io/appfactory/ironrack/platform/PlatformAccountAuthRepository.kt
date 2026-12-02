@@ -230,27 +230,25 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         }
     }
 
-    override suspend fun reauthenticateWithPassword(password: String): Result<Unit> {
-        return if (!isFirebaseConfigured) {
-            Result.success(Unit)
+    override suspend fun reauthenticateWithPassword(password: String): Result<Unit> = if (!isFirebaseConfigured) {
+        Result.success(Unit)
+    } else {
+        val user = tenantAuth().currentUser
+        val email = user?.email.orEmpty()
+        if (user == null || email.isBlank() || password.isBlank()) {
+            Result.failure(IllegalArgumentException("Enter your current password to confirm deletion."))
         } else {
-            val user = tenantAuth().currentUser
-            val email = user?.email.orEmpty()
-            if (user == null || email.isBlank() || password.isBlank()) {
-                Result.failure(IllegalArgumentException("Enter your current password to confirm deletion."))
-            } else {
-                runCatching {
-                    val cred = EmailAuthProvider.getCredential(email, password)
-                    user.reauthenticate(cred).await()
-                    Unit
-                }.fold(
-                    onSuccess = { Result.success(Unit) },
-                    onFailure = { err ->
-                        if (err is CancellationException) throw err
-                        Result.failure(IllegalStateException(mapAuthError(err), err))
-                    },
-                )
-            }
+            runCatching {
+                val cred = EmailAuthProvider.getCredential(email, password)
+                user.reauthenticate(cred).await()
+                Unit
+            }.fold(
+                onSuccess = { Result.success(Unit) },
+                onFailure = { err ->
+                    if (err is CancellationException) throw err
+                    Result.failure(IllegalStateException(mapAuthError(err), err))
+                },
+            )
         }
     }
 

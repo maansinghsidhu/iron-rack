@@ -90,8 +90,8 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
         }
     }
 
-    override suspend fun fetchLatestBackup(uid: String, isPreviewSession: Boolean): Result<String?> {
-        return if (isPreviewSession || !isFirestoreReady()) {
+    override suspend fun fetchLatestBackup(uid: String, isPreviewSession: Boolean): Result<String?> =
+        if (isPreviewSession || !isFirestoreReady()) {
             Result.success(null)
         } else {
             runCatching {
@@ -111,10 +111,9 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
                 },
             )
         }
-    }
 
-    override suspend fun deleteUserCloudData(uid: String, isPreviewSession: Boolean): Result<Unit> {
-        return if (isPreviewSession || !isFirestoreReady()) {
+    override suspend fun deleteUserCloudData(uid: String, isPreviewSession: Boolean): Result<Unit> =
+        if (isPreviewSession || !isFirestoreReady()) {
             resetLocalSyncState()
             Result.success(Unit)
         } else {
@@ -141,7 +140,6 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
                 },
             )
         }
-    }
 
     override suspend fun resetLocalSyncState() {
         _syncState.value = CloudSyncState(status = CloudSyncStatus.IDLE, lastSyncedAtEpochMs = null, detail = null)
