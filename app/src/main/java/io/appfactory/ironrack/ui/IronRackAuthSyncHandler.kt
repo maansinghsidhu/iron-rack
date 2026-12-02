@@ -1,6 +1,5 @@
 package io.appfactory.ironrack.ui
 
-import android.app.Activity
 import android.content.Context
 import io.appfactory.ironrack.AppContainer
 import io.appfactory.ironrack.data.repository.exportJsonBackup
@@ -24,12 +23,15 @@ internal class IronRackAuthSyncHandler(
     private val scope: CoroutineScope,
 ) {
     fun handle(action: IronRackAction): Boolean =
-        handleAuthAction(action) || handleSyncAction(action) || handleShareCacheAction(appContext, uiState, scope, action)
+        handleAuthAction(action) ||
+            handleSyncAction(action) ||
+            handleShareCacheAction(appContext, uiState, scope, action)
 
     private fun handleAuthAction(action: IronRackAction): Boolean {
         val handled =
             when (action) {
-                is IronRackAction.SignInAccount -> signInWith { container.accountAuthRepository.signIn(action.activity) }
+                is IronRackAction.SignInAccount ->
+                    signInWith { container.accountAuthRepository.signIn(action.activity) }
                 is IronRackAction.SignInWithEmail ->
                     signInWith { container.accountAuthRepository.signInWithEmail(action.email, action.password) }
                 is IronRackAction.SignUpWithEmail ->
