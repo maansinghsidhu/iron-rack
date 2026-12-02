@@ -23,32 +23,57 @@ internal class IronRackAuthSyncHandler(
     private val uiState: MutableStateFlow<IronRackUiState>,
     private val scope: CoroutineScope,
 ) {
-    fun handle(action: IronRackAction): Boolean {
+    fun handle(action: IronRackAction): Boolean =
+        handleAuthAction(action) || handleSyncAction(action) || handleShareCacheAction(appContext, uiState, scope, action)
+
+    private fun handleAuthAction(action: IronRackAction): Boolean {
         val handled =
             when (action) {
-                is IronRackAction.SignInAccount -> signInGoogle(action.activity)
-                is IronRackAction.SignInWithEmail -> signInEmail(action.email, action.password)
-                is IronRackAction.SignUpWithEmail -> signUpEmail(action.displayName, action.email, action.password)
+                is IronRackAction.SignInAccount -> signInWith { container.accountAuthRepository.signIn(action.activity) }
+                is IronRackAction.SignInWithEmail ->
+                    signInWith { container.accountAuthRepository.signInWithEmail(action.email, action.password) }
+                is IronRackAction.SignUpWithEmail ->
+                    signInWith {
+                        container.accountAuthRepository.signUpWithEmail(
+                            action.displayName,
+                            action.email,
+                            action.password,
+                        )
+                    }
                 is IronRackAction.SendPasswordReset -> sendReset(action.email)
                 IronRackAction.ClearAuthError -> uiState.update { it.copy(authError = null) }
-                IronRackAction.SyncCloudNow -> syncNow()
-                IronRackAction.RestoreFromCloud -> restoreFromCloud()
-                IronRackAction.SignOutAccount -> signOut()
-                IronRackAction.RequestDeleteAccount -> deleteAccount()
-                is IronRackAction.ReauthenticateAndDeleteGoogle -> reauthGoogleAndDelete(action.activity)
-                is IronRackAction.ReauthenticateAndDeletePassword -> reauthPasswordAndDelete(action.password)
-                IronRackAction.DismissDeleteReauth -> uiState.update { it.copy(deleteReauthPrompt = null) }
-                IronRackAction.ShareLastExport -> shareLastExport()
-                IronRackAction.SharePdfReport -> sharePdfReport()
-                IronRackAction.ClearExportCache -> clearExportCache()
                 else -> return false
             }
         return handled.let { true }
     }
 
-    private fun signInGoogle(activity: Activity?) {
-        runAuthFlow {
-            container.accountAuthRepository.signIn(activity).fold(
+    private fun handleSyncAction(action: IronRackAction): Boolean {
+        val handled =
+            when (action) {
+                IronRackAction.SyncCloudNow -> syncNow(container, uiState, scope)
+                IronRackAction.RestoreFromCloud -> restoreFromCloud(appContext, container, uiState, scope)
+                IronRackAction.SignOutAccount -> signOut()
+                IronRackAction.RequestDeleteAccount -> deleteWith { uid, isPreview ->
+                    container.accountAuthRepository.deleteAccount {
+                        container.cloudSyncRepository.deleteUserCloudData(uid, isPreview)
+                    }
+                }
+                is IronRackAction.ReauthenticateAndDeleteGoogle -> reauthAndDelete {
+                    container.accountAuthRepository.reauthenticateWithGoogle(action.activity)
+                }
+                is IronRackAction.ReauthenticateAndDeletePassword -> reauthAndDelete {
+                    container.accountAuthRepository.reauthenticateWithPassword(action.password)
+                }
+                IronRackAction.DismissDeleteReauth -> uiState.update { it.copy(deleteReauthPrompt = null) }
+                else -> return false
+            }
+        return handled.let { true }
+    }
+
+    private fun signInWith(call: suspend () -> Result<AccountState.SignedIn>) {
+        uiState.update { it.copy(authBusy = true, authError = null) }
+        scope.launch(Dispatchers.IO) {
+            call().fold(
                 onSuccess = { signedIn ->
                     uiState.update {
                         it.copy(
@@ -61,51 +86,7 @@ internal class IronRackAuthSyncHandler(
                 },
                 onFailure = { err ->
                     uiState.update {
-                        it.copy(authBusy = false, authError = err.message ?: "Google sign-in failed.")
-                    }
-                },
-            )
-        }
-    }
-
-    private fun signInEmail(email: String, password: String) {
-        runAuthFlow {
-            container.accountAuthRepository.signInWithEmail(email, password).fold(
-                onSuccess = { signedIn ->
-                    uiState.update {
-                        it.copy(
-                            authBusy = false,
-                            authError = null,
-                            activeOverlay = IronRackOverlay.NONE,
-                            statusMessage = "Welcome back, ${signedIn.displayName}",
-                        )
-                    }
-                },
-                onFailure = { err ->
-                    uiState.update {
-                        it.copy(authBusy = false, authError = err.message ?: "Could not sign in.")
-                    }
-                },
-            )
-        }
-    }
-
-    private fun signUpEmail(displayName: String, email: String, password: String) {
-        runAuthFlow {
-            container.accountAuthRepository.signUpWithEmail(displayName, email, password).fold(
-                onSuccess = { signedIn ->
-                    uiState.update {
-                        it.copy(
-                            authBusy = false,
-                            authError = null,
-                            activeOverlay = IronRackOverlay.NONE,
-                            statusMessage = "Account created for ${signedIn.displayName}",
-                        )
-                    }
-                },
-                onFailure = { err ->
-                    uiState.update {
-                        it.copy(authBusy = false, authError = err.message ?: "Could not create account.")
+                        it.copy(authBusy = false, authError = err.message ?: "Authentication failed.")
                     }
                 },
             )
@@ -113,7 +94,8 @@ internal class IronRackAuthSyncHandler(
     }
 
     private fun sendReset(email: String) {
-        runAuthFlow {
+        uiState.update { it.copy(authBusy = true, authError = null) }
+        scope.launch(Dispatchers.IO) {
             container.accountAuthRepository.sendPasswordReset(email).fold(
                 onSuccess = {
                     uiState.update {
@@ -133,64 +115,6 @@ internal class IronRackAuthSyncHandler(
         }
     }
 
-    private fun syncNow() {
-        val account = uiState.value.accountState as? AccountState.SignedIn ?: return
-        if (uiState.value.cloudSyncState.status == CloudSyncStatus.SYNCING) return
-        scope.launch(Dispatchers.IO) {
-            val json = container.repository.exportJsonBackup()
-            val prefs = uiState.value.preferences
-            val prefsMap =
-                mapOf<String, Any>(
-                    "weightUnit" to prefs.weightUnit.name,
-                    "oneRmFormula" to prefs.oneRmFormula.name,
-                    "defaultRestSeconds" to prefs.defaultRestSeconds,
-                    "themeMode" to prefs.themeMode.name,
-                )
-            val result =
-                container.cloudSyncRepository.syncNow(
-                    uid = account.uid,
-                    isPreviewSession = account.isPreviewSession,
-                    backupJson = json,
-                    itemCount = uiState.value.sessions.size,
-                    preferencesMap = prefsMap,
-                )
-            val msg =
-                result.fold(
-                    onSuccess = {
-                        if (account.isPreviewSession) "Local sync preview updated." else "Cloud backup synced."
-                    },
-                    onFailure = { it.message ?: "Cloud sync failed." },
-                )
-            uiState.update { it.copy(statusMessage = msg) }
-        }
-    }
-
-    private fun restoreFromCloud() {
-        val account = uiState.value.accountState as? AccountState.SignedIn ?: return
-        if (uiState.value.cloudSyncState.status == CloudSyncStatus.SYNCING) return
-        scope.launch(Dispatchers.IO) {
-            container.cloudSyncRepository.fetchLatestBackup(account.uid, account.isPreviewSession).fold(
-                onSuccess = { payload ->
-                    if (payload.isNullOrBlank()) {
-                        uiState.update { it.copy(statusMessage = "No cloud backup found for this account yet.") }
-                    } else {
-                        val imported = container.repository.importJsonBackup(payload)
-                        if (imported.isSuccess) IronRackGlanceWidget.refreshAll(appContext)
-                        val msg =
-                            imported.fold(
-                                onSuccess = { "Restored $it sessions from cloud." },
-                                onFailure = { "Cloud restore failed: ${it.message}" },
-                            )
-                        uiState.update { it.copy(statusMessage = msg) }
-                    }
-                },
-                onFailure = { err ->
-                    uiState.update { it.copy(statusMessage = err.message ?: "Cloud restore failed.") }
-                },
-            )
-        }
-    }
-
     private fun signOut() {
         scope.launch(Dispatchers.IO) {
             container.accountAuthRepository.signOut()
@@ -205,20 +129,19 @@ internal class IronRackAuthSyncHandler(
         }
     }
 
-    private fun deleteAccount() {
+    private fun deleteWith(call: suspend (String, Boolean) -> DeleteAccountOutcome) {
         val account = uiState.value.accountState as? AccountState.SignedIn ?: return
-        runAuthFlow {
-            val outcome =
-                container.accountAuthRepository.deleteAccount { uid ->
-                    container.cloudSyncRepository.deleteUserCloudData(uid, account.isPreviewSession)
-                }
-            applyDeleteOutcome(outcome)
+        uiState.update { it.copy(authBusy = true, authError = null) }
+        scope.launch(Dispatchers.IO) {
+            val outcome = call(account.uid, account.isPreviewSession)
+            applyDeleteOutcome(container, uiState, outcome)
         }
     }
 
-    private fun reauthGoogleAndDelete(activity: Activity?) {
-        runAuthFlow {
-            val reauth = container.accountAuthRepository.reauthenticateWithGoogle(activity)
+    private fun reauthAndDelete(reauthCall: suspend () -> Result<Unit>) {
+        uiState.update { it.copy(authBusy = true, authError = null) }
+        scope.launch(Dispatchers.IO) {
+            val reauth = reauthCall()
             if (reauth.isFailure) {
                 uiState.update {
                     it.copy(
@@ -228,134 +151,199 @@ internal class IronRackAuthSyncHandler(
                 }
             } else {
                 val account = uiState.value.accountState as? AccountState.SignedIn
+                val isPreview = account?.isPreviewSession ?: true
                 val outcome =
                     container.accountAuthRepository.deleteAccount { uid ->
-                        container.cloudSyncRepository.deleteUserCloudData(uid, account?.isPreviewSession ?: true)
+                        container.cloudSyncRepository.deleteUserCloudData(uid, isPreview)
                     }
-                applyDeleteOutcome(outcome)
+                applyDeleteOutcome(container, uiState, outcome)
             }
         }
     }
+}
 
-    private fun reauthPasswordAndDelete(password: String) {
-        runAuthFlow {
-            val reauth = container.accountAuthRepository.reauthenticateWithPassword(password)
-            if (reauth.isFailure) {
-                uiState.update {
-                    it.copy(
-                        authBusy = false,
-                        statusMessage = reauth.exceptionOrNull()?.message ?: "Incorrect password.",
-                    )
-                }
-            } else {
-                val account = uiState.value.accountState as? AccountState.SignedIn
-                val outcome =
-                    container.accountAuthRepository.deleteAccount { uid ->
-                        container.cloudSyncRepository.deleteUserCloudData(uid, account?.isPreviewSession ?: true)
-                    }
-                applyDeleteOutcome(outcome)
-            }
-        }
-    }
-
-    private suspend fun applyDeleteOutcome(outcome: DeleteAccountOutcome) {
-        when (outcome) {
-            DeleteAccountOutcome.Success -> {
-                container.cloudSyncRepository.resetLocalSyncState()
-                uiState.update {
-                    it.copy(
-                        authBusy = false,
-                        authError = null,
-                        deleteReauthPrompt = null,
-                        statusMessage = "Cloud account and synced backups deleted. Returned to offline mode.",
-                    )
-                }
-            }
-            is DeleteAccountOutcome.RequiresRecentLogin -> {
-                uiState.update {
-                    it.copy(
-                        authBusy = false,
-                        deleteReauthPrompt = outcome,
-                    )
-                }
-            }
-            is DeleteAccountOutcome.Failure -> {
-                uiState.update {
-                    it.copy(
-                        authBusy = false,
-                        deleteReauthPrompt = null,
-                        statusMessage = outcome.message,
-                    )
-                }
-            }
-        }
-    }
-
-    private fun shareLastExport() {
-        val content = uiState.value.lastExportPreview ?: return
-        val kind = uiState.value.lastExportKind ?: ExportKind.JSON
-        scope.launch(Dispatchers.IO) {
-            val result =
-                BackupShareHelper.shareTextExport(
-                    context = appContext,
-                    fileName = kind.fileName,
-                    mimeType = kind.mimeType,
-                    content = content,
-                    chooserTitle = "Share IronRack Export",
-                )
-            if (result.isFailure) {
-                uiState.update { it.copy(statusMessage = "Unable to open share sheet.") }
-            }
-        }
-    }
-
-    private fun sharePdfReport() {
-        scope.launch(Dispatchers.IO) {
-            val s = uiState.value
-            val pdfRes =
-                TrainingBlockPdfExporter.exportReport(
-                    appContext,
-                    s.sessions,
-                    s.activeMesocycle,
-                    s.symmetryReport,
-                    s.preferences.weightUnit,
-                )
-            pdfRes.fold(
-                onSuccess = { file ->
-                    val shareRes =
-                        BackupShareHelper.shareFile(
-                            appContext,
-                            file,
-                            "application/pdf",
-                            "Share IronRack PDF Report",
-                        )
-                    if (shareRes.isFailure) {
-                        uiState.update { it.copy(statusMessage = "PDF saved: ${file.name}") }
-                    }
-                },
-                onFailure = { err ->
-                    uiState.update { it.copy(statusMessage = "PDF export failed: ${err.message}") }
-                },
+private fun syncNow(
+    container: AppContainer,
+    uiState: MutableStateFlow<IronRackUiState>,
+    scope: CoroutineScope,
+) {
+    val account = uiState.value.accountState as? AccountState.SignedIn ?: return
+    if (uiState.value.cloudSyncState.status == CloudSyncStatus.SYNCING) return
+    scope.launch(Dispatchers.IO) {
+        val json = container.repository.exportJsonBackup()
+        val prefs = uiState.value.preferences
+        val prefsMap =
+            mapOf<String, Any>(
+                "weightUnit" to prefs.weightUnit.name,
+                "oneRmFormula" to prefs.oneRmFormula.name,
+                "defaultRestSeconds" to prefs.defaultRestSeconds,
+                "themeMode" to prefs.themeMode.name,
             )
-        }
+        val result =
+            container.cloudSyncRepository.syncNow(
+                uid = account.uid,
+                isPreviewSession = account.isPreviewSession,
+                backupJson = json,
+                itemCount = uiState.value.sessions.size,
+                preferencesMap = prefsMap,
+            )
+        val msg =
+            result.fold(
+                onSuccess = {
+                    if (account.isPreviewSession) "Local sync preview updated." else "Cloud backup synced."
+                },
+                onFailure = { it.message ?: "Cloud sync failed." },
+            )
+        uiState.update { it.copy(statusMessage = msg) }
     }
+}
 
-    private fun clearExportCache() {
-        scope.launch(Dispatchers.IO) {
-            val bytes = BackupShareHelper.clearExportCache(appContext)
-            val kb = (bytes / 1024L).coerceAtLeast(0L)
+private fun restoreFromCloud(
+    appContext: Context,
+    container: AppContainer,
+    uiState: MutableStateFlow<IronRackUiState>,
+    scope: CoroutineScope,
+) {
+    val account = uiState.value.accountState as? AccountState.SignedIn ?: return
+    if (uiState.value.cloudSyncState.status == CloudSyncStatus.SYNCING) return
+    scope.launch(Dispatchers.IO) {
+        container.cloudSyncRepository.fetchLatestBackup(account.uid, account.isPreviewSession).fold(
+            onSuccess = { payload ->
+                if (payload.isNullOrBlank()) {
+                    uiState.update { it.copy(statusMessage = "No cloud backup found for this account yet.") }
+                } else {
+                    val imported = container.repository.importJsonBackup(payload)
+                    if (imported.isSuccess) IronRackGlanceWidget.refreshAll(appContext)
+                    val msg =
+                        imported.fold(
+                            onSuccess = { "Restored $it sessions from cloud." },
+                            onFailure = { "Cloud restore failed: ${it.message}" },
+                        )
+                    uiState.update { it.copy(statusMessage = msg) }
+                }
+            },
+            onFailure = { err ->
+                uiState.update { it.copy(statusMessage = err.message ?: "Cloud restore failed.") }
+            },
+        )
+    }
+}
+
+private suspend fun applyDeleteOutcome(
+    container: AppContainer,
+    uiState: MutableStateFlow<IronRackUiState>,
+    outcome: DeleteAccountOutcome,
+) {
+    when (outcome) {
+        DeleteAccountOutcome.Success -> {
+            container.cloudSyncRepository.resetLocalSyncState()
             uiState.update {
                 it.copy(
-                    lastExportPreview = null,
-                    lastExportKind = null,
-                    statusMessage = "Cleared export cache ($kb KB freed).",
+                    authBusy = false,
+                    authError = null,
+                    deleteReauthPrompt = null,
+                    statusMessage = "Cloud account and synced backups deleted. Returned to offline mode.",
                 )
             }
         }
+        is DeleteAccountOutcome.RequiresRecentLogin -> {
+            uiState.update { it.copy(authBusy = false, deleteReauthPrompt = outcome) }
+        }
+        is DeleteAccountOutcome.Failure -> {
+            uiState.update {
+                it.copy(authBusy = false, deleteReauthPrompt = null, statusMessage = outcome.message)
+            }
+        }
     }
+}
 
-    private fun runAuthFlow(block: suspend () -> Unit) {
-        uiState.update { it.copy(authBusy = true, authError = null) }
-        scope.launch(Dispatchers.IO) { block() }
+private fun handleShareCacheAction(
+    appContext: Context,
+    uiState: MutableStateFlow<IronRackUiState>,
+    scope: CoroutineScope,
+    action: IronRackAction,
+): Boolean {
+    val handled =
+        when (action) {
+            IronRackAction.ShareLastExport -> shareLastExport(appContext, uiState, scope)
+            IronRackAction.SharePdfReport -> sharePdfReport(appContext, uiState, scope)
+            IronRackAction.ClearExportCache -> clearExportCache(appContext, uiState, scope)
+            else -> return false
+        }
+    return handled.let { true }
+}
+
+private fun shareLastExport(
+    appContext: Context,
+    uiState: MutableStateFlow<IronRackUiState>,
+    scope: CoroutineScope,
+) {
+    val content = uiState.value.lastExportPreview ?: return
+    val kind = uiState.value.lastExportKind ?: ExportKind.JSON
+    scope.launch(Dispatchers.IO) {
+        val result =
+            BackupShareHelper.shareTextExport(
+                context = appContext,
+                fileName = kind.fileName,
+                mimeType = kind.mimeType,
+                content = content,
+                chooserTitle = "Share IronRack Export",
+            )
+        if (result.isFailure) {
+            uiState.update { it.copy(statusMessage = "Unable to open share sheet.") }
+        }
+    }
+}
+
+private fun sharePdfReport(
+    appContext: Context,
+    uiState: MutableStateFlow<IronRackUiState>,
+    scope: CoroutineScope,
+) {
+    scope.launch(Dispatchers.IO) {
+        val s = uiState.value
+        val pdfRes =
+            TrainingBlockPdfExporter.exportReport(
+                appContext,
+                s.sessions,
+                s.activeMesocycle,
+                s.symmetryReport,
+                s.preferences.weightUnit,
+            )
+        pdfRes.fold(
+            onSuccess = { file ->
+                val shareRes =
+                    BackupShareHelper.shareFile(
+                        appContext,
+                        file,
+                        "application/pdf",
+                        "Share IronRack PDF Report",
+                    )
+                if (shareRes.isFailure) {
+                    uiState.update { it.copy(statusMessage = "PDF saved: ${file.name}") }
+                }
+            },
+            onFailure = { err ->
+                uiState.update { it.copy(statusMessage = "PDF export failed: ${err.message}") }
+            },
+        )
+    }
+}
+
+private fun clearExportCache(
+    appContext: Context,
+    uiState: MutableStateFlow<IronRackUiState>,
+    scope: CoroutineScope,
+) {
+    scope.launch(Dispatchers.IO) {
+        val bytes = BackupShareHelper.clearExportCache(appContext)
+        val kb = (bytes / 1024L).coerceAtLeast(0L)
+        uiState.update {
+            it.copy(
+                lastExportPreview = null,
+                lastExportKind = null,
+                statusMessage = "Cleared export cache ($kb KB freed).",
+            )
+        }
     }
 }

@@ -62,8 +62,6 @@ class IronRackPreferencesRepository(private val dataStore: DataStore<Preferences
     val preferences: Flow<IronRackPreferences> =
         dataStore.data.map { prefs -> mapPreferences(prefs) }
 
-    suspend fun getSnapshot(): IronRackPreferences = mapPreferences(dataStore.data.first())
-
     suspend fun setWeightUnit(unit: WeightUnit) {
         dataStore.edit { it[KEY_WEIGHT_UNIT] = unit.name }
     }
@@ -118,37 +116,29 @@ class IronRackPreferencesRepository(private val dataStore: DataStore<Preferences
     }
 }
 
-private fun mapPreferences(prefs: Preferences): IronRackPreferences {
-    val unit =
-        runCatching { WeightUnit.valueOf(prefs[KEY_WEIGHT_UNIT] ?: WeightUnit.KG.name) }
-            .getOrDefault(WeightUnit.KG)
-    val formula =
-        runCatching { OneRepMaxFormula.valueOf(prefs[KEY_ONE_RM_FORMULA] ?: OneRepMaxFormula.EPLEY.name) }
-            .getOrDefault(OneRepMaxFormula.EPLEY)
-    val theme =
-        runCatching { AppThemeMode.valueOf(prefs[KEY_THEME_MODE] ?: AppThemeMode.DARK.name) }
-            .getOrDefault(AppThemeMode.DARK)
-    val kgInv =
-        prefs[KEY_KG_INVENTORY]?.let { raw ->
-            runCatching { prefsJson.decodeFromString<List<PlateSpec>>(raw) }.getOrNull()
-        } ?: BarbellPlateEngine.standardKgInventory()
-    val lbInv =
-        prefs[KEY_LB_INVENTORY]?.let { raw ->
-            runCatching { prefsJson.decodeFromString<List<PlateSpec>>(raw) }.getOrNull()
-        } ?: BarbellPlateEngine.standardLbInventory()
+suspend fun IronRackPreferencesRepository.getSnapshot(): IronRackPreferences = preferences.first()
 
-    return IronRackPreferences(
-        weightUnit = unit,
-        oneRmFormula = formula,
-        defaultRestSeconds = prefs[KEY_DEFAULT_REST] ?: 90,
-        barWeightKg = prefs[KEY_BAR_KG] ?: 20.0,
-        barWeightLb = prefs[KEY_BAR_LB] ?: 45.0,
-        collarWeightPerSide = prefs[KEY_COLLAR_SIDE] ?: 0.0,
-        dynamicColor = prefs[KEY_DYNAMIC_COLOR] ?: false,
-        hapticsEnabled = prefs[KEY_HAPTICS_ENABLED] ?: true,
-        themeMode = theme,
-        onboardingDismissed = prefs[KEY_ONBOARDING_DISMISSED] ?: false,
-        customKgInventory = kgInv,
-        customLbInventory = lbInv,
-    )
-}
+private inline fun <reified T : Enum<T>> parseEnumOrDefault(raw: String?, default: T): T =
+    if (raw == null) default else runCatching { enumValueOf<T>(raw) }.getOrDefault(default)
+
+private fun decodeInventory(raw: String?, fallback: List<PlateSpec>): List<PlateSpec> =
+    if (raw == null) {
+        fallback
+    } else {
+        runCatching { prefsJson.decodeFromString<List<PlateSpec>>(raw) }.getOrDefault(fallback)
+    }
+
+private fun mapPreferences(prefs: Preferences): IronRackPreferences = IronRackPreferences(
+    weightUnit = parseEnumOrDefault(prefs[KEY_WEIGHT_UNIT], WeightUnit.KG),
+    oneRmFormula = parseEnumOrDefault(prefs[KEY_ONE_RM_FORMULA], OneRepMaxFormula.EPLEY),
+    defaultRestSeconds = prefs[KEY_DEFAULT_REST] ?: 90,
+    barWeightKg = prefs[KEY_BAR_KG] ?: 20.0,
+    barWeightLb = prefs[KEY_BAR_LB] ?: 45.0,
+    collarWeightPerSide = prefs[KEY_COLLAR_SIDE] ?: 0.0,
+    dynamicColor = prefs[KEY_DYNAMIC_COLOR] ?: false,
+    hapticsEnabled = prefs[KEY_HAPTICS_ENABLED] ?: true,
+    themeMode = parseEnumOrDefault(prefs[KEY_THEME_MODE], AppThemeMode.DARK),
+    onboardingDismissed = prefs[KEY_ONBOARDING_DISMISSED] ?: false,
+    customKgInventory = decodeInventory(prefs[KEY_KG_INVENTORY], BarbellPlateEngine.standardKgInventory()),
+    customLbInventory = decodeInventory(prefs[KEY_LB_INVENTORY], BarbellPlateEngine.standardLbInventory()),
+)

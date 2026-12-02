@@ -95,6 +95,44 @@ fun SettingsScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, m
             }
         }
 
+    SettingsLazyList(
+        state = state,
+        context = context,
+        feedbackNotice = feedbackNotice,
+        devExpanded = devExpanded,
+        onToggleDev = { devExpanded = !devExpanded },
+        onOpenDialog = { dialog ->
+            if (dialog == "import") pickedImportText = null
+            activeDialog = dialog
+        },
+        onNotice = { feedbackNotice = it },
+        onAction = onAction,
+        modifier = modifier,
+    )
+
+    SettingsActiveDialogs(
+        activeDialog = activeDialog,
+        pickedImportText = pickedImportText,
+        state = state,
+        activity = activity,
+        onDismiss = { activeDialog = null },
+        onPickImportFile = { filePicker.launch(arrayOf("application/json", "text/plain", "*/*")) },
+        onAction = onAction,
+    )
+}
+
+@Composable
+private fun SettingsLazyList(
+    state: IronRackUiState,
+    context: Context,
+    feedbackNotice: String?,
+    devExpanded: Boolean,
+    onToggleDev: () -> Unit,
+    onOpenDialog: (String) -> Unit,
+    onNotice: (String?) -> Unit,
+    onAction: (IronRackAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("settings_screen"),
         contentPadding = PaddingValues(16.dp),
@@ -108,8 +146,8 @@ fun SettingsScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, m
                 onOpenAuth = { onAction(IronRackAction.OpenOverlay(IronRackOverlay.AUTH)) },
                 onSyncNow = { onAction(IronRackAction.SyncCloudNow) },
                 onRestoreCloud = { onAction(IronRackAction.RestoreFromCloud) },
-                onRequestLogout = { activeDialog = "logout" },
-                onRequestDelete = { activeDialog = "delete" },
+                onRequestLogout = { onOpenDialog("logout") },
+                onRequestDelete = { onOpenDialog("delete") },
                 onQuickExport = { onAction(IronRackAction.ExportJsonBackup) },
             )
         }
@@ -125,42 +163,29 @@ fun SettingsScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, m
             DataAndPrivacyCard(
                 state = state,
                 onAction = onAction,
-                onOpenImport = {
-                    pickedImportText = null
-                    activeDialog = "import"
-                },
-                onClearCache = { activeDialog = "clear_cache" },
-                onOpenPrivacy = { activeDialog = "privacy" },
-                onOpenTerms = { activeDialog = "terms" },
+                onOpenImport = { onOpenDialog("import") },
+                onClearCache = { onOpenDialog("clear_cache") },
+                onOpenPrivacy = { onOpenDialog("privacy") },
+                onOpenTerms = { onOpenDialog("terms") },
             )
         }
         item {
             AboutAndGrowthCard(
                 context = context,
                 notice = feedbackNotice,
-                onNotice = { feedbackNotice = it },
-                onOpenLicenses = { activeDialog = "licenses" },
+                onNotice = onNotice,
+                onOpenLicenses = { onOpenDialog("licenses") },
             )
         }
         item {
             DeveloperPreviewSection(
                 isPro = state.isPro,
                 expanded = devExpanded,
-                onToggleExpanded = { devExpanded = !devExpanded },
+                onToggleExpanded = onToggleDev,
                 onAction = onAction,
             )
         }
     }
-
-    SettingsActiveDialogs(
-        activeDialog = activeDialog,
-        pickedImportText = pickedImportText,
-        state = state,
-        activity = activity,
-        onDismiss = { activeDialog = null },
-        onPickImportFile = { filePicker.launch(arrayOf("application/json", "text/plain", "*/*")) },
-        onAction = onAction,
-    )
 }
 
 @Composable
