@@ -2,6 +2,7 @@ package io.appfactory.ironrack
 
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -152,8 +153,11 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("tier_switch_pro").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
-            composeRule.onAllNodes(hasTestTag("tier_switch_pro") and isSelected()).fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodes(hasText("Manage Plan & Features")).fetchSemanticsNodes().isNotEmpty() ||
+                composeRule.onAllNodes(hasTestTag("tier_switch_pro") and isSelected()).fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("tier_switch_pro"))
+        composeRule.onNodeWithTag("tier_switch_pro").assertIsSelected()
 
         composeRule.onNodeWithTag("tab_progress").performClick()
         waitUntilNodeWithTag("mesocycle_planner_card")
