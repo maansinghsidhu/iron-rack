@@ -25,19 +25,13 @@ object BackupShareHelper {
         shareFile(context, file, mimeType, chooserTitle).getOrThrow()
     }
 
-    fun shareFile(
-        context: Context,
-        file: File,
-        mimeType: String,
-        chooserTitle: String,
-    ): Result<Unit> = runCatching {
+    fun shareFile(context: Context, file: File, mimeType: String, chooserTitle: String): Result<Unit> = runCatching {
         val uri = FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.fileprovider", file)
-        val intent =
-            Intent(Intent.ACTION_SEND).apply {
-                type = mimeType
-                putExtra(Intent.EXTRA_STREAM, uri)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = mimeType
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
         val chooser = Intent.createChooser(intent, chooserTitle).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
@@ -60,12 +54,11 @@ object BackupShareHelper {
         val shareBody =
             "Track workouts, PRs, and barbell plates 100% offline with IronRack — zero subscriptions.\n" +
                 "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
-        val intent =
-            Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, "IronRack — Offline Gym Log")
-                putExtra(Intent.EXTRA_TEXT, shareBody)
-            }
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "IronRack — Offline Gym Log")
+            putExtra(Intent.EXTRA_TEXT, shareBody)
+        }
         context.startActivity(
             Intent.createChooser(intent, "Share IronRack").apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -74,22 +67,20 @@ object BackupShareHelper {
     }
 
     fun openExternalUrl(context: Context, url: String): Result<Unit> = runCatching {
-        val intent =
-            Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
         context.startActivity(intent)
     }
 
     fun sendFeedbackEmail(context: Context): Result<Unit> = runCatching {
         val subject = "IronRack ${BuildConfig.VERSION_NAME} (${DistributionInfo.CHANNEL}) Feedback"
-        val intent =
-            Intent(Intent.ACTION_SENDTO).apply {
-                data = Uri.parse("mailto:")
-                putExtra(Intent.EXTRA_EMAIL, arrayOf("support@appfactory.io"))
-                putExtra(Intent.EXTRA_SUBJECT, subject)
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
+        val intent = Intent(Intent.ACTION_SENDTO).apply {
+            data = Uri.parse("mailto:")
+            putExtra(Intent.EXTRA_EMAIL, arrayOf("support@appfactory.io"))
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
         context.startActivity(intent)
     }
 }

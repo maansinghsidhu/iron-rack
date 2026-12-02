@@ -99,17 +99,15 @@ val IronRackLightColors =
     )
 
 @Composable
-fun accentPrimaryTextColor(): Color =
-    if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) {
-        Color(0xFFF87171)
-    } else {
-        MaterialTheme.colorScheme.primary
-    }
+fun accentPrimaryTextColor(): Color = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) {
+    Color(0xFFF87171)
+} else {
+    MaterialTheme.colorScheme.primary
+}
 
 @Composable
-fun accentSecondaryTextColor(): Color =
-    if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) {
-        Color(0xFF93C5FD)
-    } else {
-        MaterialTheme.colorScheme.secondary
-    }
+fun accentSecondaryTextColor(): Color = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) {
+    Color(0xFF93C5FD)
+} else {
+    MaterialTheme.colorScheme.secondary
+}

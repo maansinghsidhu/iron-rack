@@ -35,8 +35,7 @@ import kotlinx.coroutines.tasks.await
  * Falls back cleanly to Local Preview mode when `google-services.json` is absent in CI.
  */
 class PlatformAccountAuthRepository(private val context: Context) : AccountAuthRepository {
-    private val isRobolectric: Boolean =
-        Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
+    private val isRobolectric: Boolean = Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
 
     private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
     override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
@@ -72,15 +71,14 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
     override suspend fun signIn(activity: Activity?): Result<AccountState.SignedIn> {
         val webClientId = resolveWebClientId()
         return if (!isFirebaseConfigured) {
-            val preview =
-                AccountState.SignedIn(
-                    uid = "preview-google-user",
-                    displayName = "Google Preview Athlete",
-                    email = "athlete@ironrack.local",
-                    provider = "Google (Preview)",
-                    authProviderType = AuthProviderType.LOCAL_PREVIEW,
-                    isPreviewSession = true,
-                )
+            val preview = AccountState.SignedIn(
+                uid = "preview-google-user",
+                displayName = "Google Preview Athlete",
+                email = "athlete@ironrack.local",
+                provider = "Google (Preview)",
+                authProviderType = AuthProviderType.LOCAL_PREVIEW,
+                isPreviewSession = true,
+            )
             _accountState.value = preview
             Result.success(preview)
         } else if (activity == null || webClientId.isBlank()) {
@@ -95,11 +93,10 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
                 val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
                 val authResult = tenantAuth().signInWithCredential(firebaseCred).await()
                 val user = checkNotNull(authResult.user) { "Account sign-in did not return a user profile." }
-                val signedIn =
-                    user.toSignedInState(
-                        fallbackName = googleCred.displayName,
-                        fallbackEmail = googleCred.id,
-                    )
+                val signedIn = user.toSignedInState(
+                    fallbackName = googleCred.displayName,
+                    fallbackEmail = googleCred.id,
+                )
                 _accountState.value = signedIn
                 signedIn
             }.fold(
@@ -117,15 +114,14 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         return if (!cleanEmail.contains("@") || password.length < MIN_PASSWORD_LEN) {
             Result.failure(IllegalArgumentException("Enter a valid email and a password of at least 6 characters."))
         } else if (!isFirebaseConfigured) {
-            val preview =
-                AccountState.SignedIn(
-                    uid = "preview-email-${cleanEmail.hashCode().toUInt()}",
-                    displayName = cleanEmail.substringBefore("@").replaceFirstChar { it.uppercase() },
-                    email = cleanEmail,
-                    provider = "Email & Password (Preview)",
-                    authProviderType = AuthProviderType.LOCAL_PREVIEW,
-                    isPreviewSession = true,
-                )
+            val preview = AccountState.SignedIn(
+                uid = "preview-email-${cleanEmail.hashCode().toUInt()}",
+                displayName = cleanEmail.substringBefore("@").replaceFirstChar { it.uppercase() },
+                email = cleanEmail,
+                provider = "Email & Password (Preview)",
+                authProviderType = AuthProviderType.LOCAL_PREVIEW,
+                isPreviewSession = true,
+            )
             _accountState.value = preview
             Result.success(preview)
         } else {
@@ -155,15 +151,14 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         return if (!cleanEmail.contains("@") || password.length < MIN_PASSWORD_LEN) {
             Result.failure(IllegalArgumentException("Enter a valid email and a password of at least 6 characters."))
         } else if (!isFirebaseConfigured) {
-            val preview =
-                AccountState.SignedIn(
-                    uid = "preview-email-${cleanEmail.hashCode().toUInt()}",
-                    displayName = cleanName,
-                    email = cleanEmail,
-                    provider = "Email & Password (Preview)",
-                    authProviderType = AuthProviderType.LOCAL_PREVIEW,
-                    isPreviewSession = true,
-                )
+            val preview = AccountState.SignedIn(
+                uid = "preview-email-${cleanEmail.hashCode().toUInt()}",
+                displayName = cleanName,
+                email = cleanEmail,
+                provider = "Email & Password (Preview)",
+                authProviderType = AuthProviderType.LOCAL_PREVIEW,
+                isPreviewSession = true,
+            )
             _accountState.value = preview
             Result.success(preview)
         } else {
@@ -331,16 +326,12 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         _accountState.value = AccountState.SignedOut
     }
 
-    private suspend fun requestGoogleIdCredential(
-        activity: Activity,
-        webClientId: String,
-    ): GoogleIdTokenCredential {
-        val googleIdOption =
-            GetGoogleIdOption
-                .Builder()
-                .setFilterByAuthorizedAccounts(false)
-                .setServerClientId(webClientId)
-                .build()
+    private suspend fun requestGoogleIdCredential(activity: Activity, webClientId: String): GoogleIdTokenCredential {
+        val googleIdOption = GetGoogleIdOption
+            .Builder()
+            .setFilterByAuthorizedAccounts(false)
+            .setServerClientId(webClientId)
+            .build()
         val request = GetCredentialRequest.Builder().addCredentialOption(googleIdOption).build()
         val response = CredentialManager.create(activity).getCredential(activity, request)
         return GoogleIdTokenCredential.createFrom(response.credential.data)
@@ -351,17 +342,15 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         fallbackEmail: String? = null,
     ): AccountState.SignedIn {
         val type = resolveProviderType()
-        val providerLabel =
-            when (type) {
-                AuthProviderType.GOOGLE -> "Google"
-                AuthProviderType.EMAIL_PASSWORD -> "Email & Password"
-                AuthProviderType.LOCAL_PREVIEW -> "Preview"
-            }
+        val providerLabel = when (type) {
+            AuthProviderType.GOOGLE -> "Google"
+            AuthProviderType.EMAIL_PASSWORD -> "Email & Password"
+            AuthProviderType.LOCAL_PREVIEW -> "Preview"
+        }
         val safeEmail = email ?: fallbackEmail ?: ""
-        val safeName =
-            displayName?.takeIf { it.isNotBlank() }
-                ?: fallbackName?.takeIf { it.isNotBlank() }
-                ?: safeEmail.substringBefore("@").ifBlank { "IronRack Lifter" }
+        val safeName = displayName?.takeIf { it.isNotBlank() }
+            ?: fallbackName?.takeIf { it.isNotBlank() }
+            ?: safeEmail.substringBefore("@").ifBlank { "IronRack Lifter" }
         return AccountState.SignedIn(
             uid = uid,
             displayName = safeName,

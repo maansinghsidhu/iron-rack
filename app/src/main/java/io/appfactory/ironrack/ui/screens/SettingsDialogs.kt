@@ -30,11 +30,7 @@ import io.appfactory.ironrack.platform.AuthProviderType
 import io.appfactory.ironrack.platform.DeleteAccountOutcome
 
 @Composable
-fun LegalDocumentDialog(
-    title: String,
-    sections: List<Pair<String, String>>,
-    onDismiss: () -> Unit,
-) {
+fun LegalDocumentDialog(title: String, sections: List<Pair<String, String>>, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title, style = MaterialTheme.typography.headlineSmall) },
@@ -86,11 +82,7 @@ fun LogoutConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
 }
 
 @Composable
-fun DeleteAccountTwoStepDialog(
-    email: String,
-    onConfirmDelete: () -> Unit,
-    onDismiss: () -> Unit,
-) {
+fun DeleteAccountTwoStepDialog(email: String, onConfirmDelete: () -> Unit, onDismiss: () -> Unit) {
     var step by rememberSaveable { mutableStateOf(1) }
     var confirmPhrase by rememberSaveable { mutableStateOf("") }
 
@@ -246,8 +238,9 @@ fun ImportBackupDialog(
     }
 
     val trimmed = rawText.trim()
-    val looksEncrypted =
-        trimmed.startsWith("{") && trimmed.contains("\"salt\"") && trimmed.contains("\"cipher\"")
+    val looksEncrypted = trimmed.startsWith("{") &&
+        trimmed.contains("\"salt\"") &&
+        trimmed.contains("\"cipher\"")
 
     AlertDialog(
         onDismissRequest = onDismiss,

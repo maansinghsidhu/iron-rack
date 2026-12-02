@@ -59,8 +59,7 @@ data class IronRackPreferences(
 class IronRackPreferencesRepository(private val dataStore: DataStore<Preferences>) {
     constructor(context: Context) : this(context.applicationContext.ironRackPrefsDataStore)
 
-    val preferences: Flow<IronRackPreferences> =
-        dataStore.data.map { prefs -> mapPreferences(prefs) }
+    val preferences: Flow<IronRackPreferences> = dataStore.data.map { prefs -> mapPreferences(prefs) }
 
     suspend fun setWeightUnit(unit: WeightUnit) {
         dataStore.edit { it[KEY_WEIGHT_UNIT] = unit.name }
@@ -121,12 +120,11 @@ suspend fun IronRackPreferencesRepository.getSnapshot(): IronRackPreferences = p
 private inline fun <reified T : Enum<T>> parseEnumOrDefault(raw: String?, default: T): T =
     if (raw == null) default else runCatching { enumValueOf<T>(raw) }.getOrDefault(default)
 
-private fun decodeInventory(raw: String?, fallback: List<PlateSpec>): List<PlateSpec> =
-    if (raw == null) {
-        fallback
-    } else {
-        runCatching { prefsJson.decodeFromString<List<PlateSpec>>(raw) }.getOrDefault(fallback)
-    }
+private fun decodeInventory(raw: String?, fallback: List<PlateSpec>): List<PlateSpec> = if (raw == null) {
+    fallback
+} else {
+    runCatching { prefsJson.decodeFromString<List<PlateSpec>>(raw) }.getOrDefault(fallback)
+}
 
 private fun mapPreferences(prefs: Preferences): IronRackPreferences = IronRackPreferences(
     weightUnit = parseEnumOrDefault(prefs[KEY_WEIGHT_UNIT], WeightUnit.KG),

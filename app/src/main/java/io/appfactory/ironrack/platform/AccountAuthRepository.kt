@@ -36,10 +36,7 @@ sealed interface AccountState {
 sealed interface DeleteAccountOutcome {
     data object Success : DeleteAccountOutcome
 
-    data class RequiresRecentLogin(
-        val providerType: AuthProviderType,
-        val email: String,
-    ) : DeleteAccountOutcome
+    data class RequiresRecentLogin(val providerType: AuthProviderType, val email: String) : DeleteAccountOutcome
 
     data class Failure(val message: String) : DeleteAccountOutcome
 }

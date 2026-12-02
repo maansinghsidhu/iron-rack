@@ -489,11 +489,7 @@ private fun AuthFormFooter(
 }
 
 @Composable
-private fun ForgotPasswordDialog(
-    initialEmail: String,
-    onConfirm: (String) -> Unit,
-    onDismiss: () -> Unit,
-) {
+private fun ForgotPasswordDialog(initialEmail: String, onConfirm: (String) -> Unit, onDismiss: () -> Unit) {
     var resetEmail by rememberSaveable { mutableStateOf(initialEmail) }
     val valid = resetEmail.trim().let { it.contains("@") && it.contains(".") }
 

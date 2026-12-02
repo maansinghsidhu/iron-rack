@@ -17,8 +17,7 @@ import kotlinx.coroutines.tasks.await
  * Matches the field allowlists and size bounds enforced in `firestore.rules`.
  */
 class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepository {
-    private val isRobolectric: Boolean =
-        Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
+    private val isRobolectric: Boolean = Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
 
     private val _syncState = MutableStateFlow(CloudSyncState())
     override val syncState: StateFlow<CloudSyncState> = _syncState.asStateFlow()
@@ -45,31 +44,27 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
             _syncState.value = CloudSyncState(CloudSyncStatus.ERROR, _syncState.value.lastSyncedAtEpochMs, msg)
             Result.failure(IllegalArgumentException(msg))
         } else if (isPreviewSession || !isFirestoreReady()) {
-            _syncState.value =
-                CloudSyncState(
-                    status = CloudSyncStatus.PREVIEW_LOCAL,
-                    lastSyncedAtEpochMs = nowMs,
-                    detail = "Local preview snapshot ready",
-                )
+            _syncState.value = CloudSyncState(
+                status = CloudSyncStatus.PREVIEW_LOCAL,
+                lastSyncedAtEpochMs = nowMs,
+                detail = "Local preview snapshot ready",
+            )
             Result.success(nowMs)
         } else {
-            _syncState.value =
-                _syncState.value.copy(
-                    status = CloudSyncStatus.SYNCING,
-                    detail = "Syncing to IronRack Cloud...",
-                )
+            _syncState.value = _syncState.value.copy(
+                status = CloudSyncStatus.SYNCING,
+                detail = "Syncing to IronRack Cloud...",
+            )
             runCatching {
                 val db = firestoreDb()
-                val backupPayload =
-                    mapOf(
-                        "updatedAtMs" to nowMs,
-                        "payloadJson" to backupJson,
-                        "itemCount" to itemCount.coerceIn(0, MAX_ITEM_COUNT),
-                    )
-                val prefsPayload =
-                    preferencesMap.entries
-                        .take(MAX_PREF_KEYS - 1)
-                        .associate { it.key to it.value } + ("updatedAtMs" to nowMs)
+                val backupPayload = mapOf(
+                    "updatedAtMs" to nowMs,
+                    "payloadJson" to backupJson,
+                    "itemCount" to itemCount.coerceIn(0, MAX_ITEM_COUNT),
+                )
+                val prefsPayload = preferencesMap.entries
+                    .take(MAX_PREF_KEYS - 1)
+                    .associate { it.key to it.value } + ("updatedAtMs" to nowMs)
 
                 db.collection("users").document(uid).collection("backups").document(DOC_LATEST)
                     .set(backupPayload).await()
@@ -78,12 +73,11 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
                 nowMs
             }.fold(
                 onSuccess = { syncedAt ->
-                    _syncState.value =
-                        CloudSyncState(
-                            status = CloudSyncStatus.SYNCED,
-                            lastSyncedAtEpochMs = syncedAt,
-                            detail = "Backed up to ${BuildConfig.FIRESTORE_DATABASE_ID}",
-                        )
+                    _syncState.value = CloudSyncState(
+                        status = CloudSyncStatus.SYNCED,
+                        lastSyncedAtEpochMs = syncedAt,
+                        detail = "Backed up to ${BuildConfig.FIRESTORE_DATABASE_ID}",
+                    )
                     Result.success(syncedAt)
                 },
                 onFailure = { err ->
@@ -101,14 +95,13 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
             Result.success(null)
         } else {
             runCatching {
-                val snapshot =
-                    firestoreDb()
-                        .collection("users")
-                        .document(uid)
-                        .collection("backups")
-                        .document(DOC_LATEST)
-                        .get()
-                        .await()
+                val snapshot = firestoreDb()
+                    .collection("users")
+                    .document(uid)
+                    .collection("backups")
+                    .document(DOC_LATEST)
+                    .get()
+                    .await()
                 snapshot.getString("payloadJson")
             }.fold(
                 onSuccess = { Result.success(it) },

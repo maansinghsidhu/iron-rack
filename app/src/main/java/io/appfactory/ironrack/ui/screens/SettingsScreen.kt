@@ -85,15 +85,14 @@ fun SettingsScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, m
     var feedbackNotice by rememberSaveable { mutableStateOf<String?>(null) }
     var devExpanded by rememberSaveable { mutableStateOf(false) }
 
-    val filePicker =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) {
-                BackupShareHelper.readTextFromUri(context, uri).fold(
-                    onSuccess = { raw -> pickedImportText = raw },
-                    onFailure = { feedbackNotice = "Could not read selected backup file." },
-                )
-            }
+    val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            BackupShareHelper.readTextFromUri(context, uri).fold(
+                onSuccess = { raw -> pickedImportText = raw },
+                onFailure = { feedbackNotice = "Could not read selected backup file." },
+            )
         }
+    }
 
     SettingsLazyList(
         state = state,
@@ -473,8 +472,7 @@ private fun SubscriptionSummaryCard(isPro: Boolean, onOpenPlan: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text =
-                    if (isPro) {
+                    text = if (isPro) {
                         "Mesocycle planner, symmetry heatmap, AI coach & PDF reports active."
                     } else {
                         "Compare Free Core vs Pro periodization, AI coach & encrypted backups."
@@ -659,11 +657,7 @@ private fun DataExportActionButtons(
 }
 
 @Composable
-private fun EncryptedBackupSection(
-    passphrase: String,
-    onPassphraseChange: (String) -> Unit,
-    onEncrypt: () -> Unit,
-) {
+private fun EncryptedBackupSection(passphrase: String, onPassphraseChange: (String) -> Unit, onEncrypt: () -> Unit) {
     Text(
         text = "AES-256-GCM Encrypted Backup (PRO)",
         style = MaterialTheme.typography.labelLarge,
@@ -686,8 +680,7 @@ private fun EncryptedBackupSection(
 @Composable
 private fun ExportPreviewSection(previewText: String?, onShare: () -> Unit) {
     if (!previewText.isNullOrBlank()) {
-        val preview =
-            previewText.take(160) + if (previewText.length > 160) "..." else ""
+        val preview = previewText.take(160) + if (previewText.length > 160) "..." else ""
         Text(
             text = preview,
             style = TabularSmallStyle,
@@ -723,11 +716,10 @@ private fun AboutAndGrowthCard(
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                 onClick = {
-                    val res =
-                        BackupShareHelper.openExternalUrl(
-                            context,
-                            "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}",
-                        )
+                    val res = BackupShareHelper.openExternalUrl(
+                        context,
+                        "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}",
+                    )
                     if (res.isFailure) onNotice("No app store client found on this device.")
                 },
                 modifier = Modifier.weight(1f).height(48.dp),
