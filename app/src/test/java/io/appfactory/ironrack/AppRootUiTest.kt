@@ -149,7 +149,7 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("developer_preview_toggle").performClick()
         waitUntilNodeWithTag("tier_switch_pro")
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("tier_switch_pro"))
-        composeRule.onNodeWithTag("tier_switch_pro").performClick()
+        composeRule.onNodeWithTag("tier_switch_pro").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
             composeRule.onAllNodes(hasTestTag("tier_switch_pro") and isSelected()).fetchSemanticsNodes().isNotEmpty()

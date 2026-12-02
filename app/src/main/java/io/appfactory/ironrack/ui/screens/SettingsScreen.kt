@@ -178,11 +178,17 @@ private fun SettingsLazyList(
         }
         item {
             DeveloperPreviewSection(
-                isPro = state.isPro,
                 expanded = devExpanded,
                 onToggleExpanded = onToggleDev,
-                onAction = onAction,
             )
+        }
+        if (devExpanded) {
+            item {
+                DeveloperPreviewChipsRow(
+                    isPro = state.isPro,
+                    onAction = onAction,
+                )
+            }
         }
     }
 }
@@ -758,61 +764,59 @@ private fun AboutAndGrowthCard(
 }
 
 @Composable
-private fun DeveloperPreviewSection(
-    isPro: Boolean,
-    expanded: Boolean,
-    onToggleExpanded: () -> Unit,
-    onAction: (IronRackAction) -> Unit,
-) {
-    Column(
+private fun DeveloperPreviewSection(expanded: Boolean, onToggleExpanded: () -> Unit) {
+    Row(
         modifier =
         Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
             .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .heightIn(min = 48.dp)
+            .clickable(onClick = onToggleExpanded)
+            .testTag("developer_preview_toggle"),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier =
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .clickable(onClick = onToggleExpanded)
-                .testTag("developer_preview_toggle"),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = "Developer / Tier Preview",
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            Icon(
-                imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                contentDescription = if (expanded) "Collapse" else "Expand",
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        if (expanded) {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = !isPro,
-                    onClick = { onAction(IronRackAction.SetTier(AppTier.FREE)) },
-                    label = { Text("Free Core", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    modifier = Modifier.weight(1f).testTag("tier_switch_free"),
-                )
-                FilterChip(
-                    selected = isPro,
-                    onClick = { onAction(IronRackAction.SetTier(AppTier.PRO)) },
-                    label = { Text("Pro Tier", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    modifier = Modifier.weight(1f).testTag("tier_switch_pro"),
-                )
-            }
-        }
+        Text(
+            text = "Developer / Tier Preview",
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Icon(
+            imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+            contentDescription = if (expanded) "Collapse" else "Expand",
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun DeveloperPreviewChipsRow(isPro: Boolean, onAction: (IronRackAction) -> Unit) {
+    Row(
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(14.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FilterChip(
+            selected = !isPro,
+            onClick = { onAction(IronRackAction.SetTier(AppTier.FREE)) },
+            label = { Text("Free Core", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            modifier = Modifier.weight(1f).testTag("tier_switch_free"),
+        )
+        FilterChip(
+            selected = isPro,
+            onClick = { onAction(IronRackAction.SetTier(AppTier.PRO)) },
+            label = { Text("Pro Tier", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            modifier = Modifier.weight(1f).testTag("tier_switch_pro"),
+        )
     }
 }
 

@@ -184,7 +184,12 @@ class AuthSyncSubscriptionTest {
 
         viewModel.onAction(IronRackAction.SyncCloudNow)
 
-        waitUntil { fakeSync.lastBackupJson != null && viewModel.uiState.value.statusMessage != null }
+        waitUntil {
+            val s = viewModel.uiState.value
+            fakeSync.lastBackupJson != null &&
+                s.statusMessage != null &&
+                s.cloudSyncState.status == CloudSyncStatus.SYNCED
+        }
 
         assertEquals("user-123", fakeSync.lastUid)
         assertEquals(false, fakeSync.lastIsPreviewSession)
