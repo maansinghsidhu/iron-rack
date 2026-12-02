@@ -190,6 +190,9 @@ private fun SettingsLazyList(
                 )
             }
         }
+        item {
+            Spacer(modifier = Modifier.height(24.dp).testTag("settings_bottom_spacer"))
+        }
     }
 }
 

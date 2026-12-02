@@ -188,7 +188,7 @@ class AuthSyncSubscriptionTest {
             val s = viewModel.uiState.value
             fakeSync.lastBackupJson != null &&
                 s.statusMessage != null &&
-                s.cloudSyncState.status == CloudSyncStatus.SYNCED
+                s.cloudSyncState.lastSyncedAtEpochMs == 1_700_000_000_000L
         }
 
         assertEquals("user-123", fakeSync.lastUid)
