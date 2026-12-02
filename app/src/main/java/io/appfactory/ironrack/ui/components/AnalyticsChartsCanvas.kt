@@ -38,6 +38,8 @@ import io.appfactory.ironrack.ui.theme.PlateCrimsonBright
 import io.appfactory.ironrack.ui.theme.PlateEmerald
 import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
+import io.appfactory.ironrack.ui.theme.accentPrimaryTextColor
+import io.appfactory.ironrack.ui.theme.accentSecondaryTextColor
 
 @Composable
 fun ExerciseProgressChartCard(
@@ -75,7 +77,7 @@ fun ExerciseProgressChartCard(
             Text(
                 text = if (best > 0.0) "Est 1RM: ${unit.format(best)}" else "No history yet",
                 style = TabularSmallStyle,
-                color = MaterialTheme.colorScheme.primary,
+                color = accentPrimaryTextColor(),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -174,7 +176,7 @@ fun VolumeSymmetryHeatmapCard(report: SymmetryReport, modifier: Modifier = Modif
             Text(
                 text = "Score ${report.balanceScore}/100",
                 style = TabularSmallStyle,
-                color = MaterialTheme.colorScheme.secondary,
+                color = accentSecondaryTextColor(),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

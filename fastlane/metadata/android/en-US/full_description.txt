@@ -10,14 +10,15 @@ Whether you are looking for a reliable Strong app alternative or Hevy alternativ
 • Rest Timer & Notifications: Built-in rest timer with Quick Settings tile shortcut and live foreground notification countdown with +30s / Skip controls.
 • Data Ownership: Full offline JSON and CSV backup export and import.
 
-💎 PRO FEATURES (TESTABLE VIA FREE <-> PRO PREVIEW SWITCHER)
+💎 IRONRACK PRO FEATURES
 • Mesocycle & Periodization Planner: Plan multi-week training blocks with auto-calculated progressive overload targets and deload weeks.
 • Volume Heatmap & Analytics: Deep-dive weekly muscle-group volume balance, tonnage distribution, and fatigue tracking.
 • Custom Plate Inventory & Warm-Up Generator: Configure your gym's exact plate inventory and auto-generate warm-up sets (40%, 60%, 75%, 85%) with exact plate loads.
-• AI Mesocycle & Deload Coach: Analyzes recent volume, RPE trends, and PR plateaus to recommend next-week weight/rep progressions (Gemini-powered in Play flavor, advanced heuristic rule-engine in FOSS flavor).
-• Printable Training Block Reports & Encrypted Local Backups.
+• AI Mesocycle & Deload Coach: Analyzes recent volume, RPE trends, and PR plateaus to recommend next-week weight/rep progressions.
+• Printable Training Block Reports & Encrypted Backups.
 
-🛡️ FOSS PRIVACY GUARANTEE
-IronRack is built with absolute respect for your data. No accounts, no cloud database required, no third-party analytics trackers, and no subscription traps. Your workouts stay on your device.
+🛡️ SYNC & PRIVACY BY FLAVOR
+• FOSS Build: 100% offline purity. Zero accounts, zero cloud sync, zero telemetry, and zero third-party analytics. All your workout history stays strictly on your device.
+• Google Play Build: Works completely offline by default. Optionally sign in with Google or email to enable encrypted cloud backup and secure multi-device workout sync, backed by private user-scoped secure cloud storage.
 
 Download IronRack today and conquer your personal records!

@@ -1,6 +1,7 @@
 package io.appfactory.ironrack.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,17 +37,25 @@ import io.appfactory.ironrack.AppContainer
 import io.appfactory.ironrack.IronRackApplication
 import io.appfactory.ironrack.MainActivity
 import io.appfactory.ironrack.data.preferences.AppThemeMode
+import io.appfactory.ironrack.platform.DistributionInfo
 import io.appfactory.ironrack.ui.components.RestTimerBanner
 import io.appfactory.ironrack.ui.screens.AnalyticsScreen
+import io.appfactory.ironrack.ui.screens.AuthScreen
 import io.appfactory.ironrack.ui.screens.LibraryScreen
 import io.appfactory.ironrack.ui.screens.PlateCalculatorScreen
 import io.appfactory.ironrack.ui.screens.SettingsScreen
+import io.appfactory.ironrack.ui.screens.SubscriptionScreen
 import io.appfactory.ironrack.ui.screens.WorkoutScreen
 import io.appfactory.ironrack.ui.theme.IronRackTheme
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-fun AppRoot(launchAction: String? = null, container: AppContainer? = null, modifier: Modifier = Modifier) {
+fun AppRoot(
+    launchAction: String? = null,
+    container: AppContainer? = null,
+    onDarkThemeResolved: (Boolean) -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val resolvedContainer =
         container ?: (context.applicationContext as? IronRackApplication)?.container
@@ -67,31 +76,57 @@ fun AppRoot(launchAction: String? = null, container: AppContainer? = null, modif
     }
 
     val darkTheme = resolveDarkTheme(state.preferences.themeMode)
+    LaunchedEffect(darkTheme) {
+        onDarkThemeResolved(darkTheme)
+    }
+
     IronRackTheme(darkTheme = darkTheme, dynamicColor = state.preferences.dynamicColor) {
-        Scaffold(
-            modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
-            contentWindowInsets = WindowInsets.safeDrawing,
-            snackbarHost = { SnackbarHost(snackbarHostState) },
-            bottomBar = {
-                Column {
-                    RestTimerBanner(
-                        state = state.restTimer,
-                        onAdd30s = { viewModel.onAction(IronRackAction.AddRest30s) },
-                        onSkip = { viewModel.onAction(IronRackAction.SkipRestTimer) },
-                    )
-                    IronRackBottomBar(
-                        selectedTab = state.selectedTab,
-                        onSelectTab = { viewModel.onAction(IronRackAction.SelectTab(it)) },
-                    )
-                }
-            },
-        ) { innerPadding ->
-            IronRackTabContent(
-                state = state,
-                onAction = viewModel::onAction,
-                modifier = Modifier.fillMaxSize().padding(innerPadding),
-            )
+        Box(modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                contentWindowInsets = WindowInsets.safeDrawing,
+                snackbarHost = { SnackbarHost(snackbarHostState) },
+                bottomBar = {
+                    if (state.activeOverlay == IronRackOverlay.NONE) {
+                        Column {
+                            RestTimerBanner(
+                                state = state.restTimer,
+                                onAdd30s = { viewModel.onAction(IronRackAction.AddRest30s) },
+                                onSkip = { viewModel.onAction(IronRackAction.SkipRestTimer) },
+                            )
+                            IronRackBottomBar(
+                                selectedTab = state.selectedTab,
+                                onSelectTab = { viewModel.onAction(IronRackAction.SelectTab(it)) },
+                            )
+                        }
+                    }
+                },
+            ) { innerPadding ->
+                IronRackMainContent(
+                    state = state,
+                    onAction = viewModel::onAction,
+                    modifier = Modifier.fillMaxSize().padding(innerPadding),
+                )
+            }
         }
+    }
+}
+
+@Composable
+private fun IronRackMainContent(
+    state: IronRackUiState,
+    onAction: (IronRackAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    when (state.activeOverlay) {
+        IronRackOverlay.AUTH ->
+            if (!DistributionInfo.IS_FOSS) {
+                AuthScreen(state = state, onAction = onAction)
+            } else {
+                SettingsScreen(state, onAction, modifier)
+            }
+        IronRackOverlay.SUBSCRIPTION -> SubscriptionScreen(state = state, onAction = onAction)
+        IronRackOverlay.NONE -> IronRackTabContent(state = state, onAction = onAction, modifier = modifier)
     }
 }
 

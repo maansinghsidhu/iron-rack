@@ -27,12 +27,12 @@ IronRack steps away from generic fitness SaaS designs with a bespoke aesthetic:
 - **Rest Timer Suite**: Built-in rest timer with Quick Settings tile shortcut and live foreground notification countdown (`+30s` / `Skip`).
 - **Data Freedom**: Full offline JSON and CSV backup export/import.
 
-### Pro Tier (Testable via Free ↔ Pro Preview Switcher in Settings)
-- **Mesocycle & Periodization Planner**: Multi-week training blocks with auto-calculated progressive overload targets.
-- **Volume Heatmap & Analytics**: Weekly muscle-group volume balance and tonnage distribution.
-- **Warm-Up Generator**: Auto-computes warm-up sets (40%, 60%, 75%, 85%) with exact plate loads.
-- **AI Mesocycle Coach**: Volume and PR plateau analysis (Gemini-powered in Play flavor, offline heuristic rule-engine in FOSS flavor).
-- **Encrypted Local Backups & PDF Reports**.
+### Pro Tier (IronRack Pro)
+- **Mesocycle & Periodization Planner**: Multi-week training blocks with auto-calculated progressive overload targets and deload weeks.
+- **Volume Heatmap & Analytics**: Deep-dive weekly muscle-group volume balance and fatigue tracking.
+- **Custom Plate Inventory & Warm-Up Generator**: Configure your gym's exact plate inventory and auto-generate warm-up sets with exact plate loads.
+- **AI Mesocycle Coach**: Analyzes volume, RPE trends, and PR plateaus to recommend intelligent weight and rep progressions.
+- **Encrypted Backups & PDF Training Reports**.
 
 ---
 

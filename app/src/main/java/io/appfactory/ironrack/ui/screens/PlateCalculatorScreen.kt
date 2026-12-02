@@ -30,14 +30,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ironrack.domain.model.WarmUpStep
 import io.appfactory.ironrack.domain.model.WeightUnit
-import io.appfactory.ironrack.platform.AppTier
 import io.appfactory.ironrack.ui.IronRackAction
+import io.appfactory.ironrack.ui.IronRackOverlay
 import io.appfactory.ironrack.ui.IronRackUiState
 import io.appfactory.ironrack.ui.components.BarbellSleeveVisualizer
 import io.appfactory.ironrack.ui.theme.CastIronGraphite
 import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularHeroWeightStyle
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
+import io.appfactory.ironrack.ui.theme.accentPrimaryTextColor
 
 @Composable
 fun PlateCalculatorScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, modifier: Modifier = Modifier) {
@@ -54,18 +55,19 @@ fun PlateCalculatorScreen(state: IronRackUiState, onAction: (IronRackAction) -> 
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PlateCalcHeader(unit: WeightUnit, onAction: (IronRackAction) -> Unit) {
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.padding(end = 8.dp)) {
             Text(
                 text = "BARBELL PLATE CALCULATOR",
                 style = MaterialTheme.typography.headlineMedium,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
@@ -73,6 +75,7 @@ private fun PlateCalcHeader(unit: WeightUnit, onAction: (IronRackAction) -> Unit
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -116,16 +119,20 @@ private fun TargetLoadControlsCard(state: IronRackUiState, onAction: (IronRackAc
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 Text(
                     text = "TARGET LOAD",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = unit.format(solution.achievedWeight),
                     style = TabularHeroWeightStyle,
                     color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("plate_achieved_weight"),
                 )
             }
@@ -143,7 +150,9 @@ private fun TargetLoadControlsCard(state: IronRackUiState, onAction: (IronRackAc
             bigStep = bigStep,
             smallStep = smallStep,
             onStep = { delta ->
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                if (state.preferences.hapticsEnabled) {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                }
                 onAction(IronRackAction.StepPlateTargetWeight(delta))
             },
         )
@@ -235,12 +244,14 @@ private fun BarCollarAndRestCard(state: IronRackUiState, onAction: (IronRackActi
         }
 
         Text("QUICK REST TIMER", style = MaterialTheme.typography.titleMedium)
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        val restPad = PaddingValues(horizontal = 4.dp, vertical = 8.dp)
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(60, 90, 120, 180).forEach { sec ->
                 FilledTonalButton(
                     onClick = { onAction(IronRackAction.StartRestTimer(sec, "${sec}s Rest")) },
+                    contentPadding = restPad,
                     modifier = Modifier.weight(1f).height(48.dp).testTag("btn_rest_${sec}s"),
-                ) { Text("${sec}s", maxLines = 1) }
+                ) { Text("${sec}s", maxLines = 1, overflow = TextOverflow.Ellipsis) }
             }
         }
     }
@@ -293,9 +304,9 @@ private fun ProWarmUpAndInventorySection(state: IronRackUiState, onAction: (Iron
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Button(
-                onClick = { onAction(IronRackAction.SetTier(AppTier.PRO)) },
+                onClick = { onAction(IronRackAction.OpenOverlay(IronRackOverlay.SUBSCRIPTION)) },
                 modifier = Modifier.fillMaxWidth().height(48.dp).testTag("btn_unlock_pro_from_plates"),
-            ) { Text("Enable Pro Preview", maxLines = 1) }
+            ) { Text("Explore IronRack Pro", maxLines = 1) }
         } else {
             state.warmUpRamp.forEach { step -> WarmUpStepRow(step = step, unit = unit) }
             CustomPlateInventoryList(state = state, onAction = onAction)
@@ -339,7 +350,7 @@ private fun WarmUpStepRow(step: WarmUpStep, unit: WeightUnit) {
         Text(
             text = "${unit.format(step.targetWeight)} × ${step.reps}",
             style = TabularSmallStyle,
-            color = MaterialTheme.colorScheme.primary,
+            color = accentPrimaryTextColor(),
             maxLines = 1,
         )
     }
