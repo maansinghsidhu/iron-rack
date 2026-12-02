@@ -52,6 +52,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ironrack.BuildConfig
@@ -808,18 +810,25 @@ private fun DeveloperPreviewChipsRow(isPro: Boolean, onAction: (IronRackAction) 
             .padding(horizontal = 14.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        FilterChip(
-            selected = !isPro,
-            onClick = { onAction(IronRackAction.SetTier(AppTier.FREE)) },
-            label = { Text("Free Core", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            modifier = Modifier.weight(1f).testTag("tier_switch_free"),
-        )
-        FilterChip(
-            selected = isPro,
-            onClick = { onAction(IronRackAction.SetTier(AppTier.PRO)) },
-            label = { Text("Pro Tier", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            modifier = Modifier.weight(1f).testTag("tier_switch_pro"),
-        )
+        if (!isPro) {
+            FilledTonalButton(
+                onClick = { onAction(IronRackAction.SetTier(AppTier.FREE)) },
+                modifier = Modifier.weight(1f).height(48.dp).semantics { selected = true }.testTag("tier_switch_free"),
+            ) { Text("Free Core", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            OutlinedButton(
+                onClick = { onAction(IronRackAction.SetTier(AppTier.PRO)) },
+                modifier = Modifier.weight(1f).height(48.dp).semantics { selected = false }.testTag("tier_switch_pro"),
+            ) { Text("Pro Tier", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        } else {
+            OutlinedButton(
+                onClick = { onAction(IronRackAction.SetTier(AppTier.FREE)) },
+                modifier = Modifier.weight(1f).height(48.dp).semantics { selected = false }.testTag("tier_switch_free"),
+            ) { Text("Free Core", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            FilledTonalButton(
+                onClick = { onAction(IronRackAction.SetTier(AppTier.PRO)) },
+                modifier = Modifier.weight(1f).height(48.dp).semantics { selected = true }.testTag("tier_switch_pro"),
+            ) { Text("Pro Tier", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        }
     }
 }
 

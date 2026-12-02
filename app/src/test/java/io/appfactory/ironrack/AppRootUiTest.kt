@@ -8,7 +8,6 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
-import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -153,14 +152,7 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("tier_switch_pro").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
-            val hasProPlan =
-                composeRule.onAllNodes(hasText("Manage Plan & Features")).fetchSemanticsNodes().isNotEmpty()
-            val hasSelectedChip =
-                composeRule
-                    .onAllNodes(hasTestTag("tier_switch_pro") and isSelected())
-                    .fetchSemanticsNodes()
-                    .isNotEmpty()
-            hasProPlan || hasSelectedChip
+            container.entitlementRepository.tier.value == io.appfactory.ironrack.platform.AppTier.PRO
         }
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("tier_switch_pro"))
         composeRule.onNodeWithTag("tier_switch_pro").assertIsSelected()
