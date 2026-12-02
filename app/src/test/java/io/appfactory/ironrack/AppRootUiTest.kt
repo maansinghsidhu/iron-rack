@@ -153,8 +153,14 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("tier_switch_pro").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
-            composeRule.onAllNodes(hasText("Manage Plan & Features")).fetchSemanticsNodes().isNotEmpty() ||
-                composeRule.onAllNodes(hasTestTag("tier_switch_pro") and isSelected()).fetchSemanticsNodes().isNotEmpty()
+            val hasProPlan =
+                composeRule.onAllNodes(hasText("Manage Plan & Features")).fetchSemanticsNodes().isNotEmpty()
+            val hasSelectedChip =
+                composeRule
+                    .onAllNodes(hasTestTag("tier_switch_pro") and isSelected())
+                    .fetchSemanticsNodes()
+                    .isNotEmpty()
+            hasProPlan || hasSelectedChip
         }
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("tier_switch_pro"))
         composeRule.onNodeWithTag("tier_switch_pro").assertIsSelected()
