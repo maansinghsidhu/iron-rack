@@ -33,6 +33,7 @@ import io.appfactory.ironrack.MainActivity
 import io.appfactory.ironrack.data.local.IronRackDatabase
 import io.appfactory.ironrack.data.local.toDomain
 import io.appfactory.ironrack.data.preferences.IronRackPreferencesRepository
+import io.appfactory.ironrack.data.preferences.getSnapshot
 import io.appfactory.ironrack.domain.catalog.StarterPrograms
 import io.appfactory.ironrack.domain.engine.ProgressiveOverloadEngine
 import java.text.NumberFormat
