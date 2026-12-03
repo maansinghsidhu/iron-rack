@@ -147,8 +147,8 @@ class AppRootUiTest {
         waitUntilNodeWithTag("settings_screen")
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("developer_preview_toggle"))
         composeRule.onNodeWithTag("developer_preview_toggle").performClick()
-        waitUntilNodeWithTag("tier_switch_pro")
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("settings_bottom_spacer"))
+        waitUntilNodeWithTag("tier_switch_pro")
         composeRule.onNodeWithTag("tier_switch_pro").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
@@ -158,7 +158,7 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("tier_switch_pro").assertIsSelected()
 
         composeRule.onNodeWithTag("tab_progress").performClick()
-        waitUntilNodeWithTag("mesocycle_planner_card")
+        waitUntilNodeWithTag("analytics_screen")
         composeRule.onNodeWithTag("analytics_screen").performScrollToNode(hasTestTag("mesocycle_planner_card"))
         composeRule.onNodeWithTag("mesocycle_planner_card").assertIsDisplayed()
 

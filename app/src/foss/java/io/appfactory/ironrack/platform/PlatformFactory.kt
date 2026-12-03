@@ -8,4 +8,6 @@ object PlatformFactory {
     fun createCloudSyncRepository(context: Context): CloudSyncRepository = PlatformCloudSyncRepository()
 
     fun createAiAdvisorRepository(context: Context): AiAdvisorRepository = PlatformAiAdvisorRepository()
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

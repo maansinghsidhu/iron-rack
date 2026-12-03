@@ -181,18 +181,20 @@ private fun SettingsLazyList(
                 onOpenLicenses = { onOpenDialog("licenses") },
             )
         }
-        item {
-            DeveloperPreviewSection(
-                expanded = devExpanded,
-                onToggleExpanded = onToggleDev,
-            )
-        }
-        if (devExpanded) {
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
             item {
-                DeveloperPreviewChipsRow(
-                    isPro = state.isPro,
-                    onAction = onAction,
+                DeveloperPreviewSection(
+                    expanded = devExpanded,
+                    onToggleExpanded = onToggleDev,
                 )
+            }
+            if (devExpanded) {
+                item {
+                    DeveloperPreviewChipsRow(
+                        isPro = state.isPro,
+                        onAction = onAction,
+                    )
+                }
             }
         }
         item {
