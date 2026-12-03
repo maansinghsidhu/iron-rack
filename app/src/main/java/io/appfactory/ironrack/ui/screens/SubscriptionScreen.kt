@@ -1,6 +1,7 @@
 package io.appfactory.ironrack.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,9 +43,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ironrack.BuildConfig
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.platform.AppTier
 import io.appfactory.ironrack.platform.BackupShareHelper
 import io.appfactory.ironrack.platform.DistributionInfo
@@ -58,15 +61,33 @@ import io.appfactory.ironrack.ui.theme.TabularSmallStyle
 import io.appfactory.ironrack.ui.theme.accentPrimaryTextColor
 
 private enum class BillingPlanOption(
-    val title: String,
-    val price: String,
-    val subtitle: String,
-    val badge: String?,
     val tag: String,
+    @StringRes val titleRes: Int,
+    @StringRes val priceRes: Int,
+    @StringRes val subtitleRes: Int,
+    @StringRes val badgeRes: Int?,
 ) {
-    MONTHLY("Monthly", "$3.99 / mo", "Flexible month-to-month access", null, "plan_monthly"),
-    YEARLY("Annual", "$24.99 / yr", "Best value for full training blocks", "SAVE 48%", "plan_yearly"),
-    LIFETIME("Lifetime", "$49.99 once", "Pay once, keep Pro tools forever", "ONE-TIME", "plan_lifetime"),
+    MONTHLY(
+        "plan_monthly",
+        R.string.sub_option_monthly_title,
+        R.string.sub_option_monthly_price,
+        R.string.sub_option_monthly_desc,
+        null,
+    ),
+    YEARLY(
+        "plan_yearly",
+        R.string.sub_option_yearly_title,
+        R.string.sub_option_yearly_price,
+        R.string.sub_option_yearly_desc,
+        R.string.sub_option_yearly_badge,
+    ),
+    LIFETIME(
+        "plan_lifetime",
+        R.string.sub_option_lifetime_title,
+        R.string.sub_option_lifetime_price,
+        R.string.sub_option_lifetime_desc,
+        R.string.sub_option_lifetime_badge,
+    ),
 }
 
 @Composable
@@ -126,14 +147,14 @@ fun SubscriptionScreen(state: IronRackUiState, onAction: (IronRackAction) -> Uni
     when (activeLegalDoc) {
         "privacy" ->
             LegalDocumentDialog(
-                title = "Privacy Policy",
-                sections = IronRackLegalCopy.privacyPolicySections,
+                title = stringResource(R.string.privacy_policy_title),
+                sections = IronRackLegalCopy.privacyPolicySections(context),
                 onDismiss = { activeLegalDoc = null },
             )
         "terms" ->
             LegalDocumentDialog(
-                title = "Terms of Service",
-                sections = IronRackLegalCopy.termsOfServiceSections,
+                title = stringResource(R.string.terms_of_service_title),
+                sections = IronRackLegalCopy.termsOfServiceSections(context),
                 onDismiss = { activeLegalDoc = null },
             )
     }
@@ -147,17 +168,17 @@ private fun SubscriptionTopBar(onBack: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         IconButton(onClick = onBack, modifier = Modifier.size(48.dp).testTag("btn_subscription_back")) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "IRONRACK PLAN & PRO",
+                text = stringResource(R.string.sub_title),
                 style = MaterialTheme.typography.headlineSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "Zero-pressure training tools — core logging is always free",
+                text = stringResource(R.string.sub_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -185,14 +206,24 @@ private fun CurrentPlanStatusCard(isPro: Boolean) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = if (isPro) "IronRack Pro" else "Free Core Plan",
+                text =
+                if (isPro) {
+                    stringResource(R.string.sub_plan_pro_title)
+                } else {
+                    stringResource(R.string.sub_plan_free_title)
+                },
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
             Text(
-                text = if (isPro) "PRO ACTIVE" else "FREE",
+                text =
+                if (isPro) {
+                    stringResource(R.string.badge_pro_active)
+                } else {
+                    stringResource(R.string.badge_free)
+                },
                 style = MaterialTheme.typography.labelSmall,
                 color = if (isPro) CastIronGraphite else MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier =
@@ -208,11 +239,9 @@ private fun CurrentPlanStatusCard(isPro: Boolean) {
         Text(
             text =
             if (isPro) {
-                "All periodization planners, muscle symmetry heatmaps, warm-up ramps, AI coach, " +
-                    "PDF reports, and encrypted backups are active."
+                stringResource(R.string.sub_plan_pro_body)
             } else {
-                "Unlimited offline workout logging, plate calculator, 120+ exercises, and JSON/CSV " +
-                    "exports are unlocked forever at no cost."
+                stringResource(R.string.sub_plan_free_body)
             },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -224,19 +253,19 @@ private fun CurrentPlanStatusCard(isPro: Boolean) {
 private fun FreeVsProComparisonCard() {
     val freeFeatures =
         listOf(
-            "Unlimited offline workout logging & supersets",
-            "Visual barbell plate calculator (kg & lb)",
-            "120+ built-in exercises & PPL / 5x5 starters",
-            "Automatic PRs & Epley / Brzycki / Lombardi 1RM",
-            "Full JSON & CSV backup export and import",
+            stringResource(R.string.sub_free_feat_1),
+            stringResource(R.string.sub_free_feat_2),
+            stringResource(R.string.sub_free_feat_3),
+            stringResource(R.string.sub_free_feat_4),
+            stringResource(R.string.sub_free_feat_5),
         )
     val proFeatures =
         listOf(
-            "Multi-week Mesocycle & Deload Periodization Planner",
-            "Muscle-Group Weekly Volume Symmetry Heatmap",
-            "Custom gym plate inventory & warm-up ramp sets",
-            "AI Mesocycle & Deload Coach",
-            "Printable Training Block PDF & AES-256-GCM backups",
+            stringResource(R.string.sub_pro_feat_1),
+            stringResource(R.string.sub_pro_feat_2),
+            stringResource(R.string.sub_pro_feat_3),
+            stringResource(R.string.sub_pro_feat_4),
+            stringResource(R.string.sub_pro_feat_5),
         )
 
     Column(
@@ -248,11 +277,11 @@ private fun FreeVsProComparisonCard() {
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text("FREE CORE (ALWAYS INCLUDED)", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.sub_free_header), style = MaterialTheme.typography.titleMedium)
         freeFeatures.forEach { feature -> ComparisonLine(text = feature, highlightPro = false) }
         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
         Text(
-            text = "IRONRACK PRO",
+            text = stringResource(R.string.sub_pro_header),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.tertiary,
         )
@@ -284,7 +313,7 @@ private fun ComparisonLine(text: String, highlightPro: Boolean) {
 @Composable
 private fun PlanSelectionSection(selected: BillingPlanOption, onSelect: (BillingPlanOption) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("CHOOSE YOUR PLAN", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.sub_choose_plan), style = MaterialTheme.typography.titleLarge)
         BillingPlanOption.entries.forEach { option ->
             val isSelected = selected == option
             val border = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
@@ -305,10 +334,10 @@ private fun PlanSelectionSection(selected: BillingPlanOption, onSelect: (Billing
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Text(option.title, style = MaterialTheme.typography.titleMedium)
-                        option.badge?.let { badgeText ->
+                        Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleMedium)
+                        option.badgeRes?.let { badgeRes ->
                             Text(
-                                text = badgeText,
+                                text = stringResource(badgeRes),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = CastIronGraphite,
                                 modifier =
@@ -319,7 +348,7 @@ private fun PlanSelectionSection(selected: BillingPlanOption, onSelect: (Billing
                         }
                     }
                     Text(
-                        text = option.subtitle,
+                        text = stringResource(option.subtitleRes),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -327,7 +356,11 @@ private fun PlanSelectionSection(selected: BillingPlanOption, onSelect: (Billing
                     )
                 }
                 Spacer(Modifier.width(8.dp))
-                Text(option.price, style = TabularMetricStyle, color = accentPrimaryTextColor())
+                Text(
+                    stringResource(option.priceRes),
+                    style = TabularMetricStyle,
+                    color = accentPrimaryTextColor(),
+                )
             }
         }
     }
@@ -352,11 +385,15 @@ private fun SubscriptionActionButtons(
                 Spacer(Modifier.width(8.dp))
                 val label =
                     if (DistributionInfo.IS_FOSS) {
-                        "Enable Pro Features"
+                        stringResource(R.string.sub_btn_enable_foss)
                     } else if (BuildConfig.BILLING_ENABLED) {
-                        "Continue with ${selectedPlan.title} (${selectedPlan.price})"
+                        stringResource(
+                            R.string.sub_btn_continue_billing,
+                            stringResource(selectedPlan.titleRes),
+                            stringResource(selectedPlan.priceRes),
+                        )
                     } else {
-                        "Try Pro Features Now"
+                        stringResource(R.string.sub_btn_try_pro)
                     }
                 Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -365,7 +402,7 @@ private fun SubscriptionActionButtons(
                 onClick = onSwitchFree,
                 modifier = Modifier.fillMaxWidth().height(48.dp).testTag("btn_subscription_downgrade"),
             ) {
-                Text("Return to Free Core Plan", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.sub_btn_return_free), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
 
@@ -375,13 +412,13 @@ private fun SubscriptionActionButtons(
                     onClick = onRestore,
                     modifier = Modifier.weight(1f).height(48.dp).testTag("btn_restore_purchases"),
                 ) {
-                    Text("Restore Purchases", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.sub_btn_restore), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onManagePlay,
                     modifier = Modifier.weight(1f).height(48.dp).testTag("btn_manage_subscription"),
                 ) {
-                    Text("Manage on Play", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.sub_btn_manage_play), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -396,11 +433,21 @@ private fun SubscriptionLegalRow(onTerms: () -> Unit, onPrivacy: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         TextButton(onClick = onTerms) {
-            Text("Terms of Service", style = TabularSmallStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.terms_of_service_title),
+                style = TabularSmallStyle,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         Text("·", color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = onPrivacy) {
-            Text("Privacy Policy", style = TabularSmallStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.privacy_policy_title),
+                style = TabularSmallStyle,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

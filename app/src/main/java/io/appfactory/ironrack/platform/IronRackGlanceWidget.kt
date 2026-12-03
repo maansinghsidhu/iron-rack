@@ -30,11 +30,13 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.ironrack.MainActivity
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.data.local.IronRackDatabase
 import io.appfactory.ironrack.data.local.toDomain
 import io.appfactory.ironrack.data.preferences.IronRackPreferencesRepository
 import io.appfactory.ironrack.data.preferences.getSnapshot
 import io.appfactory.ironrack.domain.catalog.StarterPrograms
+import io.appfactory.ironrack.domain.catalog.nameRes
 import io.appfactory.ironrack.domain.engine.ProgressiveOverloadEngine
 import java.text.NumberFormat
 import java.util.Locale
@@ -54,9 +56,10 @@ private data class WidgetGymSummary(
  */
 class IronRackGlanceWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val summary = loadSummary(context)
+        val locContext = AppLocaleManager.wrapContext(context)
+        val summary = loadSummary(locContext)
         provideContent {
-            IronRackWidgetContent(context = context, summary = summary)
+            IronRackWidgetContent(context = locContext, summary = summary)
         }
     }
 
@@ -74,19 +77,21 @@ class IronRackGlanceWidget : GlanceAppWidget() {
         val now = System.currentTimeMillis()
         val weeklyKg = ProgressiveOverloadEngine.weeklyTonnageKg(sessions, now)
         val displayTonnage = prefs.weightUnit.fromKg(weeklyKg).toLong()
+        val unitLabel = context.getString(prefs.weightUnit.shortLabelRes)
         val formatted =
-            "${NumberFormat.getIntegerInstance(Locale.US).format(displayTonnage)} ${prefs.weightUnit.shortLabel}"
+            "${NumberFormat.getIntegerInstance(Locale.getDefault()).format(displayTonnage)} $unitLabel"
 
         val lastRoutineId = sessions.firstOrNull()?.routineId
         val routines = StarterPrograms.builtInRoutines
         val lastIdx = routines.indexOfFirst { it.id == lastRoutineId }
         val nextRoutine = routines[(lastIdx + 1) % routines.size]
+        val nextName = nextRoutine.nameRes?.let { context.getString(it) } ?: nextRoutine.name
         val weekCount = sessions.count { it.startedAtEpochMs >= now - 7L * 86_400_000L }
 
         return WidgetGymSummary(
-            nextWorkoutName = nextRoutine.name,
+            nextWorkoutName = nextName,
             weeklyTonnageLabel = formatted,
-            sessionsThisWeekLabel = "$weekCount sessions · 7d",
+            sessionsThisWeekLabel = context.getString(R.string.widget_sessions_week, weekCount),
         )
     }
 
@@ -125,7 +130,7 @@ private fun IronRackWidgetContent(context: Context, summary: WidgetGymSummary) {
             verticalAlignment = Alignment.Vertical.CenterVertically,
         ) {
             Text(
-                text = "IRONRACK",
+                text = context.getString(R.string.brand_name_upper),
                 style = TextStyle(color = crimson, fontSize = 11.sp, fontWeight = FontWeight.Bold),
             )
             Spacer(modifier = GlanceModifier.defaultWeight())
@@ -148,7 +153,7 @@ private fun IronRackWidgetContent(context: Context, summary: WidgetGymSummary) {
                 style = TextStyle(color = chalk, fontSize = 20.sp, fontWeight = FontWeight.Bold),
             )
             Text(
-                text = "Next: ${summary.nextWorkoutName}",
+                text = context.getString(R.string.widget_next_workout, summary.nextWorkoutName),
                 style = TextStyle(color = muted, fontSize = 12.sp, fontWeight = FontWeight.Medium),
             )
         }
@@ -186,7 +191,7 @@ private fun WidgetActionsRow(context: Context, crimson: ColorProvider, cobalt: C
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
         ) {
             Text(
-                text = "Start Lift",
+                text = context.getString(R.string.widget_action_start_lift),
                 style = TextStyle(color = chalk, fontSize = 13.sp, fontWeight = FontWeight.Bold),
             )
         }
@@ -203,7 +208,7 @@ private fun WidgetActionsRow(context: Context, crimson: ColorProvider, cobalt: C
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
         ) {
             Text(
-                text = "Plate Calc",
+                text = context.getString(R.string.widget_action_plate_calc),
                 style = TextStyle(color = chalk, fontSize = 13.sp, fontWeight = FontWeight.Bold),
             )
         }

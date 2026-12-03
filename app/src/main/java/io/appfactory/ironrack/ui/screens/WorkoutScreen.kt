@@ -47,9 +47,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.domain.engine.OneRepMaxEngine
 import io.appfactory.ironrack.domain.model.Exercise
 import io.appfactory.ironrack.domain.model.RoutineTemplate
@@ -59,6 +61,10 @@ import io.appfactory.ironrack.domain.model.WorkoutSet
 import io.appfactory.ironrack.ui.ActiveWorkoutDraft
 import io.appfactory.ironrack.ui.IronRackAction
 import io.appfactory.ironrack.ui.IronRackUiState
+import io.appfactory.ironrack.ui.localizedExerciseName
+import io.appfactory.ironrack.ui.localizedGroup
+import io.appfactory.ironrack.ui.localizedName
+import io.appfactory.ironrack.ui.localizedTitle
 import io.appfactory.ironrack.ui.theme.CastIronGraphite
 import io.appfactory.ironrack.ui.theme.PlateEmerald
 import io.appfactory.ironrack.ui.theme.PlateGold
@@ -105,7 +111,7 @@ fun WorkoutScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, mo
             item { QuickActionRow(restSeconds = state.preferences.defaultRestSeconds, onAction = onAction) }
             item {
                 Text(
-                    text = "STARTER & CUSTOM ROUTINES",
+                    text = stringResource(R.string.workout_routines_header),
                     style = MaterialTheme.typography.titleLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -168,39 +174,44 @@ private fun WorkoutDialogs(
     pendingDeleteSessionId?.let { sessionId ->
         AlertDialog(
             onDismissRequest = onDismissDelete,
-            title = { Text("Delete Workout Session?") },
-            text = { Text("This removes the logged session and its sets from your history.") },
+            title = { Text(stringResource(R.string.workout_delete_dialog_title)) },
+            text = { Text(stringResource(R.string.workout_delete_dialog_body)) },
             confirmButton = {
                 Button(
                     onClick = {
                         onAction(IronRackAction.DeleteSession(sessionId))
                         onDismissDelete()
                     },
-                ) { Text("Delete") }
+                ) { Text(stringResource(R.string.action_delete)) }
             },
-            dismissButton = { TextButton(onClick = onDismissDelete) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = onDismissDelete) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
     if (confirmDiscardWorkout) {
         AlertDialog(
             onDismissRequest = onDismissDiscard,
-            title = { Text("Discard Active Session?") },
-            text = { Text("Unsaved sets in this active workout will be discarded.") },
+            title = { Text(stringResource(R.string.workout_discard_dialog_title)) },
+            text = { Text(stringResource(R.string.workout_discard_dialog_body)) },
             confirmButton = {
                 Button(
                     onClick = {
                         onAction(IronRackAction.DiscardActiveWorkout)
                         onDismissDiscard()
                     },
-                ) { Text("Discard") }
+                ) { Text(stringResource(R.string.action_discard)) }
             },
-            dismissButton = { TextButton(onClick = onDismissDiscard) { Text("Keep Lifting") } },
+            dismissButton = {
+                TextButton(onClick = onDismissDiscard) { Text(stringResource(R.string.workout_discard_keep)) }
+            },
         )
     }
 }
 
 @Composable
 private fun QuickActionRow(restSeconds: Int, onAction: (IronRackAction) -> Unit) {
+    val quickRestLabel = stringResource(R.string.rest_timer_quick_label)
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -211,15 +222,15 @@ private fun QuickActionRow(restSeconds: Int, onAction: (IronRackAction) -> Unit)
         ) {
             Icon(Icons.Default.FitnessCenter, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Start Workout", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.workout_start_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         FilledTonalButton(
-            onClick = { onAction(IronRackAction.StartRestTimer(restSeconds, "Quick Rest")) },
+            onClick = { onAction(IronRackAction.StartRestTimer(restSeconds, quickRestLabel)) },
             modifier = Modifier.height(50.dp).testTag("btn_quick_rest"),
         ) {
             Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(4.dp))
-            Text("${restSeconds}s", maxLines = 1)
+            Text(stringResource(R.string.workout_quick_rest_sec, restSeconds), maxLines = 1)
         }
     }
 }
@@ -232,7 +243,7 @@ private fun RecentSessionsHeader(sessionCount: Int, onAction: (IronRackAction) -
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "RECENT SESSIONS ($sessionCount)",
+            text = stringResource(R.string.workout_recent_sessions, sessionCount),
             style = MaterialTheme.typography.titleLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -243,7 +254,7 @@ private fun RecentSessionsHeader(sessionCount: Int, onAction: (IronRackAction) -
                 onClick = { onAction(IronRackAction.LoadSampleData) },
                 modifier = Modifier.testTag("btn_load_sample_data"),
             ) {
-                Text("Load Demo Log", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.workout_load_demo), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -259,11 +270,9 @@ private fun EmptySessionsCard() {
             modifier = Modifier.fillMaxWidth().padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text("No Completed Sessions Yet", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.workout_empty_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text =
-                "Tap Start Workout or launch any PPL / 5×5 routine above to track sets, " +
-                    "PRs, and weekly tonnage 100% offline.",
+                text = stringResource(R.string.workout_empty_body),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -274,6 +283,7 @@ private fun EmptySessionsCard() {
 @Composable
 private fun WorkoutHeaderStrip(state: IronRackUiState) {
     val unit = state.preferences.weightUnit
+    val unitLabel = stringResource(unit.shortLabelRes)
     val weeklyVol = unit.fromKg(state.weeklyTonnageKg).roundToInt()
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -284,14 +294,14 @@ private fun WorkoutHeaderStrip(state: IronRackUiState) {
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "IRONRACK",
+                    text = stringResource(R.string.brand_name_upper),
                     style = MaterialTheme.typography.displaySmall,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "FORGED IRON LOGBOOK · OFFLINE",
+                    text = stringResource(R.string.workout_subtitle),
                     style = MaterialTheme.typography.labelMedium,
                     color = accentPrimaryTextColor(),
                     maxLines = 1,
@@ -300,7 +310,7 @@ private fun WorkoutHeaderStrip(state: IronRackUiState) {
             }
             if (state.isPro) {
                 Text(
-                    text = "PRO",
+                    text = stringResource(R.string.badge_pro),
                     style = MaterialTheme.typography.labelMedium,
                     color = CastIronGraphite,
                     modifier =
@@ -313,9 +323,9 @@ private fun WorkoutHeaderStrip(state: IronRackUiState) {
         }
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            KpiStatTile("7D TONNAGE", "$weeklyVol ${unit.shortLabel}", Modifier.weight(1f))
-            KpiStatTile("SESSIONS", "${state.sessions.size}", Modifier.weight(0.7f))
-            KpiStatTile("PRS", "${state.totalPrCount}", Modifier.weight(0.7f))
+            KpiStatTile(stringResource(R.string.workout_kpi_tonnage), "$weeklyVol $unitLabel", Modifier.weight(1f))
+            KpiStatTile(stringResource(R.string.workout_kpi_sessions), "${state.sessions.size}", Modifier.weight(0.7f))
+            KpiStatTile(stringResource(R.string.workout_kpi_prs), "${state.totalPrCount}", Modifier.weight(0.7f))
         }
     }
 }
@@ -358,23 +368,31 @@ private fun FirstRunOnboardingCard(onStartQuick: () -> Unit, onLoadSample: () ->
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Welcome to the Rack", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.workout_onboarding_title), style = MaterialTheme.typography.headlineSmall)
             Text(
-                text =
-                "Zero subscriptions, zero cloud lock-in. Log sets offline, load competition " +
-                    "plates visually, and track progressive overload.",
+                text = stringResource(R.string.workout_onboarding_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = onStartQuick, modifier = Modifier.weight(1f)) {
-                    Text("First Lift", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.workout_onboarding_first_lift),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 OutlinedButton(onClick = onLoadSample, modifier = Modifier.weight(1f)) {
-                    Text("Demo Log", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.workout_onboarding_demo_log),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
-            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text("Dismiss", maxLines = 1) }
+            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
+                Text(stringResource(R.string.action_dismiss), maxLines = 1)
+            }
         }
     }
 }
@@ -401,11 +419,11 @@ private fun ActiveWorkoutCard(
             .testTag("active_workout_card"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ActiveWorkoutHeaderRow(title = draft.title, onRequestDiscard = onRequestDiscard)
+        ActiveWorkoutHeaderRow(title = draft.localizedTitle(), onRequestDiscard = onRequestDiscard)
         grouped.forEach { (pair, sets) ->
             ActiveExerciseGroupBlock(
                 exerciseId = pair.first,
-                exerciseName = pair.second,
+                exerciseName = localizedExerciseName(pair.first, pair.second),
                 sets = sets,
                 unit = unit,
                 hapticsEnabled = hapticsEnabled,
@@ -415,7 +433,7 @@ private fun ActiveWorkoutCard(
         OutlinedTextField(
             value = draft.notes,
             onValueChange = { onAction(IronRackAction.UpdateWorkoutNotes(it)) },
-            label = { Text("Session notes (optional)") },
+            label = { Text(stringResource(R.string.workout_notes_label)) },
             maxLines = 2,
             modifier = Modifier.fillMaxWidth().testTag("input_workout_notes"),
         )
@@ -438,7 +456,7 @@ private fun ActiveWorkoutHeaderRow(title: String, onRequestDiscard: () -> Unit) 
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "ACTIVE SESSION",
+                text = stringResource(R.string.workout_active_session_label),
                 style = MaterialTheme.typography.labelMedium,
                 color = accentPrimaryTextColor(),
             )
@@ -449,7 +467,7 @@ private fun ActiveWorkoutHeaderRow(title: String, onRequestDiscard: () -> Unit) 
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        TextButton(onClick = onRequestDiscard) { Text("Cancel", maxLines = 1) }
+        TextButton(onClick = onRequestDiscard) { Text(stringResource(R.string.action_cancel), maxLines = 1) }
     }
 }
 
@@ -462,13 +480,13 @@ private fun ActiveWorkoutActionButtons(onOpenExercisePicker: () -> Unit, onFinis
         ) {
             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(4.dp))
-            Text("Add Lift", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.workout_add_lift), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Button(
             onClick = onFinish,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_finish_workout"),
         ) {
-            Text("Finish Workout", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.workout_finish), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -506,7 +524,7 @@ private fun ActiveExerciseGroupBlock(
             TextButton(
                 onClick = { onAction(IronRackAction.AddSetToExercise(exerciseId, exerciseName)) },
                 modifier = Modifier.testTag("btn_add_set_$exerciseId"),
-            ) { Text("+ Set", maxLines = 1) }
+            ) { Text(stringResource(R.string.workout_add_set), maxLines = 1) }
         }
         sets.forEach { set ->
             WorkoutSetRow(
@@ -550,7 +568,7 @@ private fun WorkoutSetRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
-            text = "#${set.setNumber}",
+            text = stringResource(R.string.workout_set_number, set.setNumber),
             style = TabularSmallStyle,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.width(24.dp),
@@ -562,7 +580,7 @@ private fun WorkoutSetRow(
                 val parsed = if (raw.isBlank()) 0.0 else raw.toDoubleOrNull()?.takeIf { it.isFinite() }
                 if (parsed != null) onUpdate(parsed, repsText.toIntOrNull() ?: set.reps, set.rpe)
             },
-            label = { Text(unit.shortLabel, maxLines = 1) },
+            label = { Text(stringResource(unit.shortLabelRes), maxLines = 1) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             modifier = Modifier.weight(1f),
@@ -577,7 +595,7 @@ private fun WorkoutSetRow(
                     onUpdate(w, parsed, set.rpe)
                 }
             },
-            label = { Text("Reps", maxLines = 1) },
+            label = { Text(stringResource(R.string.workout_reps_label), maxLines = 1) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.weight(0.8f),
@@ -590,7 +608,7 @@ private fun WorkoutSetRow(
             ) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Remove set ${set.setNumber}",
+                    contentDescription = stringResource(R.string.workout_remove_set_cd, set.setNumber),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
                 )
@@ -608,7 +626,7 @@ private fun SetCompleteColumn(set: WorkoutSet, est1Rm: Double, onToggleComplete:
         ) {
             Icon(
                 imageVector = Icons.Default.Check,
-                contentDescription = "Complete set ${set.setNumber}",
+                contentDescription = stringResource(R.string.workout_complete_set_cd, set.setNumber),
                 tint = if (set.completed) PlateEmerald else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -637,21 +655,26 @@ private fun RoutineTemplateCard(routine: RoutineTemplate, onStart: () -> Unit) {
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = routine.programGroup.uppercase(),
+                    text = routine.localizedGroup().uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     color = accentSecondaryTextColor(),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = routine.name,
+                    text = routine.localizedName(),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 val summary =
-                    "${routine.exerciseIds.size} lifts · ${routine.defaultSets}×${routine.defaultReps} · " +
-                        "${routine.restSeconds}s rest"
+                    stringResource(
+                        R.string.workout_routine_summary,
+                        routine.exerciseIds.size,
+                        routine.defaultSets,
+                        routine.defaultReps,
+                        routine.restSeconds,
+                    )
                 Text(
                     text = summary,
                     style = MaterialTheme.typography.bodySmall,
@@ -664,7 +687,7 @@ private fun RoutineTemplateCard(routine: RoutineTemplate, onStart: () -> Unit) {
             FilledTonalButton(
                 onClick = onStart,
                 modifier = Modifier.height(48.dp).testTag("btn_start_routine_${routine.id}"),
-            ) { Text("Start", maxLines = 1) }
+            ) { Text(stringResource(R.string.action_start), maxLines = 1) }
         }
     }
 }
@@ -672,6 +695,8 @@ private fun RoutineTemplateCard(routine: RoutineTemplate, onStart: () -> Unit) {
 @Composable
 private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDelete: () -> Unit) {
     val tonnage = unit.fromKg(session.totalTonnageKg).roundToInt()
+    val unitLabel = stringResource(unit.shortLabelRes)
+    val sessionTitle = session.localizedTitle()
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         shape = RoundedCornerShape(12.dp),
@@ -684,13 +709,20 @@ private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDe
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    text = session.title,
+                    text = sessionTitle,
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "${session.workingSetCount} sets · $tonnage ${unit.shortLabel} · ${session.prCount} PRs",
+                    text =
+                    stringResource(
+                        R.string.workout_session_summary,
+                        session.workingSetCount,
+                        tonnage,
+                        unitLabel,
+                        session.prCount,
+                    ),
                     style = TabularSmallStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -700,7 +732,7 @@ private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDe
             IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Delete session ${session.title}",
+                    contentDescription = stringResource(R.string.workout_delete_session_cd, sessionTitle),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -711,38 +743,44 @@ private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDe
 @Composable
 private fun ExercisePickerDialog(exercises: List<Exercise>, onSelect: (Exercise) -> Unit, onDismiss: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
+    val localizedEntries = exercises.map { ex ->
+        Triple(ex, ex.localizedName(), stringResource(ex.primaryMuscle.displayNameRes))
+    }
     val filtered =
-        remember(exercises, query) {
+        remember(localizedEntries, query) {
             if (query.isBlank()) {
-                exercises.take(25)
+                localizedEntries.take(25)
             } else {
-                exercises
-                    .filter {
-                        it.name.contains(query, ignoreCase = true) ||
-                            it.primaryMuscle.displayName.contains(query, ignoreCase = true)
+                localizedEntries
+                    .filter { (ex, locName, locMuscle) ->
+                        locName.contains(query, ignoreCase = true) ||
+                            ex.name.contains(query, ignoreCase = true) ||
+                            locMuscle.contains(query, ignoreCase = true) ||
+                            ex.primaryMuscle.displayName.contains(query, ignoreCase = true)
                     }.take(25)
             }
         }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add Exercise") },
+        title = { Text(stringResource(R.string.workout_add_exercise_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    label = { Text("Search 120+ exercises") },
+                    label = { Text(stringResource(R.string.workout_search_exercises_hint)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 LazyColumn(modifier = Modifier.height(260.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    items(filtered, key = { it.id }) { ex ->
+                    items(filtered, key = { it.first.id }) { (ex, locName, locMuscle) ->
+                        val equipName = stringResource(ex.equipment.displayNameRes)
                         TextButton(onClick = { onSelect(ex) }, modifier = Modifier.fillMaxWidth()) {
                             Column(modifier = Modifier.fillMaxWidth()) {
-                                Text(ex.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(locName, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text(
-                                    "${ex.primaryMuscle.displayName} · ${ex.equipment.displayName}",
+                                    "$locMuscle · $equipName",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
@@ -753,6 +791,8 @@ private fun ExercisePickerDialog(exercises: List<Exercise>, onSelect: (Exercise)
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
+        },
     )
 }

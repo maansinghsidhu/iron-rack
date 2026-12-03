@@ -58,6 +58,8 @@ object HeuristicMesocycleCoachEngine {
             fatigueScore = fatigueScore,
             progressionTargets = suggestions,
             generatedAtEpochMs = nowEpochMs,
+            avgRpe = avgRpe,
+            analyzedSessionCount = recentSessions.size,
         )
     }
 

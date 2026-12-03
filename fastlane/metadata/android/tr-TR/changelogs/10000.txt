@@ -1,0 +1,6 @@
+IronRack ilk v1.0.0 sürümü!
+• Çevrimdışı spor salonu günlüğü ve artan yükleme takipçisi
+• Etkileşimli görsel halter plaka hesaplayıcı (kg/lb)
+• 120+ çevrimdışı hareket ve PPL / Üst-Alt program şablonları
+• Glance widget'ı, Hızlı Ayarlar dinlenme kutucuğu ve canlı bildirim sayacı
+• Sıfır reklam, sıfır abonelik, %100 çevrimdışı gizlilik garantisi

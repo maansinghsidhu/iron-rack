@@ -1,0 +1,6 @@
+Prima versione v1.0.0 di IronRack!
+• Diario di allenamento offline & tracker sovraccarico progressivo
+• Calcolatore visivo interattivo dei dischi per bilanciere (kg/lb)
+• 120+ esercizi offline e schede PPL / Upper-Lower pronte
+• Widget Glance, riquadro recupero rapido & notifica conto alla rovescia
+• Zero pubblicità, zero abbonamenti, privacy offline garantita al 100%

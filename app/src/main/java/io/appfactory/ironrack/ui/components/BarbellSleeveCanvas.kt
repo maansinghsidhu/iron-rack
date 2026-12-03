@@ -25,10 +25,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.domain.model.PlateLoadSolution
 import io.appfactory.ironrack.domain.model.PlateSpec
 import io.appfactory.ironrack.ui.theme.PlateGold
@@ -58,7 +60,7 @@ fun BarbellSleeveVisualizer(solution: PlateLoadSolution, modifier: Modifier = Mo
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "SLEEVE LOAD (PER SIDE)",
+                text = stringResource(R.string.plates_sleeve_header),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -66,9 +68,9 @@ fun BarbellSleeveVisualizer(solution: PlateLoadSolution, modifier: Modifier = Mo
             )
             val summaryText =
                 if (solution.perSidePlates.isEmpty()) {
-                    "Empty Bar (${solution.unit.format(solution.barWeight)})"
+                    stringResource(R.string.plates_empty_bar_summary, solution.unit.format(solution.barWeight))
                 } else {
-                    "${solution.perSidePlates.size} plates / side"
+                    stringResource(R.string.plates_per_side_summary, solution.perSidePlates.size)
                 }
             Text(
                 text = summaryText,
@@ -79,14 +81,14 @@ fun BarbellSleeveVisualizer(solution: PlateLoadSolution, modifier: Modifier = Mo
             )
         }
 
+        val sleeveCd = stringResource(R.string.plates_sleeve_cd, solution.unit.format(solution.achievedWeight))
         Canvas(
             modifier =
             Modifier
                 .fillMaxWidth()
                 .height(132.dp)
                 .semantics {
-                    contentDescription =
-                        "Barbell sleeve visualization loaded to ${solution.unit.format(solution.achievedWeight)}"
+                    contentDescription = sleeveCd
                 },
         ) {
             drawBarbellBase(shaftColor, sleeveColor, knurlColor)

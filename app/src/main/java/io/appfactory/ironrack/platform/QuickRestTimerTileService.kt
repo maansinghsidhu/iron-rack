@@ -7,6 +7,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import io.appfactory.ironrack.MainActivity
+import io.appfactory.ironrack.R
 
 /**
  * Quick Settings Tile: 1-tap "Quick 90s Rest Timer" from the system shade.
@@ -14,11 +15,12 @@ import io.appfactory.ironrack.MainActivity
 class QuickRestTimerTileService : TileService() {
     override fun onStartListening() {
         super.onStartListening()
+        val loc = AppLocaleManager.wrapContext(this)
         qsTile?.apply {
             state = Tile.STATE_INACTIVE
-            label = "90s Rest"
+            label = loc.getString(R.string.tile_rest_label)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                subtitle = "IronRack"
+                subtitle = loc.getString(R.string.app_name)
             }
             updateTile()
         }

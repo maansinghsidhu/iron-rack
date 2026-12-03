@@ -1,6 +1,8 @@
 package io.appfactory.ironrack.ui
 
 import android.app.Activity
+import androidx.annotation.StringRes
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.data.preferences.AppThemeMode
 import io.appfactory.ironrack.data.preferences.IronRackPreferences
 import io.appfactory.ironrack.domain.engine.BarbellPlateEngine
@@ -34,6 +36,17 @@ enum class IronRackTab(val label: String, val testTag: String) {
     LIBRARY("Library", "tab_library"),
     PROGRESS("Progress", "tab_progress"),
     SETTINGS("Settings", "tab_settings"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            WORKOUT -> R.string.nav_workout
+            PLATES -> R.string.nav_plates
+            LIBRARY -> R.string.nav_library
+            PROGRESS -> R.string.nav_progress
+            SETTINGS -> R.string.nav_settings
+        }
 }
 
 enum class IronRackOverlay {

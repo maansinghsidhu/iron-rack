@@ -1,6 +1,7 @@
 package io.appfactory.ironrack.data.preferences
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -9,6 +10,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.domain.engine.BarbellPlateEngine
 import io.appfactory.ironrack.domain.model.OneRepMaxFormula
 import io.appfactory.ironrack.domain.model.PlateSpec
@@ -39,6 +41,15 @@ enum class AppThemeMode(val label: String) {
     SYSTEM("System"),
     DARK("Forged Dark"),
     LIGHT("Chalk Light"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            SYSTEM -> R.string.theme_system
+            DARK -> R.string.theme_dark
+            LIGHT -> R.string.theme_light
+        }
 }
 
 data class IronRackPreferences(

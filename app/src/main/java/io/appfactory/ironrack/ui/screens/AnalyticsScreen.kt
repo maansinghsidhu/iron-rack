@@ -36,9 +36,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.domain.model.AiCoachRecommendation
 import io.appfactory.ironrack.domain.model.MesocyclePlan
 import io.appfactory.ironrack.domain.model.MesocycleWeekTarget
@@ -49,6 +51,14 @@ import io.appfactory.ironrack.ui.IronRackOverlay
 import io.appfactory.ironrack.ui.IronRackUiState
 import io.appfactory.ironrack.ui.components.ExerciseProgressChartCard
 import io.appfactory.ironrack.ui.components.VolumeSymmetryHeatmapCard
+import io.appfactory.ironrack.ui.localizedCoachTargetValue
+import io.appfactory.ironrack.ui.localizedCoachingNote
+import io.appfactory.ironrack.ui.localizedExerciseName
+import io.appfactory.ironrack.ui.localizedGuidance
+import io.appfactory.ironrack.ui.localizedHeadline
+import io.appfactory.ironrack.ui.localizedName
+import io.appfactory.ironrack.ui.localizedSourceLabel
+import io.appfactory.ironrack.ui.localizedSummary
 import io.appfactory.ironrack.ui.theme.CastIronGraphite
 import io.appfactory.ironrack.ui.theme.PlateGold
 import io.appfactory.ironrack.ui.theme.TabularSmallStyle
@@ -58,8 +68,9 @@ import io.appfactory.ironrack.ui.theme.accentSecondaryTextColor
 @Composable
 fun AnalyticsScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, modifier: Modifier = Modifier) {
     var showEditMesocycle by rememberSaveable { mutableStateOf(false) }
+    val selectedExercise = state.exercises.firstOrNull { it.id == state.selectedAnalyticsExerciseId }
     val selectedName =
-        state.exercises.firstOrNull { it.id == state.selectedAnalyticsExerciseId }?.name ?: "Barbell Back Squat"
+        selectedExercise?.localizedName() ?: stringResource(R.string.exercise_barbell_back_squat)
 
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("analytics_screen"),
@@ -94,6 +105,7 @@ fun AnalyticsScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, 
             item {
                 AiMesocycleCoachCard(
                     recommendation = state.aiCoachRecommendation,
+                    symmetryNote = state.symmetryReport.localizedCoachingNote(),
                     isLoading = state.isAiCoachLoading,
                     onRunAnalysis = { onAction(IronRackAction.RunAiMesocycleCoach) },
                 )
@@ -119,15 +131,15 @@ fun AnalyticsScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, 
 private fun AnalyticsHeaderSection(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
     val featuredExercises =
         listOf(
-            "barbell_back_squat" to "Back Squat",
-            "barbell_bench_press" to "Bench Press",
-            "conventional_deadlift" to "Deadlift",
-            "overhead_press" to "OHP",
-            "barbell_row" to "Barbell Row",
+            "barbell_back_squat" to stringResource(R.string.analytics_feat_squat),
+            "barbell_bench_press" to stringResource(R.string.analytics_feat_bench),
+            "conventional_deadlift" to stringResource(R.string.analytics_feat_deadlift),
+            "overhead_press" to stringResource(R.string.analytics_feat_ohp),
+            "barbell_row" to stringResource(R.string.analytics_feat_row),
         )
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "PROGRESSIVE OVERLOAD & 1RM",
+            text = stringResource(R.string.analytics_title),
             style = MaterialTheme.typography.headlineMedium,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -137,7 +149,13 @@ private fun AnalyticsHeaderSection(state: IronRackUiState, onAction: (IronRackAc
                 FilterChip(
                     selected = state.preferences.oneRmFormula == formula,
                     onClick = { onAction(IronRackAction.SetOneRmFormula(formula)) },
-                    label = { Text(formula.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(
+                            stringResource(formula.displayNameRes),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
                 )
             }
         }
@@ -166,14 +184,12 @@ private fun ProAnalyticsLockedCard(onEnablePro: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
-            text = "IRONRACK PRO ANALYTICS & AI COACH",
+            text = stringResource(R.string.analytics_pro_locked_title),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.tertiary,
         )
         Text(
-            text =
-            "Unlock Multi-Week Mesocycle & Deload Planner, Muscle-Group Weekly Symmetry " +
-                "Heatmap, AI Mesocycle Coach, and Printable PDF Reports.",
+            text = stringResource(R.string.analytics_pro_locked_body),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -181,7 +197,7 @@ private fun ProAnalyticsLockedCard(onEnablePro: () -> Unit) {
             onClick = onEnablePro,
             modifier = Modifier.fillMaxWidth().height(48.dp).testTag("btn_unlock_pro_analytics"),
         ) {
-            Text("Explore IronRack Pro", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.cta_explore_pro), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -204,56 +220,100 @@ private fun MesocyclePlannerCard(
             .testTag("mesocycle_planner_card"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "MESOCYCLE & DELOAD PLANNER",
-                    style = MaterialTheme.typography.titleLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = plan?.let { "${it.name} · Week ${it.currentWeek}/${it.weeksCount}" } ?: "6-Week Block",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            Text(
-                text = "PRO",
-                style = MaterialTheme.typography.labelSmall,
-                color = CastIronGraphite,
-                modifier =
-                Modifier
-                    .background(PlateGold, RoundedCornerShape(6.dp))
-                    .padding(horizontal = 6.dp, vertical = 3.dp),
+        MesocycleHeaderRow(plan = plan)
+        val totalWeeks = plan?.weeksCount ?: schedule.size
+        val incKg = plan?.progressionIncrementKg ?: 2.5
+        schedule.forEach { target ->
+            MesocycleWeekRow(
+                target = target,
+                totalWeeks = totalWeeks,
+                incrementKg = incKg,
+                isCurrent = plan?.currentWeek == target.weekNumber,
             )
         }
-        schedule.forEach { target ->
-            MesocycleWeekRow(target = target, isCurrent = plan?.currentWeek == target.weekNumber)
+        MesocycleActionsRow(onAdvanceWeek = onAdvanceWeek, onEditBlock = onEditBlock, onSharePdf = onSharePdf)
+    }
+}
+
+@Composable
+private fun MesocycleHeaderRow(plan: MesocyclePlan?) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.analytics_meso_title),
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            val mesoSubtitle =
+                plan?.let {
+                    stringResource(
+                        R.string.analytics_meso_subtitle,
+                        it.localizedName(),
+                        it.currentWeek,
+                        it.weeksCount,
+                    )
+                } ?: stringResource(R.string.analytics_meso_fallback)
+            Text(
+                text = mesoSubtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
-        val compactPad = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilledTonalButton(
-                onClick = onAdvanceWeek,
-                contentPadding = compactPad,
-                modifier = Modifier.weight(1.1f).height(48.dp).testTag("btn_advance_mesocycle_week"),
-            ) { Text("Next Wk", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-            OutlinedButton(
-                onClick = onEditBlock,
-                contentPadding = compactPad,
-                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_edit_mesocycle"),
-            ) { Text("Edit", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-            OutlinedButton(
-                onClick = onSharePdf,
-                contentPadding = compactPad,
-                modifier = Modifier.weight(0.9f).height(48.dp).testTag("btn_export_pdf_report"),
-            ) { Text("PDF", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        Text(
+            text = stringResource(R.string.badge_pro),
+            style = MaterialTheme.typography.labelSmall,
+            color = CastIronGraphite,
+            modifier =
+            Modifier
+                .background(PlateGold, RoundedCornerShape(6.dp))
+                .padding(horizontal = 6.dp, vertical = 3.dp),
+        )
+    }
+}
+
+@Composable
+private fun MesocycleActionsRow(onAdvanceWeek: () -> Unit, onEditBlock: () -> Unit, onSharePdf: () -> Unit) {
+    val compactPad = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FilledTonalButton(
+            onClick = onAdvanceWeek,
+            contentPadding = compactPad,
+            modifier = Modifier.weight(1.1f).height(48.dp).testTag("btn_advance_mesocycle_week"),
+        ) {
+            Text(
+                stringResource(R.string.analytics_meso_next_wk),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        OutlinedButton(
+            onClick = onEditBlock,
+            contentPadding = compactPad,
+            modifier = Modifier.weight(1f).height(48.dp).testTag("btn_edit_mesocycle"),
+        ) {
+            Text(
+                stringResource(R.string.analytics_meso_edit),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        OutlinedButton(
+            onClick = onSharePdf,
+            contentPadding = compactPad,
+            modifier = Modifier.weight(0.9f).height(48.dp).testTag("btn_export_pdf_report"),
+        ) {
+            Text(
+                stringResource(R.string.analytics_meso_pdf),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -265,20 +325,22 @@ private fun EditMesocycleDialog(
     onConfirm: (String, Int, Int, Double) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var name by rememberSaveable { mutableStateOf(currentPlan?.name ?: "Hypertrophy & Strength Block") }
+    val defaultBlockName = stringResource(R.string.analytics_meso_default_block_name)
+    var name by rememberSaveable { mutableStateOf(currentPlan?.name ?: defaultBlockName) }
     var weeks by rememberSaveable { mutableIntStateOf(currentPlan?.weeksCount ?: 6) }
     val defaultInc = unit.fromKg(currentPlan?.progressionIncrementKg ?: 2.5)
     var incrementText by rememberSaveable { mutableStateOf("%.1f".format(defaultInc)) }
+    val unitLabel = stringResource(unit.shortLabelRes)
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Configure Training Block") },
+        title = { Text(stringResource(R.string.analytics_meso_dialog_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Block name") },
+                    label = { Text(stringResource(R.string.analytics_meso_block_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -287,7 +349,7 @@ private fun EditMesocycleDialog(
                         FilterChip(
                             selected = weeks == w,
                             onClick = { weeks = w },
-                            label = { Text("${w}w", maxLines = 1) },
+                            label = { Text(stringResource(R.string.analytics_meso_weeks_chip, w), maxLines = 1) },
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -295,7 +357,7 @@ private fun EditMesocycleDialog(
                 OutlinedTextField(
                     value = incrementText,
                     onValueChange = { incrementText = it },
-                    label = { Text("Weekly increment (${unit.shortLabel})") },
+                    label = { Text(stringResource(R.string.analytics_meso_increment_label, unitLabel)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.fillMaxWidth(),
@@ -311,17 +373,23 @@ private fun EditMesocycleDialog(
                     val preservedWeek = (currentPlan?.currentWeek ?: 1).coerceIn(1, weeks)
                     onConfirm(name, weeks, preservedWeek, incKg)
                 },
-            ) { Text("Save Block") }
+            ) { Text(stringResource(R.string.analytics_meso_save_block)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
     )
 }
 
 @Composable
-private fun MesocycleWeekRow(target: MesocycleWeekTarget, isCurrent: Boolean) {
+private fun MesocycleWeekRow(target: MesocycleWeekTarget, totalWeeks: Int, incrementKg: Double, isCurrent: Boolean) {
     val border = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
     val weekLabel =
-        if (target.isDeload) "Week ${target.weekNumber} · DELOAD" else "Week ${target.weekNumber}"
+        if (target.isDeload) {
+            stringResource(R.string.analytics_meso_week_deload, target.weekNumber)
+        } else {
+            stringResource(R.string.analytics_meso_week, target.weekNumber)
+        }
 
     Column(
         modifier =
@@ -344,14 +412,19 @@ private fun MesocycleWeekRow(target: MesocycleWeekTarget, isCurrent: Boolean) {
                 modifier = Modifier.weight(1f),
             )
             Text(
-                text = "${target.intensityPercent}% 1RM · RPE ${target.targetRpe}",
+                text =
+                stringResource(
+                    R.string.analytics_meso_rpe_line,
+                    target.intensityPercent,
+                    target.targetRpe.toString(),
+                ),
                 style = TabularSmallStyle,
                 color = accentPrimaryTextColor(),
                 maxLines = 1,
             )
         }
         Text(
-            text = target.guidance,
+            text = target.localizedGuidance(totalWeeks, incrementKg),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 2,
@@ -363,6 +436,7 @@ private fun MesocycleWeekRow(target: MesocycleWeekTarget, isCurrent: Boolean) {
 @Composable
 private fun AiMesocycleCoachCard(
     recommendation: AiCoachRecommendation?,
+    symmetryNote: String,
     isLoading: Boolean,
     onRunAnalysis: () -> Unit,
 ) {
@@ -376,11 +450,9 @@ private fun AiMesocycleCoachCard(
             .testTag("ai_coach_card"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("AI MESOCYCLE & DELOAD COACH", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.analytics_coach_title), style = MaterialTheme.typography.titleLarge)
         Text(
-            text =
-            "Analyzes recent volume, RPE, and PR plateaus to recommend next-week " +
-                "progressions and deload timing.",
+            text = stringResource(R.string.analytics_coach_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -392,7 +464,11 @@ private fun AiMesocycleCoachCard(
             if (isLoading) {
                 CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.height(20.dp))
             } else {
-                Text("Analyze Training Block", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.analytics_coach_analyze_btn),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
         if (recommendation != null) {
@@ -406,15 +482,24 @@ private fun AiMesocycleCoachCard(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(
-                    text = recommendation.headline,
+                    text = recommendation.localizedHeadline(),
                     style = MaterialTheme.typography.titleMedium,
                     color = accentPrimaryTextColor(),
                 )
-                Text(recommendation.sourceLabel, style = TabularSmallStyle, color = accentSecondaryTextColor())
-                Text(recommendation.summary, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    recommendation.localizedSourceLabel(),
+                    style = TabularSmallStyle,
+                    color = accentSecondaryTextColor(),
+                )
+                Text(recommendation.localizedSummary(symmetryNote), style = MaterialTheme.typography.bodyMedium)
                 recommendation.progressionTargets.forEach { target ->
+                    val exName = localizedExerciseName(
+                        target.exerciseName.lowercase().replace(' ', '_'),
+                        target.exerciseName,
+                    )
+                    val cur = localizedCoachTargetValue(target.currentTopSet)
                     Text(
-                        text = "• ${target.exerciseName}: ${target.currentTopSet} → ${target.recommendedNext}",
+                        text = "• $exName: $cur → ${target.recommendedNext}",
                         style = TabularSmallStyle,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,

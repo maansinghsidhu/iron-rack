@@ -1,0 +1,6 @@
+¡Lanzamiento inicial v1.0.0 de IronRack!
+• Diario de gimnasio offline y seguimiento de sobrecarga progresiva
+• Calculadora visual interactiva de discos olímpicos (kg/lb)
+• Más de 120 ejercicios offline y rutinas PPL / Torso-Pierna
+• Widget Glance, acceso rápido de descanso y cuenta atrás en notificación
+• Cero anuncios, cero suscripciones y privacidad 100% offline garantizada

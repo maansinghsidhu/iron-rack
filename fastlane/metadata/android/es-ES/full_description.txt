@@ -1,0 +1,24 @@
+IronRack es el diario de entrenamiento offline definitivo, registro de sobrecarga progresiva y calculadora visual de discos olímpicos diseñado para atletas de fuerza, powerlifters y culturistas que exigen privacidad absoluta y cero suscripciones obligatorias.
+
+Si buscas una alternativa fiable a Strong o Hevy sin necesidad de crear cuenta, IronRack ofrece rendimiento 100% offline con cero rastreo, cero telemetría y cero muros de registro.
+
+🔑 FUNCIONES PRINCIPALES (GRATIS Y 100% OFFLINE)
+• Registro ilimitado de entrenos: Registra series, repeticiones, peso, RPE (Esfuerzo Percibido) y RIR (Repeticiones en Reserva) con soporte para superseries.
+• Calculadora visual de discos: ¡Olvida los cálculos mentales entre series! Visualizador interactivo de manga en kg y lb, pesos de barra personalizados y topes fraccionados.
+• Biblioteca integrada y rutinas: Más de 120 ejercicios precargados por grupo muscular, además de rutinas iniciales probadas (Empuje/Tracción/Pierna, Torso/Pierna, Fuerza 5x5).
+• Detección automática de PR y 1RM: Récords personales en tiempo real y cálculo de 1RM estimado con las fórmulas de Epley, Brzycki y Lombardi.
+• Temporizador de descanso y notificaciones: Temporizador integrado con acceso rápido en Ajustes Rápidos y notificación en vivo con botones +30s y Saltar.
+• Propiedad de tus datos: Exportación e importación completa en JSON y CSV sin conexión.
+
+💎 FUNCIONES IRONRACK PRO
+• Planificador de Mesociclos y Periodización: Organiza bloques multiseamana con objetivos automáticos de sobrecarga progresiva y semanas de descarga.
+• Mapa de volumen y analítica: Análisis profundo del equilibrio semanal de volumen por músculo, distribución de tonelaje y control de fatiga.
+• Inventario de discos y rampa de calentamiento: Configura los discos exactos de tu gimnasio y genera series de calentamiento (40%, 60%, 75%, 85%) con carga exacta.
+• Coach IA de Mesociclos y Descargas: Analiza volumen reciente, RPE y estancamientos para recomendar progresiones de peso y repeticiones.
+• Informes PDF imprimibles y copias cifradas AES-256-GCM.
+
+🛡️ SINCRONIZACIÓN Y PRIVACIDAD SEGÚN EDICIÓN
+• Edición FOSS: Pureza 100% offline. Cero cuentas, cero nube, cero telemetría y cero analítica de terceros. Tu historial permanece estrictamente en tu dispositivo.
+• Edición Google Play: Funciona offline por defecto. Opcionalmente inicia sesión con Google o correo para activar copias cifradas en la nube y sincronización segura entre dispositivos.
+
+¡Descarga IronRack hoy y supera tus récords personales!

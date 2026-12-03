@@ -1,0 +1,24 @@
+IronRack è il diario di allenamento in palestra offline definitivo, tracker per il sovraccarico progressivo e calcolatore visivo dei dischi per bilanciere, pensato per atleti di forza, powerlifter e bodybuilder che pretendono privacy assoluta e zero abbonamenti forzati.
+
+Che tu stia cercando un'alternativa affidabile a Strong o a Hevy senza obbligo di account, IronRack offre prestazioni 100% offline-first senza tracciamento, senza telemetria e senza registrazione obbligatoria.
+
+🔑 FUNZIONI PRINCIPALI (GRATIS & 100% OFFLINE)
+• Registrazione Allenamenti Illimitata: Registra serie, ripetizioni, carico, RPE (Rate of Perceived Exertion) e RIR (Reps in Reserve) con supporto alle superserie.
+• Calcolatore Visivo Dischi Bilanciere: Mai più calcoli a mente tra una serie e l'altra! Visualizzatore interattivo sul manicotto per dischi in kg e lb, bilancieri personalizzati e fermadischi frazionari.
+• Libreria Esercizi & Schede Base: Oltre 120 esercizi precaricati offline per gruppo muscolare, più modelli collaudati (Push/Pull/Legs, Upper/Lower, 5x5 Forza).
+• PR Automatici & Stima 1RM: Rilevamento in tempo reale dei record personali e calcolo del massimale 1RM con formule Epley, Brzycki e Lombardi.
+• Timer di Recupero & Notifiche: Timer integrato con riquadro Impostazioni Rapide e notifica live con comandi +30s / Salta.
+• Proprietà dei Dati: Esportazione e importazione completa offline in JSON e CSV.
+
+💎 FUNZIONI IRONRACK PRO
+• Pianificatore Mesociclo & Periodizzazione: Pianifica blocchi di più settimane con obiettivi di sovraccarico calcolati automaticamente e settimane di scarico.
+• Mappa Volume & Analisi: Analisi approfondita dell'equilibrio muscolare settimanale, distribuzione del tonnellaggio e gestione della fatica.
+• Inventario Dischi & Rampa di Riscaldamento: Configura i dischi esatti della tua palestra e genera serie di riscaldamento (40%, 60%, 75%, 85%) con i dischi esatti.
+• Coach IA Mesociclo & Scarico: Analizza volume recente, trend RPE e stalli dei PR per suggerire progressioni di carico e ripetizioni.
+• Report PDF stampabili del blocco di allenamento & backup crittografati.
+
+🛡️ SINCRONIZZAZIONE & PRIVACY PER VERSIONE
+• Versione FOSS: Purezza 100% offline. Zero account, zero cloud sync, zero telemetria e zero analisi di terze parti. Tutta la cronologia resta esclusivamente sul tuo dispositivo.
+• Versione Google Play: Funziona completamente offline per impostazione predefinita. Facoltativamente accedi con Google o email per attivare backup cloud crittografati e sincronizzazione sicura tra dispositivi.
+
+Scarica IronRack oggi e conquista i tuoi nuovi record personali!

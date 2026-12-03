@@ -118,16 +118,19 @@ class RestTimerController(
         cancelNotification()
     }
 
+    private val locContext: Context
+        get() = AppLocaleManager.wrapContext(context)
+
     private fun ensureChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
             val channel =
                 NotificationChannel(
                     CHANNEL_ID,
-                    context.getString(R.string.notif_channel_rest_name),
+                    locContext.getString(R.string.notif_channel_rest_name),
                     NotificationManager.IMPORTANCE_LOW,
                 ).apply {
-                    description = context.getString(R.string.notif_channel_rest_desc)
+                    description = locContext.getString(R.string.notif_channel_rest_desc)
                 }
             manager.createNotificationChannel(channel)
         }
@@ -168,18 +171,26 @@ class RestTimerController(
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                 )
 
+            val displayLabel =
+                if (timerState.label == "Rest Timer") {
+                    locContext.getString(R.string.rest_timer_default_label)
+                } else {
+                    timerState.label
+                }
             val notification =
                 NotificationCompat
                     .Builder(context, CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_tile_rest_timer)
-                    .setContentTitle("${timerState.label} · ${timerState.formattedTime}")
-                    .setContentText("Next set ready soon — tap +30s or Skip")
+                    .setContentTitle(
+                        locContext.getString(R.string.notif_rest_running_title, displayLabel, timerState.formattedTime),
+                    )
+                    .setContentText(locContext.getString(R.string.notif_rest_running_text))
                     .setOngoing(true)
                     .setOnlyAlertOnce(true)
                     .setProgress(timerState.totalSeconds, timerState.remainingSeconds, false)
                     .setContentIntent(openIntent)
-                    .addAction(0, "+30s", addIntent)
-                    .addAction(0, "Skip", skipIntent)
+                    .addAction(0, locContext.getString(R.string.notif_rest_action_add_30), addIntent)
+                    .addAction(0, locContext.getString(R.string.notif_rest_action_skip), skipIntent)
                     .build()
 
             try {
@@ -194,12 +205,18 @@ class RestTimerController(
         if (!canPostNotifications()) return
         runCatching {
             ensureChannel()
+            val displayLabel =
+                if (label == "Rest Timer") {
+                    locContext.getString(R.string.rest_timer_default_label)
+                } else {
+                    label
+                }
             val notification =
                 NotificationCompat
                     .Builder(context, CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_notif_barbell)
-                    .setContentTitle("Rest Complete — Time to Lift")
-                    .setContentText("$label finished. Chalk up for your next working set.")
+                    .setContentTitle(locContext.getString(R.string.notif_rest_finished_title))
+                    .setContentText(locContext.getString(R.string.notif_rest_finished_text, displayLabel))
                     .setAutoCancel(true)
                     .build()
             try {

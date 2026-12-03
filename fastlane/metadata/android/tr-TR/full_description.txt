@@ -1,0 +1,24 @@
+IronRack; mutlak gizlilik ve sıfır abonelik duvarı isteyen kuvvet sporcuları, powerlifter'lar ve vücut geliştiriciler için tasarlanmış en iyi çevrimdışı spor salonu antrenman günlüğü, artan yükleme takipçisi ve görsel halter plaka hesaplayıcısıdır.
+
+Hesap gerektirmeyen güvenilir bir Strong veya Hevy alternatifi arıyorsanız IronRack; sıfır izleme, sıfır telemetri ve sıfır zorunlu kayıt duvarı ile %100 çevrimdışı performans sunar.
+
+🔑 TEMEL ÖZELLİKLER (ÜCRETSİZ & %100 ÇEVRİMDIŞI)
+• Sınırsız Antrenman Kaydı: Setleri, tekrarları, ağırlığı, RPE ve RIR değerlerini süperset desteğiyle kaydedin.
+• Görsel Halter Plaka Hesaplayıcı: Setler arasında zihinden hesap yapmaya son! kg ve lb plakalar, özel bar ağırlıkları ve kilitler için etkileşimli görsel hesaplayıcı.
+• Dahili Hareket Kütüphanesi & Başlangıç Şablonları: Kas grubuna göre 120'den fazla çevrimdışı hareket ve kanıtlanmış programlar (Push/Pull/Legs, Üst/Alt, 5x5 Kuvvet).
+• Otomatik PR & 1RM Takibi: Gerçek zamanlı kişisel rekor algılama ve Epley, Brzycki, Lombardi formülleriyle tahmini 1RM hesaplama.
+• Dinlenme Sayacı & Bildirimler: Hızlı Ayarlar kutucuğu ve +30sn / Atla kontrollü canlı bildirim geri sayımı.
+• Veri Sahipliği: Tam çevrimdışı JSON ve CSV yedekleme dışa ve içe aktarımı.
+
+💎 IRONRACK PRO ÖZELLİKLERİ
+• Mezosiklus & Periyotlama Planlayıcı: Otomatik hesaplanan artan yükleme hedefleri ve deload haftalarıyla çok haftalı antrenman blokları planlayın.
+• Hacim Isı Haritası & Analizler: Haftalık kas grubu hacim dengesi, tonaj dağılımı ve yorgunluk takibi.
+• Özel Plaka Envanteri & Isınma Oluşturucu: Salonunuzun plaka envanterini girin ve %40, %60, %75, %85 ısınma setlerini tam plaka dizilimiyle oluşturun.
+• Yapay Zeka Mezosiklus & Deload Koçu: Son hacim, RPE eğilimleri ve PR platolarını analiz ederek sonraki hafta ağırlık/tekrar artışları önerir.
+• Yazdırılabilir Antrenman Bloğu PDF Raporları & Şifreli Yedekler.
+
+🛡️ SÜRÜME GÖRE EŞİTLEME & GİZLİLİK
+• FOSS Sürümü: %100 çevrimdışı saflık. Sıfır hesap, sıfır bulut eşitleme, sıfır telemetri ve sıfır üçüncü taraf analiz. Tüm veriler yalnızca cihazınızda kalır.
+• Google Play Sürümü: Varsayılan olarak tamamen çevrimdışı çalışır. İsteğe bağlı olarak Google veya e-posta ile giriş yaparak şifreli bulut yedekleme ve cihazlar arası güvenli eşitlemeyi etkinleştirebilirsiniz.
+
+IronRack'i bugün indirin ve kişisel rekorlarınızı kırın!

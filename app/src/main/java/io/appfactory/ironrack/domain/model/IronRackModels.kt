@@ -1,5 +1,7 @@
 package io.appfactory.ironrack.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.ironrack.R
 import kotlinx.serialization.Serializable
 import kotlin.math.roundToInt
 
@@ -8,6 +10,13 @@ enum class WeightUnit(val shortLabel: String) {
     KG("kg"),
     LB("lb"),
     ;
+
+    @get:StringRes
+    val shortLabelRes: Int
+        get() = when (this) {
+            KG -> R.string.unit_kg
+            LB -> R.string.unit_lb
+        }
 
     fun fromKg(kg: Double): Double = when (this) {
         KG -> kg
@@ -52,6 +61,24 @@ enum class MuscleGroup(
     CALVES("Calves", 6, 12, 18),
     FOREARMS("Forearms", 4, 8, 14),
     TRAPS("Traps", 4, 10, 16),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() = when (this) {
+            CHEST -> R.string.muscle_chest
+            BACK -> R.string.muscle_back
+            QUADS -> R.string.muscle_quads
+            HAMSTRINGS -> R.string.muscle_hamstrings
+            GLUTES -> R.string.muscle_glutes
+            SHOULDERS -> R.string.muscle_shoulders
+            BICEPS -> R.string.muscle_biceps
+            TRICEPS -> R.string.muscle_triceps
+            CORE -> R.string.muscle_core
+            CALVES -> R.string.muscle_calves
+            FOREARMS -> R.string.muscle_forearms
+            TRAPS -> R.string.muscle_traps
+        }
 }
 
 @Serializable
@@ -64,6 +91,20 @@ enum class EquipmentType(val displayName: String) {
     KETTLEBELL("Kettlebell"),
     EZ_BAR("EZ Bar"),
     TRAP_BAR("Trap Bar"),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() = when (this) {
+            BARBELL -> R.string.equip_barbell
+            DUMBBELL -> R.string.equip_dumbbell
+            CABLE -> R.string.equip_cable
+            MACHINE -> R.string.equip_machine
+            BODYWEIGHT -> R.string.equip_bodyweight
+            KETTLEBELL -> R.string.equip_kettlebell
+            EZ_BAR -> R.string.equip_ez_bar
+            TRAP_BAR -> R.string.equip_trap_bar
+        }
 }
 
 @Serializable
@@ -80,6 +121,15 @@ enum class OneRepMaxFormula(val displayName: String) {
     EPLEY("Epley"),
     BRZYCKI("Brzycki"),
     LOMBARDI("Lombardi"),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() = when (this) {
+            EPLEY -> R.string.formula_epley
+            BRZYCKI -> R.string.formula_brzycki
+            LOMBARDI -> R.string.formula_lombardi
+        }
 }
 
 @Serializable
@@ -215,6 +265,16 @@ enum class VolumeZone(val label: String) {
     OPTIMAL("Optimal MAV"),
     HIGH_MRV("Near MRV"),
     OVER_MRV("Over MRV"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            BELOW_MEV -> R.string.zone_under_mev
+            OPTIMAL -> R.string.zone_optimal_mav
+            HIGH_MRV -> R.string.zone_near_mrv
+            OVER_MRV -> R.string.zone_over_mrv
+        }
 }
 
 @Serializable
@@ -256,4 +316,6 @@ data class AiCoachRecommendation(
     val fatigueScore: Int,
     val progressionTargets: List<ProgressionSuggestion>,
     val generatedAtEpochMs: Long,
+    val avgRpe: Double? = null,
+    val analyzedSessionCount: Int = 0,
 )

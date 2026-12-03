@@ -28,6 +28,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
@@ -36,6 +37,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.ironrack.AppContainer
 import io.appfactory.ironrack.IronRackApplication
 import io.appfactory.ironrack.MainActivity
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.data.preferences.AppThemeMode
 import io.appfactory.ironrack.platform.DistributionInfo
 import io.appfactory.ironrack.ui.components.RestTimerBanner
@@ -65,8 +67,9 @@ fun AppRoot(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
+    val quickRestLabel = stringResource(R.string.rest_timer_quick_90s)
     LaunchedEffect(launchAction) {
-        dispatchLaunchAction(launchAction, viewModel::onAction)
+        dispatchLaunchAction(launchAction, quickRestLabel, viewModel::onAction)
     }
 
     LaunchedEffect(state.statusMessage) {
@@ -130,11 +133,11 @@ private fun IronRackMainContent(
     }
 }
 
-private fun dispatchLaunchAction(action: String?, onAction: (IronRackAction) -> Unit) {
+private fun dispatchLaunchAction(action: String?, quickRestLabel: String, onAction: (IronRackAction) -> Unit) {
     when (action) {
         MainActivity.ACTION_START_WORKOUT -> onAction(IronRackAction.StartEmptyWorkout())
         MainActivity.ACTION_OPEN_PLATE_CALC -> onAction(IronRackAction.SelectTab(IronRackTab.PLATES))
-        MainActivity.ACTION_QUICK_REST_TIMER -> onAction(IronRackAction.StartRestTimer(90, "Quick 90s Rest"))
+        MainActivity.ACTION_QUICK_REST_TIMER -> onAction(IronRackAction.StartRestTimer(90, quickRestLabel))
     }
 }
 
@@ -172,11 +175,12 @@ private fun IronRackBottomBar(selectedTab: IronRackTab, onSelectTab: (IronRackTa
                     IronRackTab.PROGRESS -> Icons.AutoMirrored.Filled.ShowChart
                     IronRackTab.SETTINGS -> Icons.Default.Settings
                 }
+            val label = stringResource(tab.labelRes)
             NavigationBarItem(
                 selected = selectedTab == tab,
                 onClick = { onSelectTab(tab) },
-                icon = { Icon(icon, contentDescription = tab.label) },
-                label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                icon = { Icon(icon, contentDescription = label) },
+                label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag(tab.testTag),
             )
         }

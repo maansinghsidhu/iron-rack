@@ -24,15 +24,19 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.domain.engine.ExerciseProgressPoint
 import io.appfactory.ironrack.domain.model.MuscleVolumeMetric
 import io.appfactory.ironrack.domain.model.SymmetryReport
 import io.appfactory.ironrack.domain.model.VolumeZone
 import io.appfactory.ironrack.domain.model.WeightUnit
+import io.appfactory.ironrack.ui.localizedCoachingNote
 import io.appfactory.ironrack.ui.theme.PlateCobalt
 import io.appfactory.ironrack.ui.theme.PlateCrimsonBright
 import io.appfactory.ironrack.ui.theme.PlateEmerald
@@ -75,7 +79,12 @@ fun ExerciseProgressChartCard(
             )
             val best = points.maxOfOrNull { unit.fromKg(it.bestEstimated1RmKg) } ?: 0.0
             Text(
-                text = if (best > 0.0) "Est 1RM: ${unit.format(best)}" else "No history yet",
+                text =
+                if (best > 0.0) {
+                    stringResource(R.string.analytics_est_1rm, unit.format(best))
+                } else {
+                    stringResource(R.string.analytics_no_history)
+                },
                 style = TabularSmallStyle,
                 color = accentPrimaryTextColor(),
                 maxLines = 1,
@@ -85,20 +94,20 @@ fun ExerciseProgressChartCard(
 
         if (points.isEmpty()) {
             Text(
-                text = "Log working sets for $exerciseName to chart estimated 1RM & tonnage progression.",
+                text = stringResource(R.string.analytics_empty_chart, exerciseName),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         } else {
             val values = points.map { unit.fromKg(it.bestEstimated1RmKg).toFloat() }
+            val chartCd = stringResource(R.string.analytics_chart_cd, exerciseName, points.size)
             Canvas(
                 modifier =
                 Modifier
                     .fillMaxWidth()
                     .height(120.dp)
                     .semantics {
-                        contentDescription =
-                            "$exerciseName estimated 1RM progression across ${points.size} sessions"
+                        contentDescription = chartCd
                     },
             ) {
                 drawProgressSeries(values, lineColor, gridColor, PlateGold)
@@ -167,14 +176,14 @@ fun VolumeSymmetryHeatmapCard(report: SymmetryReport, modifier: Modifier = Modif
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "WEEKLY MUSCLE SYMMETRY",
+                text = stringResource(R.string.analytics_symmetry_title),
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
             Text(
-                text = "Score ${report.balanceScore}/100",
+                text = stringResource(R.string.analytics_symmetry_score, report.balanceScore),
                 style = TabularSmallStyle,
                 color = accentSecondaryTextColor(),
                 maxLines = 1,
@@ -183,7 +192,7 @@ fun VolumeSymmetryHeatmapCard(report: SymmetryReport, modifier: Modifier = Modif
         }
 
         Text(
-            text = report.coachingNote,
+            text = report.localizedCoachingNote(),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 2,
@@ -205,19 +214,21 @@ private fun SymmetryMetricRow(metric: MuscleVolumeMetric, trackColor: Color) {
             VolumeZone.HIGH_MRV -> PlateGold
             VolumeZone.OVER_MRV -> PlateCrimsonBright
         }
+    val muscleName = stringResource(metric.muscle.displayNameRes)
+    val zoneLabel = stringResource(metric.zone.labelRes)
+    val rowCd = stringResource(R.string.analytics_symmetry_row_cd, muscleName, metric.weeklySets, zoneLabel)
     Row(
         modifier =
         Modifier
             .fillMaxWidth()
             .semantics(mergeDescendants = true) {
-                contentDescription =
-                    "${metric.muscle.displayName}: ${metric.weeklySets} weekly sets, ${metric.zone.label}"
+                contentDescription = rowCd
             },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
-            text = metric.muscle.displayName,
+            text = muscleName,
             style = MaterialTheme.typography.labelLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -227,15 +238,17 @@ private fun SymmetryMetricRow(metric: MuscleVolumeMetric, trackColor: Color) {
             drawRoundRect(color = trackColor, size = size, cornerRadius = CornerRadius(6f, 6f))
             val clampedWidth = size.width * metric.fillRatio.coerceIn(0f, 1f)
             if (clampedWidth > 0f) {
+                val barLeft = if (layoutDirection == LayoutDirection.Rtl) size.width - clampedWidth else 0f
                 drawRoundRect(
                     color = barColor,
+                    topLeft = Offset(barLeft, 0f),
                     size = Size(clampedWidth, size.height),
                     cornerRadius = CornerRadius(6f, 6f),
                 )
             }
         }
         Text(
-            text = "${metric.weeklySets}s",
+            text = stringResource(R.string.analytics_symmetry_sets_short, metric.weeklySets),
             style = TabularSmallStyle,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,

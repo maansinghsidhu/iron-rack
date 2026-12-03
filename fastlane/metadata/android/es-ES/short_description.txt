@@ -1,0 +1,1 @@
+Diario de gimnasio offline, calculadora de discos y sobrecarga progresiva.

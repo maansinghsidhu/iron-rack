@@ -1,0 +1,6 @@
+Rilis perdana IronRack v1.0.0!
+• Pencatat latihan gym offline & pelacak beban progresif
+• Kalkulator pelat barbel visual interaktif (kg/lb)
+• 120+ gerakan offline dan template PPL/Upper-Lower
+• Widget Glance, ubin timer istirahat Setelan Cepat & hitung mundur notifikasi langsung
+• Tanpa iklan, tanpa langganan, jaminan privasi 100% offline

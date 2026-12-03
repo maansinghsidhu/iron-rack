@@ -1,0 +1,6 @@
+Lancement initial v1.0.0 d'IronRack !
+• Carnet de musculation hors ligne et suivi de surcharge progressive
+• Calculateur visuel interactif de disques olympiques (kg/lb)
+• 120+ exercices hors ligne et modèles PPL / Haut-Bas
+• Widget Glance, tuile repos Paramètres Rapides et notification en direct
+• Zéro pub, zéro abonnement, confidentialité 100% hors ligne garantie

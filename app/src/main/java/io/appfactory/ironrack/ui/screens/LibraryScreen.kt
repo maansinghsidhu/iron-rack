@@ -38,14 +38,20 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ironrack.R
+import io.appfactory.ironrack.domain.catalog.nameRes
 import io.appfactory.ironrack.domain.model.EquipmentType
 import io.appfactory.ironrack.domain.model.Exercise
 import io.appfactory.ironrack.domain.model.MuscleGroup
 import io.appfactory.ironrack.ui.IronRackAction
 import io.appfactory.ironrack.ui.IronRackUiState
+import io.appfactory.ironrack.ui.localizedCues
+import io.appfactory.ironrack.ui.localizedName
 import io.appfactory.ironrack.ui.theme.accentSecondaryTextColor
 
 @Composable
@@ -55,14 +61,19 @@ fun LibraryScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, mo
     var showAddExerciseDialog by rememberSaveable { mutableStateOf(false) }
     var showAddRoutineDialog by rememberSaveable { mutableStateOf(false) }
 
+    val context = LocalContext.current
     val selectedMuscle = selectedMuscleName?.let { runCatching { MuscleGroup.valueOf(it) }.getOrNull() }
     val filtered =
-        remember(state.exercises, query, selectedMuscle) {
+        remember(state.exercises, query, selectedMuscle, context) {
             state.exercises.filter { ex ->
                 val matchesMuscle = selectedMuscle == null || ex.primaryMuscle == selectedMuscle
+                val locName = ex.nameRes?.let { context.getString(it) } ?: ex.name
+                val locEquip = context.getString(ex.equipment.displayNameRes)
                 val matchesQuery =
                     query.isBlank() ||
+                        locName.contains(query, ignoreCase = true) ||
                         ex.name.contains(query, ignoreCase = true) ||
+                        locEquip.contains(query, ignoreCase = true) ||
                         ex.equipment.displayName.contains(query, ignoreCase = true)
                 matchesMuscle && matchesQuery
             }
@@ -129,7 +140,7 @@ private fun LibrarySearchHeader(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "EXERCISE LIBRARY ($exerciseCount)",
+            text = stringResource(R.string.library_title, exerciseCount),
             style = MaterialTheme.typography.headlineMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -138,16 +149,28 @@ private fun LibrarySearchHeader(
             FilledTonalButton(
                 onClick = onAddExercise,
                 modifier = Modifier.weight(1f).height(48.dp).testTag("btn_add_custom_exercise"),
-            ) { Text("+ Custom Lift", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) {
+                Text(
+                    stringResource(R.string.library_add_custom_lift),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             OutlinedButton(
                 onClick = onAddRoutine,
                 modifier = Modifier.weight(1f).height(48.dp).testTag("btn_add_custom_routine"),
-            ) { Text("+ Custom Routine", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) {
+                Text(
+                    stringResource(R.string.library_add_custom_routine),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
         OutlinedTextField(
             value = query,
             onValueChange = onQueryChange,
-            label = { Text("Search exercises or equipment") },
+            label = { Text(stringResource(R.string.library_search_label)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth().testTag("input_library_search"),
         )
@@ -161,14 +184,14 @@ private fun MuscleFilterStrip(selectedMuscle: MuscleGroup?, onSelect: (MuscleGro
             FilterChip(
                 selected = selectedMuscle == null,
                 onClick = { onSelect(null) },
-                label = { Text("All", maxLines = 1) },
+                label = { Text(stringResource(R.string.library_filter_all), maxLines = 1) },
             )
         }
         items(MuscleGroup.entries) { muscle ->
             FilterChip(
                 selected = selectedMuscle == muscle,
                 onClick = { onSelect(muscle) },
-                label = { Text(muscle.displayName, maxLines = 1) },
+                label = { Text(stringResource(muscle.displayNameRes), maxLines = 1) },
             )
         }
     }
@@ -188,14 +211,16 @@ private fun ExerciseLibraryCard(exercise: Exercise, hasActiveWorkout: Boolean, o
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = exercise.name,
+                    text = exercise.localizedName(),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                val customSuffix =
+                    if (exercise.isCustom) " · ${stringResource(R.string.library_custom_badge)}" else ""
                 val meta =
-                    "${exercise.primaryMuscle.displayName} · ${exercise.equipment.displayName}" +
-                        if (exercise.isCustom) " · Custom" else ""
+                    "${stringResource(exercise.primaryMuscle.displayNameRes)} · " +
+                        "${stringResource(exercise.equipment.displayNameRes)}$customSuffix"
                 Text(
                     text = meta,
                     style = MaterialTheme.typography.bodySmall,
@@ -203,9 +228,10 @@ private fun ExerciseLibraryCard(exercise: Exercise, hasActiveWorkout: Boolean, o
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (exercise.cues.isNotBlank()) {
+                val cuesText = exercise.localizedCues()
+                if (cuesText.isNotBlank()) {
                     Text(
-                        text = exercise.cues,
+                        text = cuesText,
                         style = MaterialTheme.typography.bodySmall,
                         color = accentSecondaryTextColor(),
                         maxLines = 2,
@@ -214,7 +240,9 @@ private fun ExerciseLibraryCard(exercise: Exercise, hasActiveWorkout: Boolean, o
                 }
             }
             if (hasActiveWorkout) {
-                TextButton(onClick = onAddToWorkout) { Text("+ Add", maxLines = 1) }
+                TextButton(onClick = onAddToWorkout) {
+                    Text(stringResource(R.string.action_add_short), maxLines = 1)
+                }
             }
         }
     }
@@ -252,45 +280,52 @@ private fun AddCustomExerciseDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Custom Exercise") },
+        title = { Text(stringResource(R.string.library_dialog_exercise_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Exercise name") },
+                    label = { Text(stringResource(R.string.library_dialog_exercise_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Text("Primary Muscle", style = MaterialTheme.typography.labelLarge)
+                Text(
+                    stringResource(R.string.library_dialog_primary_muscle),
+                    style = MaterialTheme.typography.labelLarge,
+                )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     muscleChoices.forEach { m ->
                         FilterChip(selected = muscle == m, onClick = {
                             muscleName = m.name
-                        }, label = { Text(m.displayName) })
+                        }, label = { Text(stringResource(m.displayNameRes)) })
                     }
                 }
-                Text("Equipment", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.library_dialog_equipment), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     equipChoices.forEach { e ->
                         FilterChip(selected = equip == e, onClick = {
                             equipName = e.name
-                        }, label = { Text(e.displayName) })
+                        }, label = { Text(stringResource(e.displayNameRes)) })
                     }
                 }
                 OutlinedTextField(
                     value = cues,
                     onValueChange = { cues = it },
-                    label = { Text("Form cues (optional)") },
+                    label = { Text(stringResource(R.string.library_dialog_cues)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
         confirmButton = {
-            Button(enabled = name.isNotBlank(), onClick = { onConfirm(name, muscle, equip, cues) }) { Text("Save") }
+            Button(enabled = name.isNotBlank(), onClick = { onConfirm(name, muscle, equip, cues) }) {
+                Text(stringResource(R.string.action_save))
+            }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
     )
 }
 
@@ -300,6 +335,7 @@ private fun AddCustomRoutineDialog(
     onConfirm: (String, String, List<String>, Int, Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
     var name by rememberSaveable { mutableStateOf("") }
     var desc by rememberSaveable { mutableStateOf("") }
     var filterQuery by rememberSaveable { mutableStateOf("") }
@@ -307,17 +343,20 @@ private fun AddCustomRoutineDialog(
     var repsCount by rememberSaveable { mutableIntStateOf(8) }
     var selectedIds by rememberSaveable { mutableStateOf(exercises.take(3).map { it.id }) }
     val visibleExercises =
-        remember(exercises, filterQuery) {
+        remember(exercises, filterQuery, context) {
             if (filterQuery.isBlank()) {
                 exercises.take(25)
             } else {
-                exercises.filter { it.name.contains(filterQuery, ignoreCase = true) }.take(25)
+                exercises.filter { ex ->
+                    val locName = ex.nameRes?.let { context.getString(it) } ?: ex.name
+                    locName.contains(filterQuery, ignoreCase = true) || ex.name.contains(filterQuery, ignoreCase = true)
+                }.take(25)
             }
         }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Custom Routine") },
+        title = { Text(stringResource(R.string.library_dialog_routine_title)) },
         text = {
             CustomRoutineDialogContent(
                 name = name,
@@ -341,9 +380,11 @@ private fun AddCustomRoutineDialog(
             Button(
                 enabled = name.isNotBlank() && selectedIds.isNotEmpty(),
                 onClick = { onConfirm(name, desc, selectedIds, setsCount, repsCount) },
-            ) { Text("Create") }
+            ) { Text(stringResource(R.string.action_create)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
     )
 }
 
@@ -367,14 +408,14 @@ private fun CustomRoutineDialogContent(
         OutlinedTextField(
             value = name,
             onValueChange = onNameChange,
-            label = { Text("Routine name (e.g., Arms & Shoulders)") },
+            label = { Text(stringResource(R.string.library_dialog_routine_name)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
         OutlinedTextField(
             value = desc,
             onValueChange = onDescChange,
-            label = { Text("Focus description") },
+            label = { Text(stringResource(R.string.library_dialog_routine_desc)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -382,20 +423,20 @@ private fun CustomRoutineDialogContent(
             FilterChip(
                 selected = false,
                 onClick = onCycleSets,
-                label = { Text("Sets: $setsCount", maxLines = 1) },
+                label = { Text(stringResource(R.string.library_dialog_sets, setsCount), maxLines = 1) },
                 modifier = Modifier.weight(1f),
             )
             FilterChip(
                 selected = false,
                 onClick = onCycleReps,
-                label = { Text("Reps: $repsCount", maxLines = 1) },
+                label = { Text(stringResource(R.string.library_dialog_reps, repsCount), maxLines = 1) },
                 modifier = Modifier.weight(1f),
             )
         }
         OutlinedTextField(
             value = filterQuery,
             onValueChange = onQueryChange,
-            label = { Text("Select lifts (${selectedIds.size} chosen)") },
+            label = { Text(stringResource(R.string.library_dialog_select_lifts, selectedIds.size)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -411,7 +452,7 @@ private fun CustomRoutineDialogContent(
                 ) {
                     Checkbox(checked = isChecked, onCheckedChange = { onToggleExercise(ex.id) })
                     Text(
-                        text = ex.name,
+                        text = ex.localizedName(),
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

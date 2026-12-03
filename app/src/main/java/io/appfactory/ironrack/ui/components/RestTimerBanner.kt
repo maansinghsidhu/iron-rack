@@ -18,8 +18,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.platform.RestTimerState
 import io.appfactory.ironrack.ui.theme.TabularMetricStyle
 import io.appfactory.ironrack.ui.theme.accentPrimaryTextColor
@@ -45,8 +47,14 @@ fun RestTimerBanner(state: RestTimerState, onAdd30s: () -> Unit, onSkip: () -> U
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column(modifier = Modifier.weight(1f)) {
+                val label =
+                    if (state.label == "Rest Timer") {
+                        stringResource(R.string.rest_timer_default_label)
+                    } else {
+                        state.label
+                    }
                 Text(
-                    text = state.label,
+                    text = label,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -66,13 +74,13 @@ fun RestTimerBanner(state: RestTimerState, onAdd30s: () -> Unit, onSkip: () -> U
                     onClick = onAdd30s,
                     modifier = Modifier.testTag("rest_timer_add_30"),
                 ) {
-                    Text("+30s", maxLines = 1)
+                    Text(stringResource(R.string.notif_rest_action_add_30), maxLines = 1)
                 }
                 TextButton(
                     onClick = onSkip,
                     modifier = Modifier.testTag("rest_timer_skip"),
                 ) {
-                    Text("Skip", maxLines = 1)
+                    Text(stringResource(R.string.notif_rest_action_skip), maxLines = 1)
                 }
             }
         }

@@ -1,18 +1,32 @@
 package io.appfactory.ironrack.ui.screens
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -21,13 +35,122 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import io.appfactory.ironrack.R
+import io.appfactory.ironrack.platform.AppLocaleManager
 import io.appfactory.ironrack.platform.AuthProviderType
 import io.appfactory.ironrack.platform.DeleteAccountOutcome
+
+@Composable
+fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
+    val context = LocalContext.current
+    val currentLanguage =
+        AppLocaleManager.displayNameForTag(
+            AppLocaleManager.getSelectedLocaleTag(context),
+            stringResource(R.string.language_system_default),
+        )
+    Surface(
+        onClick = onOpenLanguagePicker,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("settings_language_card"),
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Outlined.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_language_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(
+                        text = currentLanguage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.settings_language_change),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
+@Composable
+fun LanguagePickerDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val currentTag = AppLocaleManager.getSelectedLocaleTag(context)
+    val options =
+        listOf(AppLocaleManager.SYSTEM_DEFAULT_TAG to stringResource(R.string.language_system_default)) +
+            AppLocaleManager.supportedLocales.map { it.languageTag to it.nativeName }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_language_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                for ((tag, label) in options) {
+                    val selected = currentTag.equals(tag, ignoreCase = true)
+                    Row(
+                        modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    onDismiss()
+                                    context.findActivity()?.let { activity ->
+                                        AppLocaleManager.setApplicationLocale(activity, tag)
+                                    }
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
 
 @Composable
 fun LegalDocumentDialog(title: String, sections: List<Pair<String, String>>, onDismiss: () -> Unit) {
@@ -52,7 +175,7 @@ fun LegalDocumentDialog(title: String, sections: List<Pair<String, String>>, onD
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Close") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
         },
     )
 }
@@ -61,22 +184,20 @@ fun LegalDocumentDialog(title: String, sections: List<Pair<String, String>>, onD
 fun LogoutConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Log Out?") },
+        title = { Text(stringResource(R.string.dialog_logout_title)) },
         text = {
             Text(
-                text =
-                "Your workouts, exercises, and PRs saved on this device stay completely safe. " +
-                    "Cloud backup sync will pause until you sign in again.",
+                text = stringResource(R.string.dialog_logout_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
         confirmButton = {
             Button(onClick = onConfirm, modifier = Modifier.testTag("btn_confirm_logout")) {
-                Text("Log Out")
+                Text(stringResource(R.string.settings_logout))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -89,27 +210,31 @@ fun DeleteAccountTwoStepDialog(email: String, onConfirmDelete: () -> Unit, onDis
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(if (step == 1) "Delete Cloud Account?" else "Final Confirmation")
+            Text(
+                if (step == 1) {
+                    stringResource(R.string.dialog_delete_title_1)
+                } else {
+                    stringResource(R.string.dialog_delete_title_2)
+                },
+            )
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (step == 1) {
                     Text(
-                        text =
-                        "This permanently deletes your cloud account ($email) and removes all synced " +
-                            "backups from IronRack Cloud. Local logs on this device stay safe.",
+                        text = stringResource(R.string.dialog_delete_body_1, email),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 } else {
                     Text(
-                        text = "Type DELETE below to permanently erase your cloud account and synced backups.",
+                        text = stringResource(R.string.dialog_delete_body_2),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                     )
                     OutlinedTextField(
                         value = confirmPhrase,
                         onValueChange = { confirmPhrase = it },
-                        label = { Text("Type DELETE") },
+                        label = { Text(stringResource(R.string.dialog_delete_label)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().testTag("input_delete_confirm"),
                     )
@@ -123,7 +248,7 @@ fun DeleteAccountTwoStepDialog(email: String, onConfirmDelete: () -> Unit, onDis
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                     modifier = Modifier.testTag("btn_delete_step_1"),
                 ) {
-                    Text("Continue")
+                    Text(stringResource(R.string.action_continue))
                 }
             } else {
                 Button(
@@ -132,12 +257,12 @@ fun DeleteAccountTwoStepDialog(email: String, onConfirmDelete: () -> Unit, onDis
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                     modifier = Modifier.testTag("btn_delete_step_2"),
                 ) {
-                    Text("Delete Forever")
+                    Text(stringResource(R.string.dialog_delete_forever))
                 }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -151,16 +276,15 @@ fun DeleteReauthDialog(
     onDismiss: () -> Unit,
 ) {
     var password by rememberSaveable { mutableStateOf("") }
+    val accountLabel = prompt.email.ifBlank { stringResource(R.string.dialog_reauth_this_account) }
 
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        title = { Text("Verify Identity to Delete") },
+        title = { Text(stringResource(R.string.dialog_reauth_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text =
-                    "For your security, verify your recent sign-in for ${prompt.email.ifBlank { "this account" }} " +
-                        "before deleting cloud data.",
+                    text = stringResource(R.string.dialog_reauth_body, accountLabel),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -168,7 +292,7 @@ fun DeleteReauthDialog(
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Current password") },
+                        label = { Text(stringResource(R.string.dialog_reauth_password)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -180,7 +304,7 @@ fun DeleteReauthDialog(
         confirmButton = {
             if (prompt.providerType == AuthProviderType.GOOGLE) {
                 Button(enabled = !busy, onClick = onGoogleReauth, modifier = Modifier.testTag("btn_reauth_google")) {
-                    Text("Verify with Google")
+                    Text(stringResource(R.string.dialog_reauth_google))
                 }
             } else {
                 Button(
@@ -188,12 +312,12 @@ fun DeleteReauthDialog(
                     onClick = { onPasswordReauth(password) },
                     modifier = Modifier.testTag("btn_reauth_password"),
                 ) {
-                    Text("Verify & Delete")
+                    Text(stringResource(R.string.dialog_reauth_verify_delete))
                 }
             }
         },
         dismissButton = {
-            TextButton(enabled = !busy, onClick = onDismiss) { Text("Cancel") }
+            TextButton(enabled = !busy, onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -202,20 +326,20 @@ fun DeleteReauthDialog(
 fun ClearCacheConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Clear Export Cache?") },
+        title = { Text(stringResource(R.string.dialog_clear_cache_title)) },
         text = {
             Text(
-                text = "Removes temporary exported PDF, JSON, and CSV files. Saved workouts are never affected.",
+                text = stringResource(R.string.dialog_clear_cache_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
         confirmButton = {
             Button(onClick = onConfirm, modifier = Modifier.testTag("btn_confirm_clear_cache")) {
-                Text("Clear Cache")
+                Text(stringResource(R.string.settings_clear_cache))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -244,16 +368,16 @@ fun ImportBackupDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Import Workout Backup") },
+        title = { Text(stringResource(R.string.dialog_import_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = onPickFile, modifier = Modifier.fillMaxWidth()) {
-                    Text("Choose Backup File")
+                    Text(stringResource(R.string.dialog_import_pick_file))
                 }
                 OutlinedTextField(
                     value = rawText,
                     onValueChange = { rawText = it },
-                    label = { Text("Or paste JSON / encrypted backup") },
+                    label = { Text(stringResource(R.string.dialog_import_paste_label)) },
                     maxLines = 4,
                     modifier = Modifier.fillMaxWidth().testTag("input_import_backup"),
                 )
@@ -261,7 +385,7 @@ fun ImportBackupDialog(
                     OutlinedTextField(
                         value = passphrase,
                         onValueChange = { passphrase = it },
-                        label = { Text("Passphrase (if encrypted)") },
+                        label = { Text(stringResource(R.string.dialog_import_passphrase_label)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         modifier = Modifier.fillMaxWidth(),
@@ -281,11 +405,11 @@ fun ImportBackupDialog(
                     onDismiss()
                 },
             ) {
-                Text("Import")
+                Text(stringResource(R.string.dialog_import_btn))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }

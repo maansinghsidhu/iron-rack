@@ -5,17 +5,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.ironrack.AppContainer
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.data.repository.exportCsvHistory
 import io.appfactory.ironrack.data.repository.exportEncryptedBackup
 import io.appfactory.ironrack.data.repository.exportJsonBackup
 import io.appfactory.ironrack.data.repository.importEncryptedBackup
 import io.appfactory.ironrack.data.repository.importJsonBackup
 import io.appfactory.ironrack.domain.catalog.StarterPrograms
+import io.appfactory.ironrack.domain.catalog.localizedBuiltInExerciseNameRes
 import io.appfactory.ironrack.domain.model.Exercise
 import io.appfactory.ironrack.domain.model.MesocyclePlan
 import io.appfactory.ironrack.domain.model.RoutineTemplate
 import io.appfactory.ironrack.domain.model.WeightUnit
 import io.appfactory.ironrack.domain.model.WorkoutSession
+import io.appfactory.ironrack.platform.AppLocaleManager
 import io.appfactory.ironrack.platform.AppTier
 import io.appfactory.ironrack.platform.IronRackGlanceWidget
 import io.appfactory.ironrack.platform.TrainingBlockPdfExporter
@@ -33,6 +36,7 @@ class IronRackViewModel(private val appContext: Context, private val container: 
     val uiState: StateFlow<IronRackUiState> = _uiState.asStateFlow()
     private val isSavingWorkout = AtomicBoolean(false)
     private val authSyncHandler = IronRackAuthSyncHandler(appContext, container, _uiState, viewModelScope)
+    private val locContext: Context get() = AppLocaleManager.wrapContext(appContext)
 
     init {
         observeCoreFlows()
@@ -114,7 +118,7 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                     container.repository.loadSampleTrainingData()
                     container.preferencesRepository.dismissOnboarding()
                     IronRackGlanceWidget.refreshAll(appContext)
-                    _uiState.postStatus("Loaded 3 sample PPL sessions & 6-week mesocycle.")
+                    _uiState.postStatus(locContext.getString(R.string.status_loaded_samples))
                 }
             is IronRackAction.StartEmptyWorkout ->
                 _uiState.update {
@@ -138,7 +142,7 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                 launchIo {
                     container.repository.deleteSession(action.sessionId)
                     IronRackGlanceWidget.refreshAll(appContext)
-                    _uiState.postStatus("Workout session deleted.")
+                    _uiState.postStatus(locContext.getString(R.string.status_session_deleted))
                 }
             else -> return false
         }
@@ -147,12 +151,7 @@ class IronRackViewModel(private val appContext: Context, private val container: 
 
     private fun handleActiveDraftAction(action: IronRackAction): Boolean {
         when (action) {
-            is IronRackAction.AddExerciseToWorkout ->
-                _uiState.update { s ->
-                    val next = s.activeWorkout?.let { WorkoutDraftReducer.addExercise(it, action.exercise) }
-                    val msg = if (next != null) "Added ${action.exercise.name} to workout." else s.statusMessage
-                    s.copy(activeWorkout = next, statusMessage = msg)
-                }
+            is IronRackAction.AddExerciseToWorkout -> addExerciseToWorkout(locContext, _uiState, action.exercise)
             is IronRackAction.AddSetToExercise ->
                 _uiState.update { s ->
                     val next =
@@ -170,14 +169,7 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                     s.copy(activeWorkout = next)
                 }
             is IronRackAction.ToggleSetCompleted ->
-                _uiState.value.activeWorkout?.let { draft ->
-                    val (updated, completedName) = WorkoutDraftReducer.toggleSetCompleted(draft, action.setId)
-                    _uiState.update { it.copy(activeWorkout = updated) }
-                    if (completedName != null) {
-                        val restSec = _uiState.value.preferences.defaultRestSeconds
-                        container.restTimerController.start(restSec, "Rest · $completedName")
-                    }
-                }
+                toggleDraftSetCompleted(locContext, container, _uiState, action.setId)
             is IronRackAction.RemoveSet ->
                 _uiState.update { s ->
                     val filtered = s.activeWorkout?.sets?.filterNot { it.id == action.setId }
@@ -233,7 +225,9 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                             cues = action.cues.trim(),
                         ),
                     )
-                    _uiState.postStatus("Added custom exercise: ${action.name.trim()}")
+                    _uiState.postStatus(
+                        locContext.getString(R.string.status_added_custom_exercise, action.name.trim()),
+                    )
                 }
             is IronRackAction.AddCustomRoutine ->
                 launchIo {
@@ -242,7 +236,9 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                             id = "routine_${UUID.randomUUID()}",
                             name = action.name.trim(),
                             programGroup = "Custom",
-                            description = action.description.trim().ifBlank { "Custom user routine" },
+                            description = action.description.trim().ifBlank {
+                                locContext.getString(R.string.routine_custom_default_desc)
+                            },
                             exerciseIds = action.exerciseIds,
                             defaultSets = action.defaultSets.coerceIn(1, 10),
                             defaultReps = action.defaultReps.coerceIn(1, 30),
@@ -250,7 +246,9 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                             isBuiltIn = false,
                         ),
                     )
-                    _uiState.postStatus("Saved custom routine: ${action.name.trim()}")
+                    _uiState.postStatus(
+                        locContext.getString(R.string.status_saved_custom_routine, action.name.trim()),
+                    )
                 }
             else -> return false
         }
@@ -267,7 +265,9 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                     val plan =
                         MesocyclePlan(
                             id = _uiState.value.activeMesocycle?.id ?: "meso_default",
-                            name = action.name.trim().ifBlank { "Custom Strength Block" },
+                            name = action.name.trim().ifBlank {
+                                locContext.getString(R.string.mesocycle_custom_default_name)
+                            },
                             focusGoal = "Progressive +${action.incrementKg} kg overload with Week $weeks deload",
                             weeksCount = weeks,
                             currentWeek = action.currentWeek.coerceIn(1, weeks),
@@ -276,14 +276,16 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                             startedAtEpochMs = System.currentTimeMillis(),
                         )
                     container.repository.saveMesocycle(plan)
-                    _uiState.postStatus("Updated Mesocycle: ${plan.name}")
+                    _uiState.postStatus(locContext.getString(R.string.status_updated_mesocycle, plan.name))
                 }
             IronRackAction.AdvanceMesocycleWeek ->
                 _uiState.value.activeMesocycle?.let { meso ->
                     val nextWeek = if (meso.currentWeek >= meso.weeksCount) 1 else meso.currentWeek + 1
                     launchIo {
                         container.repository.saveMesocycle(meso.copy(currentWeek = nextWeek))
-                        _uiState.postStatus("Advanced mesocycle to Week $nextWeek/${meso.weeksCount}")
+                        _uiState.postStatus(
+                            locContext.getString(R.string.status_advanced_mesocycle, nextWeek, meso.weeksCount),
+                        )
                     }
                 }
             IronRackAction.RunAiMesocycleCoach -> runAiCoach()
@@ -292,13 +294,17 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                     val s = _uiState.value
                     val res =
                         TrainingBlockPdfExporter.exportReport(
-                            appContext,
+                            locContext,
                             s.sessions,
                             s.activeMesocycle,
                             s.symmetryReport,
                             s.preferences.weightUnit,
                         )
-                    val msg = res.fold({ "PDF Report saved: ${it.name}" }, { "PDF export failed: ${it.message}" })
+                    val msg =
+                        res.fold(
+                            { locContext.getString(R.string.status_pdf_saved, it.name) },
+                            { locContext.getString(R.string.status_pdf_failed, it.message.orEmpty()) },
+                        )
                     _uiState.postStatus(msg)
                 }
             else -> return false
@@ -320,9 +326,9 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                 launchIo {
                     container.entitlementRepository.refreshEntitlements()
                     val label = if (container.entitlementRepository.tier.value == AppTier.PRO) {
-                        "IronRack Pro entitlement restored."
+                        locContext.getString(R.string.status_pro_restored)
                     } else {
-                        "Checked purchases: Free Core plan active."
+                        locContext.getString(R.string.status_free_plan_active)
                     }
                     _uiState.postStatus(label)
                 }
@@ -344,7 +350,7 @@ class IronRackViewModel(private val appContext: Context, private val container: 
         val draft = _uiState.value.activeWorkout ?: return
         val completedSets = draft.sets.filter { it.completed }
         if (completedSets.isEmpty()) {
-            _uiState.postStatus("Check off at least 1 completed set before finishing.")
+            _uiState.postStatus(locContext.getString(R.string.status_need_completed_set))
         } else if (isSavingWorkout.compareAndSet(false, true)) {
             launchIo {
                 try {
@@ -367,7 +373,12 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                     _uiState.update {
                         it.copy(
                             activeWorkout = null,
-                            statusMessage = "Workout saved! ${saved.workingSetCount} sets · ${saved.prCount} PRs",
+                            statusMessage =
+                            locContext.getString(
+                                R.string.status_workout_saved,
+                                saved.workingSetCount,
+                                saved.prCount,
+                            ),
                         )
                     }
                 } finally {
@@ -394,7 +405,11 @@ class IronRackViewModel(private val appContext: Context, private val container: 
                     _uiState.update {
                         it.copy(
                             aiCoachRecommendation = rec,
-                            statusMessage = "AI Coach updated (${rec.sourceLabel})",
+                            statusMessage =
+                            locContext.getString(
+                                R.string.status_ai_coach_updated,
+                                localizedCoachSource(locContext, rec.sourceLabel),
+                            ),
                         )
                     }
                 }
@@ -416,11 +431,12 @@ private fun ViewModel.handleBackupAction(
     container: AppContainer,
     uiState: MutableStateFlow<IronRackUiState>,
 ): Boolean {
+    val loc = AppLocaleManager.wrapContext(container.appContextForWidget())
     when (action) {
         IronRackAction.ExportJsonBackup ->
             launchIo {
                 val json = container.repository.exportJsonBackup()
-                val msg = "JSON exported (${json.length} chars)"
+                val msg = loc.getString(R.string.status_json_exported, json.length)
                 uiState.update {
                     it.copy(lastExportPreview = json, lastExportKind = ExportKind.JSON, statusMessage = msg)
                 }
@@ -429,13 +445,17 @@ private fun ViewModel.handleBackupAction(
             launchIo {
                 val res = container.repository.importJsonBackup(action.rawJson)
                 if (res.isSuccess) IronRackGlanceWidget.refreshAll(container.appContextForWidget())
-                val msg = res.fold({ "Imported $it sessions." }, { "JSON import failed: ${it.message}" })
+                val msg =
+                    res.fold(
+                        { loc.getString(R.string.status_imported_sessions, it) },
+                        { loc.getString(R.string.status_json_import_failed, it.message.orEmpty()) },
+                    )
                 uiState.postStatus(msg)
             }
         IronRackAction.ExportCsvHistory ->
             launchIo {
                 val csv = container.repository.exportCsvHistory()
-                val msg = "CSV exported (${csv.lines().size - 1} rows)"
+                val msg = loc.getString(R.string.status_csv_exported, csv.lines().size - 1)
                 uiState.update {
                     it.copy(lastExportPreview = csv, lastExportKind = ExportKind.CSV, statusMessage = msg)
                 }
@@ -448,23 +468,75 @@ private fun ViewModel.handleBackupAction(
                             it.copy(
                                 lastExportPreview = blob,
                                 lastExportKind = ExportKind.ENCRYPTED,
-                                statusMessage = "AES-256-GCM backup ready.",
+                                statusMessage = loc.getString(R.string.status_aes_ready),
                             )
                         }
                     },
-                    onFailure = { uiState.postStatus("Encryption failed: ${it.message}") },
+                    onFailure = {
+                        uiState.postStatus(loc.getString(R.string.status_encryption_failed, it.message.orEmpty()))
+                    },
                 )
             }
         is IronRackAction.ImportEncryptedBackup ->
             launchIo {
                 val res = container.repository.importEncryptedBackup(action.blob, action.passphrase)
                 if (res.isSuccess) IronRackGlanceWidget.refreshAll(container.appContextForWidget())
-                val msg = res.fold({ "Decrypted & restored $it sessions." }, { "Decrypt failed: ${it.message}" })
+                val msg =
+                    res.fold(
+                        { loc.getString(R.string.status_decrypted_sessions, it) },
+                        { loc.getString(R.string.status_decrypt_failed, it.message.orEmpty()) },
+                    )
                 uiState.postStatus(msg)
             }
         else -> return false
     }
     return true
+}
+
+private fun addExerciseToWorkout(locContext: Context, uiState: MutableStateFlow<IronRackUiState>, exercise: Exercise) {
+    uiState.update { s ->
+        val next = s.activeWorkout?.let { WorkoutDraftReducer.addExercise(it, exercise) }
+        val exName =
+            localizedBuiltInExerciseNameRes(exercise.id)?.let { locContext.getString(it) }
+                ?: exercise.name
+        val msg =
+            if (next != null) {
+                locContext.getString(R.string.status_added_exercise, exName)
+            } else {
+                s.statusMessage
+            }
+        s.copy(activeWorkout = next, statusMessage = msg)
+    }
+}
+
+private fun toggleDraftSetCompleted(
+    locContext: Context,
+    container: AppContainer,
+    uiState: MutableStateFlow<IronRackUiState>,
+    setId: String,
+) {
+    val draft = uiState.value.activeWorkout ?: return
+    val (updated, completedName) = WorkoutDraftReducer.toggleSetCompleted(draft, setId)
+    uiState.update { it.copy(activeWorkout = updated) }
+    if (completedName == null) return
+    val set = draft.sets.firstOrNull { it.id == setId }
+    val resolvedName =
+        set?.let { s ->
+            localizedBuiltInExerciseNameRes(s.exerciseId)?.let { locContext.getString(it) }
+        } ?: completedName
+    val restSec = uiState.value.preferences.defaultRestSeconds
+    container.restTimerController.start(
+        restSec,
+        locContext.getString(R.string.rest_timer_exercise_label, resolvedName),
+    )
+}
+
+private fun localizedCoachSource(context: Context, sourceLabel: String): String = when (sourceLabel) {
+    "Offline Strength Heuristic Engine" -> context.getString(R.string.coach_source_heuristic)
+    "Offline Heuristic Coach (FOSS)" -> context.getString(R.string.coach_source_foss)
+    "Gemini AI Preview (Local Heuristic Fallback)" -> context.getString(R.string.coach_source_gemini_fallback)
+    "Gemini 2.5 Flash (Firebase AI Logic)" -> context.getString(R.string.coach_source_gemini_live)
+    else -> sourceLabel
 }
 
 private fun ViewModel.launchIo(block: suspend () -> Unit) {

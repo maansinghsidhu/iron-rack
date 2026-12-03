@@ -1,0 +1,6 @@
+Erste Version v1.0.0 von IronRack!
+• Offline-Trainingslogbuch & Tracker für progressive Überlastung
+• Interaktiver visueller Langhantel-Scheibenrechner (kg/lb)
+• 120+ Offline-Übungen sowie PPL- & Ober-/Unterkörper-Vorlagen
+• Glance-Widget, Schnelleinstellungen-Kachel & Live-Benachrichtigungs-Timer
+• Keine Werbung, keine Abos, 100 % Offline-Datenschutzgarantie

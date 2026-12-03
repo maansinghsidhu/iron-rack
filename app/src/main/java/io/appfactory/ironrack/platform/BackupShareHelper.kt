@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.content.FileProvider
 import io.appfactory.ironrack.BuildConfig
+import io.appfactory.ironrack.R
 import java.io.File
 
 /**
@@ -51,16 +52,16 @@ object BackupShareHelper {
     }
 
     fun shareApp(context: Context): Result<Unit> = runCatching {
-        val shareBody =
-            "Track workouts, PRs, and barbell plates 100% offline with IronRack — zero subscriptions.\n" +
-                "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
+        val loc = AppLocaleManager.wrapContext(context)
+        val url = "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
+        val shareBody = loc.getString(R.string.share_app_body, url)
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "IronRack — Offline Gym Log")
+            putExtra(Intent.EXTRA_SUBJECT, loc.getString(R.string.share_app_subject))
             putExtra(Intent.EXTRA_TEXT, shareBody)
         }
         context.startActivity(
-            Intent.createChooser(intent, "Share IronRack").apply {
+            Intent.createChooser(intent, loc.getString(R.string.share_app_chooser)).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             },
         )

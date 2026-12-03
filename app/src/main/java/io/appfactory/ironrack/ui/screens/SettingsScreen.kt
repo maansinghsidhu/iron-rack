@@ -52,11 +52,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ironrack.BuildConfig
+import io.appfactory.ironrack.R
 import io.appfactory.ironrack.data.preferences.AppThemeMode
 import io.appfactory.ironrack.domain.model.OneRepMaxFormula
 import io.appfactory.ironrack.domain.model.WeightUnit
@@ -91,7 +93,7 @@ fun SettingsScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, m
         if (uri != null) {
             BackupShareHelper.readTextFromUri(context, uri).fold(
                 onSuccess = { raw -> pickedImportText = raw },
-                onFailure = { feedbackNotice = "Could not read selected backup file." },
+                onFailure = { feedbackNotice = context.getString(R.string.settings_backup_read_error) },
             )
         }
     }
@@ -139,7 +141,7 @@ private fun SettingsLazyList(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Text("SETTINGS & VAULT", style = MaterialTheme.typography.headlineMedium) }
+        item { Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium) }
         item {
             AccountAndSyncSection(
                 accountState = state.accountState,
@@ -160,6 +162,7 @@ private fun SettingsLazyList(
         }
         item { TrainingPreferencesCard(state = state, onAction = onAction) }
         item { AppearanceSettingsCard(state = state, onAction = onAction) }
+        item { LanguageSectionCard(onOpenLanguagePicker = { onOpenDialog("language") }) }
         item {
             DataAndPrivacyCard(
                 state = state,
@@ -244,22 +247,23 @@ private fun SettingsActiveDialogs(
             )
         "privacy" ->
             LegalDocumentDialog(
-                title = "Privacy Policy",
-                sections = IronRackLegalCopy.privacyPolicySections,
+                title = stringResource(R.string.privacy_policy_title),
+                sections = IronRackLegalCopy.privacyPolicySections(LocalContext.current),
                 onDismiss = onDismiss,
             )
         "terms" ->
             LegalDocumentDialog(
-                title = "Terms of Service",
-                sections = IronRackLegalCopy.termsOfServiceSections,
+                title = stringResource(R.string.terms_of_service_title),
+                sections = IronRackLegalCopy.termsOfServiceSections(LocalContext.current),
                 onDismiss = onDismiss,
             )
         "licenses" ->
             LegalDocumentDialog(
-                title = "Open-Source Licenses",
-                sections = IronRackLegalCopy.openSourceLicenses,
+                title = stringResource(R.string.open_licenses_title),
+                sections = IronRackLegalCopy.openSourceLicenses(LocalContext.current),
                 onDismiss = onDismiss,
             )
+        "language" -> LanguagePickerDialog(onDismiss = onDismiss)
     }
 
     state.deleteReauthPrompt?.let { prompt ->
@@ -285,14 +289,14 @@ private fun AccountAndSyncSection(
     onQuickExport: () -> Unit,
 ) {
     if (DistributionInfo.IS_FOSS) {
-        SettingsCard(title = "100% OFFLINE & LOCAL PRIVACY") {
+        SettingsCard(title = stringResource(R.string.settings_foss_header)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Icon(Icons.Default.Shield, contentDescription = null, tint = PlateEmerald)
                 Text(
-                    text = "FOSS Edition: Zero network permissions, zero telemetry, zero cloud lock-in.",
+                    text = stringResource(R.string.settings_foss_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
@@ -302,17 +306,19 @@ private fun AccountAndSyncSection(
                 onClick = onQuickExport,
                 modifier = Modifier.fillMaxWidth().height(48.dp).testTag("btn_foss_local_backup"),
             ) {
-                Text("Create Local JSON Backup", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.settings_foss_backup_btn),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     } else {
-        SettingsCard(title = "ACCOUNT & CLOUD SYNC") {
+        SettingsCard(title = stringResource(R.string.settings_account_header)) {
             when (accountState) {
                 AccountState.SignedOut -> {
                     Text(
-                        text =
-                        "Optional free cloud backup keeps your logs, custom lifts, and mesocycles " +
-                            "synced across devices. Everything also works 100% offline.",
+                        text = stringResource(R.string.settings_account_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -320,7 +326,11 @@ private fun AccountAndSyncSection(
                         onClick = onOpenAuth,
                         modifier = Modifier.fillMaxWidth().height(48.dp).testTag("btn_open_auth"),
                     ) {
-                        Text("Sign In / Create Account", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            stringResource(R.string.settings_account_signin_btn),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
                 is AccountState.SignedIn -> {
@@ -351,7 +361,7 @@ private fun SignedInAccountBody(
     syncState.lastSyncedAtEpochMs?.let { ts ->
         val formatted = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(ts))
         Text(
-            text = "Last synced: $formatted",
+            text = stringResource(R.string.settings_last_synced, formatted),
             style = TabularSmallStyle,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -432,24 +442,24 @@ private fun SignedInAccountActions(
             onClick = onSyncNow,
             enabled = !isSyncing,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_sync_now"),
-        ) { Text("Sync Now", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        ) { Text(stringResource(R.string.settings_sync_now), maxLines = 1, overflow = TextOverflow.Ellipsis) }
         OutlinedButton(
             onClick = onRestoreCloud,
             enabled = !isSyncing,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_restore_cloud"),
-        ) { Text("Restore", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        ) { Text(stringResource(R.string.settings_restore), maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
             onClick = onRequestLogout,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_logout"),
-        ) { Text("Log Out", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        ) { Text(stringResource(R.string.settings_logout), maxLines = 1, overflow = TextOverflow.Ellipsis) }
         TextButton(
             onClick = onRequestDelete,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_delete_account"),
         ) {
             Text(
-                text = "Delete Account",
+                text = stringResource(R.string.settings_delete_account),
                 color = MaterialTheme.colorScheme.error,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -458,18 +468,19 @@ private fun SignedInAccountActions(
     }
 }
 
+@Composable
 private fun syncBadgeLabel(state: CloudSyncState): String = when (state.status) {
-    CloudSyncStatus.IDLE -> "Ready to sync"
-    CloudSyncStatus.SYNCING -> "Syncing..."
-    CloudSyncStatus.SYNCED -> "Synced"
-    CloudSyncStatus.PREVIEW_LOCAL -> "Preview Synced"
-    CloudSyncStatus.ERROR -> "Sync paused"
-    CloudSyncStatus.OFFLINE_ONLY -> "Offline only"
+    CloudSyncStatus.IDLE -> stringResource(R.string.sync_status_idle)
+    CloudSyncStatus.SYNCING -> stringResource(R.string.sync_status_syncing)
+    CloudSyncStatus.SYNCED -> stringResource(R.string.sync_status_synced)
+    CloudSyncStatus.PREVIEW_LOCAL -> stringResource(R.string.sync_status_preview)
+    CloudSyncStatus.ERROR -> stringResource(R.string.sync_status_error)
+    CloudSyncStatus.OFFLINE_ONLY -> stringResource(R.string.sync_status_offline)
 }
 
 @Composable
 private fun SubscriptionSummaryCard(isPro: Boolean, onOpenPlan: () -> Unit) {
-    SettingsCard(title = "SUBSCRIPTION & PLAN") {
+    SettingsCard(title = stringResource(R.string.settings_sub_header)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -477,16 +488,21 @@ private fun SubscriptionSummaryCard(isPro: Boolean, onOpenPlan: () -> Unit) {
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = if (isPro) "IronRack Pro" else "Free Core",
+                    text =
+                    if (isPro) {
+                        stringResource(R.string.sub_plan_pro_title)
+                    } else {
+                        stringResource(R.string.settings_sub_free_title)
+                    },
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = if (isPro) {
-                        "Mesocycle planner, symmetry heatmap, AI coach & PDF reports active."
+                        stringResource(R.string.settings_sub_pro_desc)
                     } else {
-                        "Compare Free Core vs Pro periodization, AI coach & encrypted backups."
+                        stringResource(R.string.settings_sub_free_desc)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -496,7 +512,7 @@ private fun SubscriptionSummaryCard(isPro: Boolean, onOpenPlan: () -> Unit) {
             }
             Spacer(Modifier.width(8.dp))
             Text(
-                text = if (isPro) "PRO" else "FREE",
+                text = if (isPro) stringResource(R.string.badge_pro) else stringResource(R.string.badge_free),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (isPro) CastIronGraphite else MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier =
@@ -513,7 +529,12 @@ private fun SubscriptionSummaryCard(isPro: Boolean, onOpenPlan: () -> Unit) {
             modifier = Modifier.fillMaxWidth().height(48.dp).testTag("btn_open_subscription"),
         ) {
             Text(
-                text = if (isPro) "Manage Plan & Features" else "Compare Plans & Upgrade",
+                text =
+                if (isPro) {
+                    stringResource(R.string.settings_sub_manage)
+                } else {
+                    stringResource(R.string.settings_sub_compare)
+                },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -524,34 +545,52 @@ private fun SubscriptionSummaryCard(isPro: Boolean, onOpenPlan: () -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
-    SettingsCard(title = "TRAINING PREFERENCES") {
+    SettingsCard(title = stringResource(R.string.settings_training_header)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             WeightUnit.entries.forEach { u ->
                 FilterChip(
                     selected = state.preferences.weightUnit == u,
                     onClick = { onAction(IronRackAction.SetWeightUnit(u)) },
-                    label = { Text(u.shortLabel.uppercase(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(
+                            stringResource(u.shortLabelRes).uppercase(),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
                     modifier = Modifier.weight(1f),
                 )
             }
         }
-        Text("Default Rest Timer", style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.settings_default_rest), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(60, 90, 120, 180).forEach { sec ->
                 FilterChip(
                     selected = state.preferences.defaultRestSeconds == sec,
                     onClick = { onAction(IronRackAction.SetDefaultRestSeconds(sec)) },
-                    label = { Text("${sec}s", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(
+                            stringResource(R.string.workout_quick_rest_sec, sec),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
                 )
             }
         }
-        Text("1RM Estimation Formula", style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.settings_one_rm_formula), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             OneRepMaxFormula.entries.forEach { formula ->
                 FilterChip(
                     selected = state.preferences.oneRmFormula == formula,
                     onClick = { onAction(IronRackAction.SetOneRmFormula(formula)) },
-                    label = { Text(formula.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(
+                            stringResource(formula.displayNameRes),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
                 )
             }
         }
@@ -561,7 +600,7 @@ private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackA
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Tactile Haptic Feedback",
+                text = stringResource(R.string.settings_haptics),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
@@ -575,13 +614,15 @@ private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackA
 
 @Composable
 private fun AppearanceSettingsCard(state: IronRackUiState, onAction: (IronRackAction) -> Unit) {
-    SettingsCard(title = "APPEARANCE") {
+    SettingsCard(title = stringResource(R.string.settings_appearance_header)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             AppThemeMode.entries.forEach { mode ->
                 FilterChip(
                     selected = state.preferences.themeMode == mode,
                     onClick = { onAction(IronRackAction.SetThemeMode(mode)) },
-                    label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(stringResource(mode.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    },
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -592,7 +633,7 @@ private fun AppearanceSettingsCard(state: IronRackUiState, onAction: (IronRackAc
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Material You Dynamic Color",
+                text = stringResource(R.string.settings_dynamic_color),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
@@ -615,7 +656,7 @@ private fun DataAndPrivacyCard(
 ) {
     var backupPassphrase by rememberSaveable { mutableStateOf("") }
 
-    SettingsCard(title = "DATA, BACKUP & PRIVACY") {
+    SettingsCard(title = stringResource(R.string.settings_data_header)) {
         DataExportActionButtons(onAction = onAction, onOpenImport = onOpenImport, onClearCache = onClearCache)
         if (state.isPro) {
             EncryptedBackupSection(
@@ -630,10 +671,14 @@ private fun DataAndPrivacyCard(
         )
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(onClick = onOpenPrivacy, modifier = Modifier.weight(1f).testTag("btn_privacy_policy")) {
-                Text("Privacy Policy", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.privacy_policy_title), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             TextButton(onClick = onOpenTerms, modifier = Modifier.weight(1f).testTag("btn_terms_of_service")) {
-                Text("Terms of Service", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.terms_of_service_title),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -649,35 +694,35 @@ private fun DataExportActionButtons(
         FilledTonalButton(
             onClick = { onAction(IronRackAction.ExportJsonBackup) },
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_export_json"),
-        ) { Text("Export JSON", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        ) { Text(stringResource(R.string.settings_export_json), maxLines = 1, overflow = TextOverflow.Ellipsis) }
         OutlinedButton(
             onClick = { onAction(IronRackAction.ExportCsvHistory) },
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_export_csv"),
-        ) { Text("Export CSV", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        ) { Text(stringResource(R.string.settings_export_csv), maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
             onClick = onOpenImport,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_import_backup"),
-        ) { Text("Import Backup", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        ) { Text(stringResource(R.string.settings_import_backup), maxLines = 1, overflow = TextOverflow.Ellipsis) }
         OutlinedButton(
             onClick = onClearCache,
             modifier = Modifier.weight(1f).height(48.dp).testTag("btn_clear_cache"),
-        ) { Text("Clear Cache", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        ) { Text(stringResource(R.string.settings_clear_cache), maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }
 }
 
 @Composable
 private fun EncryptedBackupSection(passphrase: String, onPassphraseChange: (String) -> Unit, onEncrypt: () -> Unit) {
     Text(
-        text = "AES-256-GCM Encrypted Backup (PRO)",
+        text = stringResource(R.string.settings_encrypted_header),
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.tertiary,
     )
     OutlinedTextField(
         value = passphrase,
         onValueChange = onPassphraseChange,
-        label = { Text("Passphrase (min 6 chars)") },
+        label = { Text(stringResource(R.string.settings_passphrase_label)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth().testTag("input_backup_passphrase"),
     )
@@ -685,7 +730,7 @@ private fun EncryptedBackupSection(passphrase: String, onPassphraseChange: (Stri
         enabled = passphrase.length >= 6,
         onClick = onEncrypt,
         modifier = Modifier.fillMaxWidth().height(48.dp).testTag("btn_export_encrypted"),
-    ) { Text("Encrypt Backup (AES-256-GCM)", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+    ) { Text(stringResource(R.string.settings_encrypt_btn), maxLines = 1, overflow = TextOverflow.Ellipsis) }
 }
 
 @Composable
@@ -706,7 +751,7 @@ private fun ExportPreviewSection(previewText: String?, onShare: () -> Unit) {
         ) {
             Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Share Export File", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.settings_share_export_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -718,9 +763,9 @@ private fun AboutAndGrowthCard(
     onNotice: (String?) -> Unit,
     onOpenLicenses: () -> Unit,
 ) {
-    SettingsCard(title = "ABOUT & SUPPORT") {
+    SettingsCard(title = stringResource(R.string.settings_about_header)) {
         Text(
-            text = "IronRack v${BuildConfig.VERSION_NAME} · ${DistributionInfo.CHANNEL}",
+            text = stringResource(R.string.settings_version_line, BuildConfig.VERSION_NAME, DistributionInfo.CHANNEL),
             style = TabularSmallStyle,
             color = accentPrimaryTextColor(),
         )
@@ -731,32 +776,32 @@ private fun AboutAndGrowthCard(
                         context,
                         "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}",
                     )
-                    if (res.isFailure) onNotice("No app store client found on this device.")
+                    if (res.isFailure) onNotice(context.getString(R.string.settings_no_store_client))
                 },
                 modifier = Modifier.weight(1f).height(48.dp),
-            ) { Text("Rate App", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(stringResource(R.string.settings_rate_app), maxLines = 1, overflow = TextOverflow.Ellipsis) }
             OutlinedButton(
                 onClick = {
                     if (BackupShareHelper.shareApp(context).isFailure) {
-                        onNotice("No share sheet available on this device.")
+                        onNotice(context.getString(R.string.settings_no_share_sheet))
                     }
                 },
                 modifier = Modifier.weight(1f).height(48.dp),
-            ) { Text("Share App", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(stringResource(R.string.settings_share_app), maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(
                 onClick = {
                     if (BackupShareHelper.sendFeedbackEmail(context).isFailure) {
-                        onNotice("No email app configured. Reach us via GitHub Issues.")
+                        onNotice(context.getString(R.string.settings_no_email_app))
                     }
                 },
                 modifier = Modifier.weight(1f),
-            ) { Text("Send Feedback", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(stringResource(R.string.settings_send_feedback), maxLines = 1, overflow = TextOverflow.Ellipsis) }
             TextButton(
                 onClick = onOpenLicenses,
                 modifier = Modifier.weight(1f).testTag("btn_open_licenses"),
-            ) { Text("Open Licenses", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(stringResource(R.string.settings_open_licenses), maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
         if (!notice.isNullOrBlank()) {
             Text(
@@ -784,7 +829,7 @@ private fun DeveloperPreviewSection(expanded: Boolean, onToggleExpanded: () -> U
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Developer / Tier Preview",
+            text = stringResource(R.string.settings_dev_preview),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -793,7 +838,12 @@ private fun DeveloperPreviewSection(expanded: Boolean, onToggleExpanded: () -> U
         )
         Icon(
             imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-            contentDescription = if (expanded) "Collapse" else "Expand",
+            contentDescription =
+            if (expanded) {
+                stringResource(R.string.action_collapse)
+            } else {
+                stringResource(R.string.action_expand)
+            },
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -814,20 +864,20 @@ private fun DeveloperPreviewChipsRow(isPro: Boolean, onAction: (IronRackAction) 
             FilledTonalButton(
                 onClick = { onAction(IronRackAction.SetTier(AppTier.FREE)) },
                 modifier = Modifier.weight(1f).height(48.dp).semantics { selected = true }.testTag("tier_switch_free"),
-            ) { Text("Free Core", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(stringResource(R.string.settings_sub_free_title), maxLines = 1, overflow = TextOverflow.Ellipsis) }
             OutlinedButton(
                 onClick = { onAction(IronRackAction.SetTier(AppTier.PRO)) },
                 modifier = Modifier.weight(1f).height(48.dp).semantics { selected = false }.testTag("tier_switch_pro"),
-            ) { Text("Pro Tier", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(stringResource(R.string.settings_tier_pro), maxLines = 1, overflow = TextOverflow.Ellipsis) }
         } else {
             OutlinedButton(
                 onClick = { onAction(IronRackAction.SetTier(AppTier.FREE)) },
                 modifier = Modifier.weight(1f).height(48.dp).semantics { selected = false }.testTag("tier_switch_free"),
-            ) { Text("Free Core", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(stringResource(R.string.settings_sub_free_title), maxLines = 1, overflow = TextOverflow.Ellipsis) }
             FilledTonalButton(
                 onClick = { onAction(IronRackAction.SetTier(AppTier.PRO)) },
                 modifier = Modifier.weight(1f).height(48.dp).semantics { selected = true }.testTag("tier_switch_pro"),
-            ) { Text("Pro Tier", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(stringResource(R.string.settings_tier_pro), maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
     }
 }

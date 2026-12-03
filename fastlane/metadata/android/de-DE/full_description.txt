@@ -1,0 +1,24 @@
+IronRack ist das ultimative Offline-Gym-Trainingslogbuch, der Tracker für progressive Überlastung und der visuelle Langhantel-Scheibenrechner für Kraftsportler, Powerlifter und Bodybuilder, die kompromisslosen Datenschutz und keine Abo-Paywalls erwarten.
+
+Ob du eine zuverlässige Alternative zu Strong oder Hevy ohne Kontopflicht suchst: IronRack bietet 100 % Offline-Performance ohne Tracking, ohne Telemetrie und ohne Registrierungszwang.
+
+🔑 KERNFUNKTIONEN (KOSTENLOS & 100 % OFFLINE)
+• Unbegrenztes Trainingslogging: Erfasse Sätze, Wiederholungen, Gewicht, RPE und RIR inklusive Supersatz-Unterstützung.
+• Visueller Langhantel-Scheibenrechner: Nie wieder Kopfrechnen zwischen den Sätzen! Interaktive Hülsen-Visualisierung für kg- und lb-Scheiben, eigene Stangengewichte und Verschlüsse.
+• Integrierte Übungsbibliothek & Starterpläne: Über 120 vorinstallierte Offline-Übungen nach Muskelgruppen sowie bewährte Trainingspläne (Push/Pull/Beine, Ober-/Unterkörper, 5×5 Kraft).
+• Automatische PRs & 1RM-Berechnung: Erkennung persönlicher Rekorde in Echtzeit und geschätztes 1-Rep-Max nach Epley, Brzycki und Lombardi.
+• Pausentimer & Benachrichtigungen: Integrierter Timer mit Schnelleinstellungen-Kachel und Live-Benachrichtigungscountdown (+30s / Überspringen).
+• Datenhoheit: Vollständiger Offline-Export und -Import als JSON und CSV.
+
+💎 IRONRACK PRO FUNKTIONEN
+• Mesozyklus- & Periodisierungsplaner: Plane mehrwöchige Trainingsblöcke mit automatisch berechneten Progressionszielen und Deload-Wochen.
+• Volumen-Heatmap & Analysen: Detaillierte wöchentliche Muskelgruppen-Balance, Tonnage-Verteilung und Ermüdungstracking.
+• Eigener Scheibenbestand & Aufwärm-Generator: Hinterlege den exakten Bestand deines Gyms und generiere Aufwärmsätze (40 %, 60 %, 75 %, 85 %) samt Scheibenbeladung.
+• KI-Mesozyklus- & Deload-Coach: Analysiert Volumen, RPE-Trends und Plateaus für gezielte Steigerungsempfehlungen.
+• Druckbare Trainingsblock-PDF-Berichte & verschlüsselte Backups.
+
+🛡️ SYNC & DATENSCHUTZ NACH VERSION
+• FOSS-Build: 100 % offline. Keine Konten, kein Cloud-Sync, keine Telemetrie, keine Drittanbieter-Analysen. Alle Trainingsdaten bleiben strikt auf deinem Gerät.
+• Google-Play-Build: Standardmäßig vollständig offline nutzbar. Optional mit Google oder E-Mail anmelden für verschlüsseltes Cloud-Backup und sichere geräteübergreifende Synchronisierung.
+
+Lade IronRack jetzt herunter und brich deine persönlichen Rekorde!
