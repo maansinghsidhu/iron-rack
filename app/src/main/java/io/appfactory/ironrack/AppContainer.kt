@@ -10,6 +10,7 @@ import io.appfactory.ironrack.platform.AccountAuthRepository
 import io.appfactory.ironrack.platform.AiAdvisorRepository
 import io.appfactory.ironrack.platform.CloudSyncRepository
 import io.appfactory.ironrack.platform.EntitlementRepository
+import io.appfactory.ironrack.platform.InAppReviewHelper
 import io.appfactory.ironrack.platform.LocalPreviewEntitlementRepository
 import io.appfactory.ironrack.platform.PlatformFactory
 import io.appfactory.ironrack.platform.RestTimerController
@@ -61,6 +62,9 @@ class AppContainer(
 
     val aiAdvisorRepository: AiAdvisorRepository =
         PlatformFactory.createAiAdvisorRepository(appContext)
+
+    val inAppReviewHelper: InAppReviewHelper =
+        PlatformFactory.createInAppReviewHelper()
 
     val restTimerController: RestTimerController = RestTimerController(appContext)
 }
