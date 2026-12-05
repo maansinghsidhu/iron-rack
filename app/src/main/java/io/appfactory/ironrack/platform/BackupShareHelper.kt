@@ -90,7 +90,7 @@ object BackupShareHelper {
         val subject = "IronRack ${BuildConfig.VERSION_NAME} (${DistributionInfo.CHANNEL}) Feedback"
         val intent = Intent(Intent.ACTION_SENDTO).apply {
             data = Uri.parse("mailto:")
-            putExtra(Intent.EXTRA_EMAIL, arrayOf("support@appfactory.io"))
+            putExtra(Intent.EXTRA_EMAIL, arrayOf("maanindersinghsidhu@gmail.com"))
             putExtra(Intent.EXTRA_SUBJECT, subject)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }

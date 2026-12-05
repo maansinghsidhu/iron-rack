@@ -377,27 +377,29 @@ private fun SubscriptionActionButtons(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (!isPro) {
-            Button(
-                onClick = onActivatePro,
-                modifier = Modifier.fillMaxWidth().height(50.dp).testTag("btn_subscription_upgrade"),
-            ) {
-                Icon(Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                val label =
-                    if (DistributionInfo.IS_FOSS) {
-                        stringResource(R.string.sub_btn_enable_foss)
-                    } else if (BuildConfig.BILLING_ENABLED) {
-                        stringResource(
-                            R.string.sub_btn_continue_billing,
-                            stringResource(selectedPlan.titleRes),
-                            stringResource(selectedPlan.priceRes),
-                        )
-                    } else {
-                        stringResource(R.string.sub_btn_try_pro)
-                    }
-                Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (BuildConfig.BILLING_ENABLED || BuildConfig.DEBUG) {
+                Button(
+                    onClick = onActivatePro,
+                    modifier = Modifier.fillMaxWidth().height(50.dp).testTag("btn_subscription_upgrade"),
+                ) {
+                    Icon(Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    val label =
+                        if (DistributionInfo.IS_FOSS) {
+                            stringResource(R.string.sub_btn_enable_foss)
+                        } else if (BuildConfig.BILLING_ENABLED) {
+                            stringResource(
+                                R.string.sub_btn_continue_billing,
+                                stringResource(selectedPlan.titleRes),
+                                stringResource(selectedPlan.priceRes),
+                            )
+                        } else {
+                            stringResource(R.string.sub_btn_try_pro)
+                        }
+                    Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
-        } else {
+        } else if (BuildConfig.DEBUG) {
             OutlinedButton(
                 onClick = onSwitchFree,
                 modifier = Modifier.fillMaxWidth().height(48.dp).testTag("btn_subscription_downgrade"),
