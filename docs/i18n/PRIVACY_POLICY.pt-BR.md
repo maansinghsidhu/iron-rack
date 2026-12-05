@@ -20,7 +20,11 @@ O login é estritamente opcional. Se você optar por entrar com o Google ou e-ma
 Você tem controle total dos seus dados o tempo todo:
 - Exporte seu diário completo para JSON ou CSV a qualquer momento em **Ajustes** (ou backup criptografado AES-256-GCM no IronRack Pro).
 - Limpe arquivos temporários do cache de exportação com um toque sem afetar treinos salvos.
-- Exclua permanentemente sua conta na nuvem e backups sincronizados diretamente pelo aplicativo.
+- Exclua permanentemente sua conta na nuvem e backups sincronizados diretamente pelo aplicativo ou pelo [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack).
 
-## 6. Aviso de treino e condicionamento físico
+## 6. Política oficial do editor e links
+- Política de privacidade do editor: [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- Exclusão de conta e dados na web: [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. Aviso de treino e condicionamento físico
 O IronRack é um diário de treino, calculadora de anilhas e ferramenta de sobrecarga progressiva — **não** um dispositivo médico ou serviço certificado de treinamento. As estimativas de 1RM e sugestões do Coach IA são apenas informativas. Treine sempre dentro dos seus limites e confira fisicamente a carga na barra antes de levantar.

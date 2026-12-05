@@ -20,7 +20,11 @@ L'accesso con un account è strettamente opzionale. Se scegli di accedere con Go
 Mantieni il pieno controllo sui tuoi dati in ogni momento:
 - Esporta l'intero diario in JSON o CSV in qualsiasi momento dalle **Impostazioni** (o come backup crittografato AES-256-GCM in IronRack Pro).
 - Svuota i file temporanei della cache di esportazione con un tocco senza influire sugli allenamenti salvati.
-- Elimina definitivamente il tuo account cloud e i backup sincronizzati direttamente dall'app.
+- Elimina definitivamente il tuo account cloud e i backup sincronizzati direttamente dall'app o tramite l'[Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack).
 
-## 6. Avviso su Fitness & Allenamento
+## 6. Informativa Ufficiale dell'Editore & Link
+- Informativa sulla privacy dell'editore: [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- Eliminazione web dell'account e dei dati: [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. Avviso su Fitness & Allenamento
 IronRack è un diario di allenamento, un calcolatore di dischi per bilanciere e uno strumento per il sovraccarico progressivo — **non** è un dispositivo medico né un servizio di coaching certificato. Le stime dell'1RM e i suggerimenti del coach IA hanno scopo puramente informativo. Allenati sempre entro i tuoi limiti e verifica fisicamente il carico dei dischi sul bilanciere prima di sollevare.

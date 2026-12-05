@@ -20,7 +20,11 @@
 لديك تحكم كامل في بياناتك في جميع الأوقات:
 - صدّر سجلّك الكامل إلى JSON أو CSV في أي وقت من **الإعدادات** (أو نسخة احتياطية مشفّرة بتقنية AES-256-GCM في أيرون راك Pro).
 - امسح ملفات ذاكرة التصدير المؤقتة بضغطة واحدة دون التأثير على التمارين المحفوظة.
-- احذف حسابك السحابي ونسخك المتزامنة نهائياً مباشرةً من داخل التطبيق.
+- احذف حسابك السحابي ونسخك المتزامنة نهائياً مباشرةً من داخل التطبيق أو عبر [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack).
 
-## 6. إخلاء مسؤولية اللياقة والتدريب
+## 6. سياسة الناشر الرسمية والروابط
+- سياسة خصوصية الناشر: [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- حذف الحساب والبيانات عبر الويب: [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. إخلاء مسؤولية اللياقة والتدريب
 أيرون راك هو سجل تمارين وحاسبة أقراص باربل وأداة حمل تدريجي — **وليس** جهازاً طبياً أو خدمة تدريب معتمدة. تقديرات 1RM واقتراحات المدرب الذكي استرشادية فقط. احرص دائماً على الرفع ضمن قدراتك والتحقق من أوزان الأقراص الفعلية على البار قبل الرفع.

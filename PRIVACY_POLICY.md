@@ -20,7 +20,11 @@ Account sign-in is strictly optional. If you choose to sign in with Google or Em
 You have full control over your data at all times:
 - Export your complete logbook to JSON or CSV anytime from **Settings** (or AES-256-GCM encrypted backup in IronRack Pro).
 - Clear temporary export cache files with one tap without affecting saved workouts.
-- Permanently delete your cloud account and synced backups directly inside the app.
+- Permanently delete your cloud account and synced backups directly inside the app or via the [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack).
 
-## 6. Fitness & Training Disclaimer
+## 6. Official Publisher Policy & Links
+- Publisher Privacy Policy: [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- Web Account & Data Deletion: [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. Fitness & Training Disclaimer
 IronRack is a workout log, barbell plate calculator, and progressive overload utility — **not** a medical device or certified coaching service. Estimated 1RM metrics and AI coaching suggestions are informational only. Always lift within your capabilities and verify physical barbell plate loads before lifting.

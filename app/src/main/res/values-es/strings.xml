@@ -450,6 +450,8 @@
     <string name="legal_privacy_3_body">Puedes exportar tu diario completo a JSON o CSV en cualquier momento. Para borrar permanentemente tu cuenta en la nube y copias sincronizadas, ve a Ajustes -&gt; Cuenta -&gt; Eliminar cuenta.</string>
     <string name="legal_privacy_4_title">Cero anuncios y cero rastreadores</string>
     <string name="legal_privacy_4_body">IronRack no contiene redes publicitarias de terceros, ni SDKs de analítica conductual, y nunca vende ni comparte tus datos de entrenamiento.</string>
+    <string name="legal_privacy_policy_link_label">Política de privacidad de Northfield Software Ltd</string>
+    <string name="legal_delete_account_link_label">Portal de eliminación de cuenta</string>
     <string name="legal_terms_1_title">Aviso sobre fitness y entrenamiento</string>
     <string name="legal_terms_1_body">IronRack es un diario de entrenamiento, calculadora de discos y utilidad de sobrecarga progresiva. Las recomendaciones, estimaciones de 1RM y consejos del Coach IA son solo informativos y no constituyen asesoramiento médico ni profesional. Entrena según tus capacidades y verifica la carga física antes de levantar.</string>
     <string name="legal_terms_2_title">Copias locales y responsabilidad</string>

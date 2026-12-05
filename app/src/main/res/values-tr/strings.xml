@@ -450,6 +450,8 @@
     <string name="legal_privacy_3_body">Tüm günlüğünüzü istediğiniz zaman JSON veya CSV olarak dışa aktarabilirsiniz. Bulut hesabınızı ve eşitlenmiş yedekleri kalıcı olarak silmek için Ayarlar -&gt; Hesap -&gt; Hesabı Sil yolunu izleyin.</string>
     <string name="legal_privacy_4_title">Sıfır Reklam &amp; Sıfır İzleyici</string>
     <string name="legal_privacy_4_body">IronRack üçüncü taraf reklam ağları veya davranışsal analiz SDK\'ları içermez ve antrenman verilerinizi asla satmaz ya da paylaşmaz.</string>
+    <string name="legal_privacy_policy_link_label">Northfield Software Ltd Gizlilik Politikası</string>
+    <string name="legal_delete_account_link_label">Hesap Silme Portalı</string>
     <string name="legal_terms_1_title">Fitness &amp; Antrenman Sorumluluk Reddi</string>
     <string name="legal_terms_1_body">IronRack bir antrenman günlüğü, halter plaka hesaplayıcısı ve artan yükleme aracıdır. Öneriler, tahmini 1RM metrikleri ve yapay zeka koçluk ipuçları yalnızca bilgilendirme amaçlıdır ve tıbbi veya profesyonel koçluk tavsiyesi yerine geçmez. Kendi sınırlarınız dahilinde kaldırın ve kaldırmadan önce plaka yüklerini kontrol edin.</string>
     <string name="legal_terms_2_title">Yerel Yedeklemeler &amp; Veri Sorumluluğu</string>

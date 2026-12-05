@@ -450,6 +450,8 @@
     <string name="legal_privacy_3_body">您可以随时将完整训练日志导出为 JSON 或 CSV 格式。如需永久抹除云端账号及同步备份，请前往“设置 -&gt; 账号 -&gt; 删除账号”。</string>
     <string name="legal_privacy_4_title">零广告与零追踪</string>
     <string name="legal_privacy_4_body">铁架不含任何第三方广告联盟或行为分析 SDK，也绝不会出售或共享您的训练数据。</string>
+    <string name="legal_privacy_policy_link_label">Northfield Software Ltd 隐私政策</string>
+    <string name="legal_delete_account_link_label">账号删除门户</string>
     <string name="legal_terms_1_title">健身与训练免责声明</string>
     <string name="legal_terms_1_body">铁架是一款训练日志、杠铃片计算及渐进超负荷辅助工具。推荐重量、估算 1RM 指标和 AI 教练建议仅供参考，不构成医疗或专业执教建议。请量力而行，并在试举前亲自核对杠铃实际配重。</string>
     <string name="legal_terms_2_title">本地备份与数据责任</string>

@@ -20,7 +20,11 @@ Die Anmeldung mit einem Konto ist strikt optional. Wenn du dich in der Google-Pl
 Du behältst jederzeit die volle Kontrolle über deine Daten:
 - Exportiere dein komplettes Logbuch jederzeit als JSON oder CSV über die **Einstellungen** (oder als AES-256-GCM-verschlüsseltes Backup in IronRack Pro).
 - Leere temporäre Export-Cache-Dateien mit einem Tippen, ohne gespeicherte Trainings zu beeinträchtigen.
-- Lösche dein Cloud-Konto und synchronisierte Backups dauerhaft direkt in der App.
+- Lösche dein Cloud-Konto und synchronisierte Backups dauerhaft direkt in der App oder über das [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack).
 
-## 6. Fitness- & Trainingshinweis
+## 6. Offizielle Herausgeber-Richtlinie & Links
+- Datenschutzerklärung des Herausgebers: [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- Konto- & Datenlöschung im Web: [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. Fitness- & Trainingshinweis
 IronRack ist ein Trainingslogbuch, ein Langhantel-Scheibenrechner und ein Werkzeug für progressive Überlastung — **kein** Medizinprodukt und kein zertifizierter Coaching-Dienst. Geschätzte 1RM-Werte und KI-Coaching-Vorschläge dienen ausschließlich zu Informationszwecken. Trainiere stets im Rahmen deiner Möglichkeiten und überprüfe die physische Scheibenbeladung der Langhantel vor dem Heben.

@@ -450,6 +450,8 @@
     <string name="legal_privacy_3_body">Anda dapat mengekspor seluruh catatan latihan ke JSON atau CSV kapan saja. Untuk menghapus akun cloud dan cadangan tersinkron secara permanen, buka Setelan -&gt; Akun -&gt; Hapus Akun.</string>
     <string name="legal_privacy_4_title">Tanpa Iklan &amp; Tanpa Pelacak</string>
     <string name="legal_privacy_4_body">IronRack bebas dari jaringan iklan pihak ketiga, bebas SDK analitik perilaku, dan tidak pernah menjual atau membagikan data latihan Anda.</string>
+    <string name="legal_privacy_policy_link_label">Kebijakan Privasi Northfield Software Ltd</string>
+    <string name="legal_delete_account_link_label">Portal Penghapusan Akun</string>
     <string name="legal_terms_1_title">Penafian Kebugaran &amp; Latihan</string>
     <string name="legal_terms_1_body">IronRack adalah catatan latihan, kalkulator pelat barbel, dan alat beban progresif. Rekomendasi, estimasi 1RM, dan saran pelatih AI hanya bersifat informasi dan bukan saran medis atau kepelatihan resmi. Berlatihlah sesuai kemampuan Anda dan periksa beban pelat sebelum mengangkat.</string>
     <string name="legal_terms_2_title">Cadangan Lokal &amp; Tanggung Jawab Data</string>

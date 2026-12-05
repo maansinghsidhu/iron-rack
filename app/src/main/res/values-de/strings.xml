@@ -450,6 +450,8 @@
     <string name="legal_privacy_3_body">Du kannst dein vollständiges Logbuch jederzeit als JSON oder CSV exportieren. Um dein Cloud-Konto und synchronisierte Backups dauerhaft zu löschen, öffne Einstellungen -&gt; Konto -&gt; Konto löschen.</string>
     <string name="legal_privacy_4_title">Keine Werbung &amp; keine Tracker</string>
     <string name="legal_privacy_4_body">IronRack enthält keinerlei Werbenetzwerke von Drittanbietern, keine Verhaltensanalyse-SDKs und verkauft oder teilt niemals deine Trainingsdaten.</string>
+    <string name="legal_privacy_policy_link_label">Northfield Software Ltd Datenschutzerklärung</string>
+    <string name="legal_delete_account_link_label">Kontolöschungsportal</string>
     <string name="legal_terms_1_title">Fitness- &amp; Trainingshinweis</string>
     <string name="legal_terms_1_body">IronRack ist ein Trainingslogbuch, ein Langhantel-Scheibenrechner und ein Werkzeug für progressive Überlastung. Empfehlungen, geschätzte 1RM-Werte und KI-Coaching-Tipps dienen nur zur Information und ersetzen keine medizinische oder fachliche Trainingsberatung. Trainiere im Rahmen deiner Möglichkeiten und prüfe die Scheibenbeladung vor dem Heben.</string>
     <string name="legal_terms_2_title">Lokale Backups &amp; Datenverantwortung</string>

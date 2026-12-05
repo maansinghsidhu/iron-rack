@@ -20,7 +20,11 @@ La connexion à un compte est strictement optionnelle. Si vous choisissez de vou
 Vous gardez un contrôle total sur vos données à tout moment :
 - Exportez votre carnet complet au format JSON ou CSV à tout moment depuis **Réglages** (ou en sauvegarde chiffrée AES-256-GCM dans IronRack Pro).
 - Videz les fichiers temporaires du cache d'export en un geste sans affecter les séances enregistrées.
-- Supprimez définitivement votre compte cloud et vos sauvegardes synchronisées directement depuis l'application.
+- Supprimez définitivement votre compte cloud et vos sauvegardes synchronisées directement depuis l'application ou via le [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack).
 
-## 6. Avertissement fitness et entraînement
+## 6. Politique officielle de l'éditeur et liens
+- Politique de confidentialité de l'éditeur : [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- Suppression de compte et de données en ligne : [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. Avertissement fitness et entraînement
 IronRack est un carnet d'entraînement, un calculateur de disques et un outil de surcharge progressive — **pas** un dispositif médical ni un service de coaching certifié. Les estimations de 1RM et suggestions du Coach IA sont fournies à titre informatif uniquement. Entraînez-vous toujours dans la limite de vos capacités et vérifiez physiquement la charge sur la barre avant de soulever.

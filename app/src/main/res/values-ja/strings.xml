@@ -450,6 +450,8 @@
     <string name="legal_privacy_3_body">いつでも全記録をJSONまたはCSV形式でエクスポートできます。クラウドアカウントと同期バックアップを完全に消去するには、「設定 -&gt; アカウント -&gt; アカウント削除」を開いてください。</string>
     <string name="legal_privacy_4_title">広告ゼロ＆トラッカーゼロ</string>
     <string name="legal_privacy_4_body">アイアンラックにはサードパーティ広告SDKや行動追跡アナリティクスSDKが一切含まれておらず、トレーニングデータの販売や共有も行いません。</string>
+    <string name="legal_privacy_policy_link_label">Northfield Software Ltd プライバシーポリシー</string>
+    <string name="legal_delete_account_link_label">アカウント削除ポータル</string>
     <string name="legal_terms_1_title">フィットネス＆トレーニング免責事項</string>
     <string name="legal_terms_1_body">アイアンラックはワークアウト記録、バーベルプレート計算、漸進性過負荷補助のためのユーティリティです。推奨値、推定1RM、AIコーチの助言は参考情報であり、医療行為や専門指導ではありません。ご自身の能力の範囲内で安全にトレーニングし、挙上前に実際のプレート重量をご確認ください。</string>
     <string name="legal_terms_2_title">ローカルバックアップとデータ管理</string>

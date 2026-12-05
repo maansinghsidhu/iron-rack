@@ -20,7 +20,11 @@
 사용자는 언제든지 자신의 데이터를 완벽하게 제어할 수 있습니다:
 - **설정**에서 언제든 전체 운동 일지를 JSON 또는 CSV 형식으로 내보낼 수 있습니다(아이언랙 Pro에서는 AES-256-GCM 암호화 백업 지원).
 - 저장된 운동 기록에 영향을 주지 않고 한 번의 탭으로 임시 내보내기 캐시 파일을 정리할 수 있습니다.
-- 앱 내부에서 클라우드 계정과 동기화된 백업을 직접 영구 삭제할 수 있습니다.
+- 앱 내부에서 직접 또는 [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)을 통해 클라우드 계정과 동기화된 백업을 영구 삭제할 수 있습니다.
 
-## 6. 피트니스 및 트레이닝 면책 조항
+## 6. 공식 게시자 정책 및 링크
+- 게시자 개인정보 처리방침: [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- 웹 계정 및 데이터 삭제: [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. 피트니스 및 트레이닝 면책 조항
 아이언랙은 운동 일지, 바벨 원판 계산기, 점진적 과부하 보조 유틸리티이며, 의료 기기나 공인 코칭 서비스가 **아닙니다**. 추정 1RM 지표와 AI 코칭 제안은 정보 제공 목적일 뿐입니다. 항상 본인의 역량 내에서 안전하게 운동하고 리프팅 전 실제 바벨 원판 중량을 직접 확인하세요.

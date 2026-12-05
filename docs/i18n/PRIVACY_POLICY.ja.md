@@ -20,7 +20,11 @@
 ユーザーは常に自身のデータを完全に管理できます：
 - **設定**画面からいつでも全ログを JSON または CSV 形式でエクスポートできます（アイアンラック Pro では AES-256-GCM 暗号化バックアップも利用可能）。
 - 保存済みのワークアウト記録に影響を与えることなく、一時的なエクスポートキャッシュファイルをワンタップで削除できます。
-- アプリ内からクラウドアカウントと同期済みバックアップを直接・永久に削除できます。
+- アプリ内から直接、または [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack) からクラウドアカウントと同期済みバックアップを永久に削除できます。
 
-## 6. フィットネスおよびトレーニングに関する免責事項
+## 6. 公式パブリッシャーポリシーとリンク
+- パブリッシャーのプライバシーポリシー: [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- Webからのアカウントおよびデータ削除: [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. フィットネスおよびトレーニングに関する免責事項
 アイアンラックはワークアウト記録、バーベルプレート計算、漸進性過負荷の補助ツールであり、医療機器や認定コーチングサービスでは**ありません**。推定1RM指標およびAIコーチの提案は情報提供のみを目的としています。常に自身の能力の範囲内でトレーニングを行い、挙上前に実際のバーベルプレート重量をご自身で確認してください。

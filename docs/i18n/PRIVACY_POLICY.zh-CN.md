@@ -20,7 +20,11 @@
 您始终对自己的数据拥有完全控制权：
 - 随时在**设置**中将完整训练日志导出为 JSON 或 CSV 格式（铁架 Pro 支持 AES-256-GCM 加密备份）。
 - 一键清理临时导出缓存文件，不会影响已保存的训练记录。
-- 直接在应用内永久删除云端账号及同步备份。
+- 直接在应用内或通过 [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack) 永久删除云端账号及同步备份。
 
-## 6. 健身与训练免责声明
+## 6. 官方发布者政策与链接
+- 发布者隐私政策：[Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- 网页端账号与数据删除：[Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. 健身与训练免责声明
 铁架是一款训练日志、杠铃片计算器及渐进超负荷辅助工具——**并非**医疗设备或专业执教服务。估算 1RM 指标和 AI 教练建议仅供参考。请始终在自身能力范围内安全训练，并在试举前亲自核对物理杠铃片的实际重量。

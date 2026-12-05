@@ -450,6 +450,8 @@
     <string name="legal_privacy_3_body">يمكنك تصدير سجلك الكامل إلى JSON أو CSV في أي وقت. لمسح حسابك السحابي ونسخك المتزامنة نهائياً، افتح الإعدادات -&gt; الحساب -&gt; حذف الحساب.</string>
     <string name="legal_privacy_4_title">بلا إعلانات وبلا متتبعات</string>
     <string name="legal_privacy_4_body">لا يحتوي أيرون راك على أي شبكات إعلانية خارجية أو أدوات تحليل سلوكي، ولا يبيع أو يشارك بيانات تدريبك أبداً.</string>
+    <string name="legal_privacy_policy_link_label">سياسة خصوصية Northfield Software Ltd</string>
+    <string name="legal_delete_account_link_label">بوابة حذف الحساب</string>
     <string name="legal_terms_1_title">إخلاء مسؤولية اللياقة والتدريب</string>
     <string name="legal_terms_1_body">أيرون راك هو سجل تمارين وحاسبة أقراص باربل وأداة حمل تدريجي. التوصيات وتقديرات 1RM ونصائح المدرب الذكي استرشادية فقط ولا تُعد نصيحة طبية أو تدريبية معتمدة. ارفع ضمن قدراتك وتحقّق من أوزان الأقراص قبل الرفع.</string>
     <string name="legal_terms_2_title">النسخ المحلي ومسؤولية البيانات</string>

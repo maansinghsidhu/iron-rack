@@ -450,6 +450,8 @@
     <string name="legal_privacy_3_body">Vous pouvez exporter votre carnet complet en JSON ou CSV à tout moment. Pour effacer définitivement votre compte cloud et vos sauvegardes synchronisées, ouvrez Réglages -&gt; Compte -&gt; Supprimer le compte.</string>
     <string name="legal_privacy_4_title">Zéro pub et zéro traceur</string>
     <string name="legal_privacy_4_body">IronRack ne contient aucun réseau publicitaire tiers, aucun SDK d\'analyse comportementale et ne vend ni ne partage jamais vos données d\'entraînement.</string>
+    <string name="legal_privacy_policy_link_label">Politique de confidentialité Northfield Software Ltd</string>
+    <string name="legal_delete_account_link_label">Portail de suppression de compte</string>
     <string name="legal_terms_1_title">Avertissement fitness et entraînement</string>
     <string name="legal_terms_1_body">IronRack est un carnet d\'entraînement, calculateur de disques et outil de surcharge progressive. Les recommandations, estimations de 1RM et conseils du Coach IA sont purement informatifs et ne remplacent pas un avis médical ou professionnel. Entraînez-vous selon vos capacités et vérifiez la charge physique avant de soulever.</string>
     <string name="legal_terms_2_title">Sauvegardes locales et responsabilité</string>

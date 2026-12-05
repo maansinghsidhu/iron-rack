@@ -20,7 +20,11 @@ Masuk akun bersifat sepenuhnya opsional. Jika Anda memilih untuk masuk dengan Go
 Anda memiliki kendali penuh atas data Anda setiap saat:
 - Ekspor seluruh catatan latihan Anda ke JSON atau CSV kapan saja dari **Setelan** (atau cadangan terenkripsi AES-256-GCM di IronRack Pro).
 - Bersihkan file cache ekspor sementara dengan satu ketukan tanpa memengaruhi latihan yang tersimpan.
-- Hapus permanen akun cloud dan cadangan tersinkron Anda langsung di dalam aplikasi.
+- Hapus permanen akun cloud dan cadangan tersinkron Anda langsung di dalam aplikasi atau melalui [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack).
 
-## 6. Penafian Kebugaran & Latihan
+## 6. Kebijakan Resmi Penerbit & Tautan
+- Kebijakan Privasi Penerbit: [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- Penghapusan Akun & Data Web: [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. Penafian Kebugaran & Latihan
 IronRack adalah catatan latihan, kalkulator pelat barbel, dan utilitas beban progresif — **bukan** perangkat medis atau layanan kepelatihan bersertifikat. Estimasi metrik 1RM dan saran pelatih AI hanya bersifat informasi. Selalu berlatih sesuai kemampuan Anda dan periksa beban pelat fisik pada barbel sebelum mengangkat.

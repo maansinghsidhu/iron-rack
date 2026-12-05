@@ -450,6 +450,8 @@
     <string name="legal_privacy_3_body">언제든지 전체 일지를 JSON 또는 CSV로 내보낼 수 있습니다. 클라우드 계정과 동기화된 백업을 영구적으로 삭제하려면 설정 -&gt; 계정 -&gt; 계정 삭제를 여세요.</string>
     <string name="legal_privacy_4_title">광고 제로 및 추적 제로</string>
     <string name="legal_privacy_4_body">아이언랙에는 타사 광고 네트워크나 행동 분석 SDK가 전혀 포함되어 있지 않으며, 사용자의 트레이닝 데이터를 절대 판매하거나 공유하지 않습니다.</string>
+    <string name="legal_privacy_policy_link_label">Northfield Software Ltd 개인정보 처리방침</string>
+    <string name="legal_delete_account_link_label">계정 삭제 포털</string>
     <string name="legal_terms_1_title">피트니스 및 트레이닝 면책 조항</string>
     <string name="legal_terms_1_body">아이언랙은 운동 일지, 바벨 원판 계산기, 점진적 과부하 보조 유틸리티입니다. 권장 사항, 추정 1RM 지표 및 AI 코칭 팁은 참고용일 뿐이며 의학적 또는 전문 코칭 조언을 구성하지 않습니다. 본인의 역량 내에서 안전하게 리프팅하고 들기 전에 실제 원판 중량을 반드시 확인하세요.</string>
     <string name="legal_terms_2_title">로컬 백업 및 데이터 관리 책임</string>

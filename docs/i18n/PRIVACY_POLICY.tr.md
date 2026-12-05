@@ -20,7 +20,11 @@ Hesapla giriş yapmak tamamen isteğe bağlıdır. Google Play sürümünde Goog
 Verileriniz üzerinde her zaman tam kontrole sahipsiniz:
 - Tüm günlüğünüzü istediğiniz zaman **Ayarlar** bölümünden JSON veya CSV olarak dışa aktarın (veya IronRack Pro'da AES-256-GCM şifreli yedek olarak).
 - Kayıtlı antrenmanları etkilemeden geçici dışa aktarım önbellek dosyalarını tek dokunuşla temizleyin.
-- Bulut hesabınızı ve eşitlenmiş yedeklerinizi doğrudan uygulama içinden kalıcı olarak silin.
+- Bulut hesabınızı ve eşitlenmiş yedeklerinizi doğrudan uygulama içinden veya [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack) üzerinden kalıcı olarak silin.
 
-## 6. Fitness & Antrenman Sorumluluk Reddi
+## 6. Resmi Yayıncı Politikası ve Bağlantılar
+- Yayıncı Gizlilik Politikası: [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack)
+- Web Hesap ve Veri Silme: [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack)
+
+## 7. Fitness & Antrenman Sorumluluk Reddi
 IronRack bir antrenman günlüğü, halter plaka hesaplayıcısı ve artan yükleme aracıdır — tıbbi bir cihaz veya sertifikalı bir koçluk hizmeti **değildir**. Tahmini 1RM metrikleri ve yapay zeka koçluk önerileri yalnızca bilgilendirme amaçlıdır. Her zaman kendi sınırlarınız dahilinde ağırlık kaldırın ve kaldırmadan önce fiziksel halter plaka yükünü doğrulayın.

@@ -450,6 +450,8 @@
     <string name="legal_privacy_3_body">आप किसी भी समय अपनी पूरी लॉगबुक को JSON या CSV में एक्सपोर्ट कर सकते हैं। अपना क्लाउड खाता और सिंक किए गए बैकअप स्थायी रूप से मिटाने के लिए, सेटिंग्स -&gt; खाता -&gt; खाता हटाएं खोलें।</string>
     <string name="legal_privacy_4_title">शून्य विज्ञापन और शून्य ट्रैकर्स</string>
     <string name="legal_privacy_4_body">आयरन रैक में कोई तृतीय-पक्ष विज्ञापन नेटवर्क नहीं है, कोई व्यवहारिक एनालिटिक्स SDK नहीं है, और यह कभी भी आपका ट्रेनिंग डेटा बेचता या साझा नहीं करता है।</string>
+    <string name="legal_privacy_policy_link_label">Northfield Software Ltd गोपनीयता नीति</string>
+    <string name="legal_delete_account_link_label">खाता विलोपन पोर्टल</string>
     <string name="legal_terms_1_title">फ़िटनेस और ट्रेनिंग अस्वीकरण</string>
     <string name="legal_terms_1_body">आयरन रैक एक वर्कआउट लॉग, बारबेल प्लेट कैलकुलेटर और प्रोग्रेसिव ओवरलोड टूल है। अनुशंसाएँ, अनुमानित 1RM मीट्रिक और AI कोचिंग सुझाव केवल जानकारी के लिए हैं और चिकित्सा या कोचिंग सलाह नहीं हैं। अपनी क्षमता के भीतर लिफ्ट करें और उठाने से पहले प्लेट लोड की पुष्टि करें।</string>
     <string name="legal_terms_2_title">स्थानीय बैकअप और डेटा ज़िम्मेदारी</string>

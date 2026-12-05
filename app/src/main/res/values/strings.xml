@@ -450,6 +450,10 @@
     <string name="legal_privacy_3_body">You can export your complete logbook to JSON or CSV at any time. To permanently erase your cloud account and synced backups, open Settings -&gt; Account -&gt; Delete Account.</string>
     <string name="legal_privacy_4_title">Zero Ads &amp; Zero Trackers</string>
     <string name="legal_privacy_4_body">IronRack contains zero third-party ad networks, zero behavioral analytics SDKs, and never sells or shares your training data.</string>
+    <string name="legal_privacy_policy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#iron-rack</string>
+    <string name="legal_delete_account_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#iron-rack</string>
+    <string name="legal_privacy_policy_link_label">Northfield Software Ltd Privacy Policy</string>
+    <string name="legal_delete_account_link_label">Account Deletion Portal</string>
     <string name="legal_terms_1_title">Fitness &amp; Training Disclaimer</string>
     <string name="legal_terms_1_body">IronRack is a workout log, barbell plate calculator, and progressive overload utility. Recommendations, estimated 1RM metrics, and AI coaching tips are informational only and do not constitute medical or coaching advice. Lift within your capabilities and verify plate loads before lifting.</string>
     <string name="legal_terms_2_title">Local Backups &amp; Data Responsibility</string>
