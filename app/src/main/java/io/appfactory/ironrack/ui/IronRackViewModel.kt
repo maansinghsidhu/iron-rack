@@ -462,10 +462,7 @@ private suspend fun executeAiCoach(
     }
 }
 
-private data class FinishWorkoutPayload(
-    val draft: ActiveWorkoutDraft,
-    val completedSets: List<WorkoutSet>,
-)
+private data class FinishWorkoutPayload(val draft: ActiveWorkoutDraft, val completedSets: List<WorkoutSet>)
 
 private suspend fun saveActiveWorkoutSession(
     appContext: Context,
@@ -651,10 +648,7 @@ private fun localizedCoachSource(context: Context, sourceLabel: String): String 
     else -> sourceLabel
 }
 
-private fun ViewModel.launchIo(
-    uiState: MutableStateFlow<IronRackUiState>? = null,
-    block: suspend () -> Unit,
-) {
+private fun ViewModel.launchIo(uiState: MutableStateFlow<IronRackUiState>? = null, block: suspend () -> Unit) {
     val handler =
         CoroutineExceptionHandler { _, throwable ->
             if (throwable is CancellationException) throw throwable

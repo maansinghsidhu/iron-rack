@@ -47,17 +47,14 @@ object BackupShareHelper {
         context.startActivity(chooser)
     }
 
-    suspend fun readTextFromUri(
-        context: Context,
-        uri: Uri,
-        maxBytes: Int = MAX_IMPORT_BYTES,
-    ): Result<String> = withContext(Dispatchers.IO) {
-        runCatching {
-            val stream = context.contentResolver.openInputStream(uri)
-                ?: error("Unable to read selected file.")
-            stream.use { input -> readBoundedText(input, maxBytes) }
+    suspend fun readTextFromUri(context: Context, uri: Uri, maxBytes: Int = MAX_IMPORT_BYTES): Result<String> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val stream = context.contentResolver.openInputStream(uri)
+                    ?: error("Unable to read selected file.")
+                stream.use { input -> readBoundedText(input, maxBytes) }
+            }
         }
-    }
 
     fun clearExportCache(context: Context): Long {
         val exportDir = File(context.cacheDir, "exports")

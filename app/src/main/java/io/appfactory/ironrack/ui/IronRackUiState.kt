@@ -165,10 +165,8 @@ sealed interface IronRackAction {
 
     data object LoadSampleData : IronRackAction
 
-    data class StartEmptyWorkout(
-        val title: String = "Freestyle Iron Session",
-        val preserveExisting: Boolean = false,
-    ) : IronRackAction
+    data class StartEmptyWorkout(val title: String = "Freestyle Iron Session", val preserveExisting: Boolean = false) :
+        IronRackAction
 
     data class StartRoutineWorkout(val routine: RoutineTemplate) : IronRackAction
 
