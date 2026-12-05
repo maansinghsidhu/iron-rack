@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="start_workout"
+        android:enabled="true"
+        android:icon="@drawable/ic_notif_barbell"
+        android:shortcutShortLabel="@string/shortcut_start_workout_short"
+        android:shortcutLongLabel="@string/shortcut_start_workout_long">
+        <intent
+            android:action="io.appfactory.ironrack.action.START_WORKOUT"
+            android:targetPackage="com.ironrack"
+            android:targetClass="io.appfactory.ironrack.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="plate_calc"
+        android:enabled="true"
+        android:icon="@drawable/ic_notif_barbell"
+        android:shortcutShortLabel="@string/shortcut_plate_calc_short"
+        android:shortcutLongLabel="@string/shortcut_plate_calc_long">
+        <intent
+            android:action="io.appfactory.ironrack.action.OPEN_PLATE_CALC"
+            android:targetPackage="com.ironrack"
+            android:targetClass="io.appfactory.ironrack.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="quick_rest"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_rest_timer"
+        android:shortcutShortLabel="@string/shortcut_rest_timer_short"
+        android:shortcutLongLabel="@string/shortcut_rest_timer_long">
+        <intent
+            android:action="io.appfactory.ironrack.action.QUICK_REST_TIMER"
+            android:targetPackage="com.ironrack"
+            android:targetClass="io.appfactory.ironrack.MainActivity" />
+    </shortcut>
+</shortcuts>
