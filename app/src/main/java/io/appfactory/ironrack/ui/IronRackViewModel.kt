@@ -404,8 +404,9 @@ class IronRackViewModel(
         if (completedSets.isEmpty()) {
             _uiState.postStatus(locContext.getString(R.string.status_need_completed_set))
         } else if (isSavingWorkout.compareAndSet(false, true)) {
+            val payload = FinishWorkoutPayload(draft = draft, completedSets = completedSets)
             launchIo(_uiState) {
-                saveActiveWorkoutSession(appContext, container, _uiState, isSavingWorkout, draft, completedSets)
+                saveActiveWorkoutSession(appContext, container, _uiState, isSavingWorkout, payload)
             }
         }
     }
@@ -461,14 +462,19 @@ private suspend fun executeAiCoach(
     }
 }
 
+private data class FinishWorkoutPayload(
+    val draft: ActiveWorkoutDraft,
+    val completedSets: List<WorkoutSet>,
+)
+
 private suspend fun saveActiveWorkoutSession(
     appContext: Context,
     container: AppContainer,
     uiState: MutableStateFlow<IronRackUiState>,
     isSavingWorkout: AtomicBoolean,
-    draft: ActiveWorkoutDraft,
-    completedSets: List<WorkoutSet>,
+    payload: FinishWorkoutPayload,
 ) {
+    val draft = payload.draft
     val locContext = AppLocaleManager.wrapContext(appContext)
     try {
         runCatching {
@@ -481,7 +487,7 @@ private suspend fun saveActiveWorkoutSession(
                     startedAtEpochMs = draft.startedAtEpochMs,
                     completedAtEpochMs = System.currentTimeMillis(),
                     notes = draft.notes,
-                    sets = completedSets,
+                    sets = payload.completedSets,
                 ),
                 formula = uiState.value.preferences.oneRmFormula,
             )
