@@ -71,8 +71,7 @@ class AppRootUiTest {
 
     @After
     fun tearDown() {
-        container.restTimerController.skip()
-        container.database.close()
+        container.close()
         testScope.cancel()
         prefsDir.deleteRecursively()
         entitlementDir.deleteRecursively()

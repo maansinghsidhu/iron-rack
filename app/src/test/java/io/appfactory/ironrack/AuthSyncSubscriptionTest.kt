@@ -99,8 +99,7 @@ class AuthSyncSubscriptionTest {
     @After
     fun tearDown() {
         viewModelStore.clear()
-        container.restTimerController.skip()
-        container.database.close()
+        container.close()
         testScope.cancel()
         prefsDir.deleteRecursively()
         entitlementDir.deleteRecursively()

@@ -49,6 +49,10 @@ appId: io.appfactory.ironrack
     id: "chip_custom_muscle_quads"
 - tapOn:
     id: "chip_custom_equip_machine"
+- scrollUntilVisible:
+    element:
+      id: "input_custom_exercise_cues"
+    direction: DOWN
 - tapOn:
     id: "input_custom_exercise_cues"
 - inputText: "Drive knees out"

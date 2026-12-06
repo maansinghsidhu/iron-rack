@@ -105,6 +105,12 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+            all { test ->
+                test.maxHeapSize = "1536m"
+                test.testLogging {
+                    events("started", "passed", "failed", "skipped")
+                }
+            }
         }
     }
 

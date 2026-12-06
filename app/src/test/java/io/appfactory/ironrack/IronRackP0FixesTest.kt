@@ -212,8 +212,7 @@ class IronRackP0FixesTest {
             vm2.onAction(IronRackAction.StartEmptyWorkout(preserveExisting = true))
             assertEquals(originalSessionId, vm2.uiState.value.activeWorkout?.sessionId)
         } finally {
-            container.restTimerController.skip()
-            container.database.close()
+            container.close()
             testScope.cancel()
             prefsDir.deleteRecursively()
             entDir.deleteRecursively()

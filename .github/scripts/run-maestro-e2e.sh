@@ -65,8 +65,8 @@ for LOCALE in "${LOCALES[@]}"; do
   maestro test .github/scripts/maestro-i18n-capture.yaml \
     --test-output-dir maestro-artifacts/raw-i18n || I18N_EXIT=$?
 
-  HOME_SHOT=$(find maestro-artifacts/raw-i18n "$HOME/.maestro/tests" -type f -name 'tmp_01_home.png' 2>/dev/null | head -n 1 || true)
-  SETTINGS_SHOT=$(find maestro-artifacts/raw-i18n "$HOME/.maestro/tests" -type f -name 'tmp_02_settings.png' 2>/dev/null | head -n 1 || true)
+  HOME_SHOT=$(find maestro-artifacts/raw-i18n maestro-artifacts/i18n "$HOME/.maestro/tests" -type f -name 'tmp_01_home.png' 2>/dev/null | head -n 1 || true)
+  SETTINGS_SHOT=$(find maestro-artifacts/raw-i18n maestro-artifacts/i18n "$HOME/.maestro/tests" -type f -name 'tmp_02_settings.png' 2>/dev/null | head -n 1 || true)
   if [ -n "$HOME_SHOT" ] && [ -f "$HOME_SHOT" ]; then
     mv -f "$HOME_SHOT" "maestro-artifacts/i18n/${LOCALE}_01_home.png"
   else
