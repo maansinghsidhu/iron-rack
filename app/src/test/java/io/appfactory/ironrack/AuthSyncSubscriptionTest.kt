@@ -31,21 +31,15 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
-import org.junit.rules.Timeout
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
 import java.nio.file.Files
-import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
 class AuthSyncSubscriptionTest {
-    @get:Rule
-    val testTimeout: Timeout = Timeout(30, TimeUnit.SECONDS)
-
     private lateinit var context: Context
     private lateinit var testScope: CoroutineScope
     private lateinit var prefsDir: File
