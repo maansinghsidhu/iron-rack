@@ -253,6 +253,10 @@ appId: io.appfactory.ironrack
     direction: DOWN
 - tapOn:
     id: "tier_switch_pro"
+- scrollUntilVisible:
+    element:
+      id: "tier_switch_pro"
+    direction: DOWN
 - assertVisible:
     id: "tier_switch_pro"
 - takeScreenshot: "maestro-artifacts/buttons/55_settings_pro_preview"
