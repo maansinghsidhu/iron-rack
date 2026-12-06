@@ -249,7 +249,7 @@ appId: io.appfactory.ironrack
     id: "developer_preview_toggle"
 - scrollUntilVisible:
     element:
-      id: "settings_bottom_spacer"
+      id: "tier_switch_pro"
     direction: DOWN
 - tapOn:
     id: "tier_switch_pro"
@@ -265,6 +265,10 @@ appId: io.appfactory.ironrack
     id: "input_backup_passphrase"
 - inputText: "ironpass123"
 - hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_export_encrypted"
+    direction: DOWN
 - tapOn:
     id: "btn_export_encrypted"
 - scrollUntilVisible:
@@ -298,6 +302,10 @@ appId: io.appfactory.ironrack
 - assertVisible: "Privacy Policy"
 - tapOn: "Close"
 
+- scrollUntilVisible:
+    element:
+      id: "btn_subscription_downgrade"
+    direction: UP
 - tapOn:
     id: "btn_subscription_downgrade"
 - scrollUntilVisible:
