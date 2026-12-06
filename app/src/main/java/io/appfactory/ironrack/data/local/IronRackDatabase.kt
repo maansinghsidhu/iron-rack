@@ -46,6 +46,8 @@ abstract class IronRackDatabase : RoomDatabase() {
                 context.applicationContext,
                 IronRackDatabase::class.java,
             ).allowMainThreadQueries()
+            .setQueryExecutor(Runnable::run)
+            .setTransactionExecutor(Runnable::run)
             .build()
     }
 }

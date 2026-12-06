@@ -71,6 +71,7 @@ class AppRootUiTest {
 
     @After
     fun tearDown() {
+        ShadowLooper.idleMainLooper()
         container.close()
         testScope.cancel()
         prefsDir.deleteRecursively()

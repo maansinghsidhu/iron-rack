@@ -107,6 +107,7 @@ android {
             isReturnDefaultValues = true
             all { test ->
                 test.maxHeapSize = "1536m"
+                test.forkEvery = 1L
                 test.testLogging {
                     events("started", "passed", "failed", "skipped")
                 }
