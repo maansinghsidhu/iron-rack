@@ -67,7 +67,7 @@
 |---|---|---|---|---|
 | Header | `+ Custom Lift` | `btn_add_custom_exercise` | Opens `AddCustomExerciseDialog` | Verified |
 | Header | `+ Custom Routine` | `btn_add_custom_routine` | Opens `AddCustomRoutineDialog` | Verified |
-| Search Bar | Search Input | `input_library_search` | Filters 120+ exercises by localized name, English name, or equipment | Verified |
+| Search Bar | Search Input & Clear Button | `input_library_search`, `btn_clear_library_search` | Filters 120+ exercises by localized name, English name, or equipment; 1-tap clears query | Verified |
 | Muscle Filter Strip | `All` + 12 Muscle Chips | `chip_muscle_all`, `chip_muscle_<name>` | Filters exercise list by primary muscle group | Verified |
 | Exercise Card | `+ Add` (when active workout) | `btn_library_add_<id>` | Adds exercise directly into current active workout draft | Verified |
 | New Custom Exercise Dialog | Name, Muscle chips, Equip chips, Cues, Save, Cancel | `input_custom_exercise_name`, `chip_custom_muscle_*`, `chip_custom_equip_*`, `input_custom_exercise_cues`, `btn_save_custom_exercise`, `btn_cancel_custom_exercise` | Saves custom exercise to Room DB & updates Library count; scrollable to avoid clipping | Fixed & Verified |
