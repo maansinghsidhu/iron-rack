@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">好調：積極的な負荷アップを推奨</string>
     <string name="coach_headline_steady">安定した線形漸進</string>
     <string name="coach_summary_baseline">RPE付きで2〜3セッション記録すると、アイアンラックが漸進性過負荷の傾向、停滞、最適なディロード時期を判定します。</string>
-    <string name="coach_summary_deload" formatted="false">平均RPE (%1$s) と蓄積疲労から、新記録に挑む前に強度65%・半分のボリュームで5〜7日間のディロードが推奨されます。</string>
+    <string name="coach_summary_deload">平均RPE (%1$s) と蓄積疲労から、新記録に挑む前に強度65%%・半分のボリュームで5〜7日間のディロードが推奨されます。</string>
     <string name="coach_summary_normal">直近 %2$d セッションの平均RPEは %1$s です。次週の漸進性過負荷ターゲットを設定できます。</string>
     <string name="coach_target_baseline">基準値</string>
 

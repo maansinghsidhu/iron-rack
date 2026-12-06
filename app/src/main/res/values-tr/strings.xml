@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">Yeşil Işık: Agresif Yükleme</string>
     <string name="coach_headline_steady">Düzenli Doğrusal İlerleme</string>
     <string name="coach_summary_baseline">IronRack\'in artan yükleme eğilimlerini, platoları ve ideal deload zamanlamasını tespit edebilmesi için RPE etiketli 2–3 antrenman kaydedin.</string>
-    <string name="coach_summary_deload" formatted="false">Ortalama çalışma RPE\'si (%1$s) ve biriken yorgunluk, yeni rekorlara geçmeden önce %65 yoğunlukta ve yarı hacimde 5–7 günlük bir deload öneriyor.</string>
+    <string name="coach_summary_deload">Ortalama çalışma RPE\'si (%1$s) ve biriken yorgunluk, yeni rekorlara geçmeden önce %%65 yoğunlukta ve yarı hacimde 5–7 günlük bir deload öneriyor.</string>
     <string name="coach_summary_normal">Son %2$d antrenmandaki ortalama çalışma RPE\'si %1$s. Gelecek hafta için artan yükleme hedefleri hazır.</string>
     <string name="coach_target_baseline">Temel</string>
 

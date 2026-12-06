@@ -67,18 +67,46 @@ class LocalizationTest {
             val pplGroup = localized.getString(R.string.routine_group_ppl)
             val recentHeader = localized.getString(R.string.workout_recent_sessions, 3)
             val mesoSub = localized.getString(R.string.analytics_meso_subtitle, "Block", 2, 6)
+            val deloadSummary = localized.getString(R.string.coach_summary_deload, "8.5")
+            val normalSummary = localized.getString(R.string.coach_summary_normal, "8.0", 5)
+            val deloadHeadline = localized.getString(R.string.coach_headline_deload, 78)
             assertFalse("Blank app_name for ${locale.languageTag}", appName.isBlank())
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
-            assertTrue("Missing count in recentHeader for ${locale.languageTag}", recentHeader.contains("3"))
             assertTrue(
-                "Missing week in mesoSub for ${locale.languageTag}",
-                mesoSub.contains("2") && mesoSub.contains("6"),
+                "Missing count in recentHeader for ${locale.languageTag}: $recentHeader",
+                normalizeDigits(recentHeader).contains("3"),
+            )
+            assertTrue(
+                "Missing week in mesoSub for ${locale.languageTag}: $mesoSub",
+                normalizeDigits(mesoSub).contains("2") && normalizeDigits(mesoSub).contains("6"),
+            )
+            assertTrue(
+                "Missing RPE in deloadSummary for ${locale.languageTag}: $deloadSummary",
+                deloadSummary.contains("8.5"),
+            )
+            assertTrue(
+                "Missing RPE/count in normalSummary for ${locale.languageTag}: $normalSummary",
+                normalSummary.contains("8.0") && normalizeDigits(normalSummary).contains("5"),
+            )
+            assertTrue(
+                "Missing fatigue score in deloadHeadline for ${locale.languageTag}: $deloadHeadline",
+                normalizeDigits(deloadHeadline).contains("78"),
             )
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
             assertNotEquals("Untranslated workout_start_btn for ${locale.languageTag}", enWorkoutStart, workoutStart)
             assertNotEquals("Untranslated sub_title for ${locale.languageTag}", enSubTitle, subTitle)
             assertNotEquals("Untranslated routine_group_ppl for ${locale.languageTag}", enPplGroup, pplGroup)
+        }
+    }
+
+    private fun normalizeDigits(text: String): String = buildString(text.length) {
+        for (ch in text) {
+            when (ch) {
+                in '\u0660'..'\u0669' -> append(('0'.code + (ch.code - '\u0660'.code)).toChar())
+                in '\u06F0'..'\u06F9' -> append(('0'.code + (ch.code - '\u06F0'.code)).toChar())
+                else -> append(ch)
+            }
         }
     }
 }

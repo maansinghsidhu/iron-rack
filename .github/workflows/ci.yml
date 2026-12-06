@@ -34,9 +34,9 @@ jobs:
         run: chmod +x gradlew
 
       - name: Fast static analysis, lint & dual-flavor unit tests
-        run: >-
-          ./gradlew spotlessCheck detekt lintFossDebug
-          testFossDebugUnitTest testPlayDebugUnitTest --no-daemon
+        run: |
+          ./gradlew spotlessCheck detekt lintFossDebug --no-daemon
+          ./gradlew testFossDebugUnitTest testPlayDebugUnitTest --no-daemon
 
       - name: Upload Lint Report on failure
         if: failure()

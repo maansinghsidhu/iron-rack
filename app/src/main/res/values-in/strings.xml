@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">Lampu Hijau: Beban Progresif Agresif</string>
     <string name="coach_headline_steady">Progresi Linear Stabil</string>
     <string name="coach_summary_baseline">Catat 2–3 sesi dengan tag RPE agar IronRack dapat mendeteksi tren beban progresif, stagnasi, dan waktu deload optimal.</string>
-    <string name="coach_summary_deload" formatted="false">Rata-rata RPE kerja (%1$s) dan kelelahan terakumulasi menandakan perlunya deload 5–7 hari pada intensitas 65% dan setengah volume sebelum mengejar PR baru.</string>
+    <string name="coach_summary_deload">Rata-rata RPE kerja (%1$s) dan kelelahan terakumulasi menandakan perlunya deload 5–7 hari pada intensitas 65%% dan setengah volume sebelum mengejar PR baru.</string>
     <string name="coach_summary_normal">Rata-rata RPE kerja adalah %1$s dalam %2$d sesi terakhir. Target beban progresif siap untuk minggu depan.</string>
     <string name="coach_target_baseline">Dasar</string>
 

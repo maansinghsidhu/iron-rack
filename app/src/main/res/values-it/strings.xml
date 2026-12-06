@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">Via Libera: Sovraccarico Aggressivo</string>
     <string name="coach_headline_steady">Progressione Lineare Costante</string>
     <string name="coach_summary_baseline">Registra 2–3 sessioni con tag RPE affinché IronRack rilevi trend di sovraccarico, stalli e tempi ottimali di scarico.</string>
-    <string name="coach_summary_deload" formatted="false">L\'RPE medio (%1$s) e la fatica accumulata indicano uno scarico di 5–7 giorni al 65% d\'intensità e metà volume prima di puntare a nuovi PR.</string>
+    <string name="coach_summary_deload">L\'RPE medio (%1$s) e la fatica accumulata indicano uno scarico di 5–7 giorni al 65%% d\'intensità e metà volume prima di puntare a nuovi PR.</string>
     <string name="coach_summary_normal">L\'RPE medio è %1$s su %2$d sessioni recenti. Gli obiettivi di sovraccarico progressivo sono pronti per la prossima settimana.</string>
     <string name="coach_target_baseline">Base</string>
 

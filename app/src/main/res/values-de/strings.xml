@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">Grünes Licht: Aggressive Steigerung</string>
     <string name="coach_headline_steady">Stetige lineare Progression</string>
     <string name="coach_summary_baseline">Logge 2–3 Einheiten mit RPE-Werten, damit IronRack Überlastungstrends, Plateaus und das ideale Deload-Timing erkennt.</string>
-    <string name="coach_summary_deload" formatted="false">Durchschnittliche Arbeits-RPE (%1$s) und angesammelte Ermüdung sprechen für einen 5–7-tägigen Deload mit 65% Intensität und halbem Volumen vor neuen PRs.</string>
+    <string name="coach_summary_deload">Durchschnittliche Arbeits-RPE (%1$s) und angesammelte Ermüdung sprechen für einen 5–7-tägigen Deload mit 65%% Intensität und halbem Volumen vor neuen PRs.</string>
     <string name="coach_summary_normal">Durchschnittliche Arbeits-RPE liegt bei %1$s über %2$d aktuelle Einheiten. Ziele für progressive Überlastung nächste Woche sind bereit.</string>
     <string name="coach_target_baseline">Basislinie</string>
 

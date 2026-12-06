@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">Feu vert : surcharge agressive</string>
     <string name="coach_headline_steady">Progression linéaire régulière</string>
     <string name="coach_summary_baseline">Enregistrez 2–3 séances avec tags RPE pour qu\'IronRack détecte les tendances de surcharge, plateaux et décharges optimales.</string>
-    <string name="coach_summary_deload" formatted="false">Le RPE moyen de travail (%1$s) et la fatigue accumulée indiquent une décharge de 5–7 jours à 65% d\'intensité et demi-volume avant de viser de nouveaux PR.</string>
+    <string name="coach_summary_deload">Le RPE moyen de travail (%1$s) et la fatigue accumulée indiquent une décharge de 5–7 jours à 65%% d\'intensité et demi-volume avant de viser de nouveaux PR.</string>
     <string name="coach_summary_normal">Le RPE moyen de travail est de %1$s sur %2$d séances récentes. Les objectifs de surcharge pour la semaine prochaine sont prêts.</string>
     <string name="coach_target_baseline">Base</string>
 

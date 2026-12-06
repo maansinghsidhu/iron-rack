@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">الضوء الأخضر: زيادة حمل قوية</string>
     <string name="coach_headline_steady">تقدّم خطي ثابت</string>
     <string name="coach_summary_baseline">سجّل 2–3 جلسات مع وسوم RPE ليتمكن أيرون راك من رصد اتجاهات الحمل التدريجي والثبات وتوقيت التفريغ المثالي.</string>
-    <string name="coach_summary_deload" formatted="false">يشير متوسط RPE الفعلي (%1$s) والإجهاد المتراكم إلى الحاجة لتفريغ لمدة 5–7 أيام بشدة 65% ونصف الحجم قبل كسر أرقام جديدة.</string>
+    <string name="coach_summary_deload">يشير متوسط RPE الفعلي (%1$s) والإجهاد المتراكم إلى الحاجة لتفريغ لمدة 5–7 أيام بشدة 65%% ونصف الحجم قبل كسر أرقام جديدة.</string>
     <string name="coach_summary_normal">متوسط RPE الفعلي هو %1$s خلال آخر %2$d جلسات. أهداف الحمل التدريجي جاهزة للأسبوع القادم.</string>
     <string name="coach_target_baseline">أساسي</string>
 

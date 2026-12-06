@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">ग्रीन लाइट: आक्रामक ओवरलोड</string>
     <string name="coach_headline_steady">स्थिर लीनियर प्रोग्रेशन</string>
     <string name="coach_summary_baseline">RPE टैग के साथ 2–3 सत्र लॉग करें ताकि आयरन रैक प्रोग्रेसिव ओवरलोड रुझान, पठार और सटीक डिलोड समय पहचान सके।</string>
-    <string name="coach_summary_deload" formatted="false">औसत वर्किंग RPE (%1$s) और संचित थकान नए PR की ओर बढ़ने से पहले 65% तीव्रता और आधे वॉल्यूम पर 5–7 दिन के डिलोड का संकेत देते हैं।</string>
+    <string name="coach_summary_deload">औसत वर्किंग RPE (%1$s) और संचित थकान नए PR की ओर बढ़ने से पहले 65%% तीव्रता और आधे वॉल्यूम पर 5–7 दिन के डिलोड का संकेत देते हैं।</string>
     <string name="coach_summary_normal">हालिया %2$d सत्रों में औसत वर्किंग RPE %1$s है। अगले सप्ताह के लिए प्रोग्रेसिव ओवरलोड लक्ष्य तैयार हैं।</string>
     <string name="coach_target_baseline">बेसलाइन</string>
 

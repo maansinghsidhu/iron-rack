@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">청신호: 적극적인 증량 가능</string>
     <string name="coach_headline_steady">안정적인 선형 증가세</string>
     <string name="coach_summary_baseline">RPE 태그와 함께 2~3회 세션을 기록하면 아이언랙이 점진적 과부하 추세, 정체기, 최적의 디로드 시점을 분석해 줍니다.</string>
-    <string name="coach_summary_deload" formatted="false">평균 본 세트 RPE (%1$s)와 누적 피로도를 볼 때, 새 PR에 도전하기 전 강도 65%, 볼륨 절반으로 5~7일간 디로드하는 것이 좋습니다.</string>
+    <string name="coach_summary_deload">평균 본 세트 RPE (%1$s)와 누적 피로도를 볼 때, 새 PR에 도전하기 전 강도 65%%, 볼륨 절반으로 5~7일간 디로드하는 것이 좋습니다.</string>
     <string name="coach_summary_normal">최근 %2$d회 세션의 평균 본 세트 RPE는 %1$s입니다. 다음 주 점진적 과부하 목표가 준비되었습니다.</string>
     <string name="coach_target_baseline">기준</string>
 

@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">状态极佳：可积极加重</string>
     <string name="coach_headline_steady">稳步线性进阶</string>
     <string name="coach_summary_baseline">记录 2–3 次带 RPE 标记的训练，铁架即可为您识别渐进超负荷趋势、平台期与最佳减载时机。</string>
-    <string name="coach_summary_deload" formatted="false">平均正式组 RPE (%1$s) 与累积疲劳表明，冲击新 PR 前建议采用 65% 强度与半数容量进行 5–7 天减载。</string>
+    <string name="coach_summary_deload">平均正式组 RPE (%1$s) 与累积疲劳表明，冲击新 PR 前建议采用 65%% 强度与半数容量进行 5–7 天减载。</string>
     <string name="coach_summary_normal">近 %2$d 次训练的平均正式组 RPE 为 %1$s。下周渐进超负荷目标已就绪。</string>
     <string name="coach_target_baseline">基准</string>
 
