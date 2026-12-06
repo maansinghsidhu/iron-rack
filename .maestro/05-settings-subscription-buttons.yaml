@@ -189,7 +189,7 @@ appId: io.appfactory.ironrack
     direction: DOWN
 - tapOn:
     id: "btn_open_licenses"
-- assertVisible: "Open Source Licenses"
+- assertVisible: "Open-Source Licenses"
 - tapOn: "Close"
 - tapOn:
     id: "btn_rate_app"

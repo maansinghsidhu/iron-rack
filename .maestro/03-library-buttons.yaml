@@ -32,9 +32,7 @@ appId: io.appfactory.ironrack
 - tapOn:
     id: "btn_library_add_conventional_deadlift"
 - tapOn:
-    id: "input_library_search"
-- eraseText: 32
-- hideKeyboard
+    id: "btn_clear_library_search"
 - takeScreenshot: "maestro-artifacts/buttons/29_library_add_to_workout"
 
 - tapOn:
@@ -66,9 +64,7 @@ appId: io.appfactory.ironrack
 - assertVisible: "Belt Squat"
 - takeScreenshot: "maestro-artifacts/buttons/30_library_custom_exercise_saved"
 - tapOn:
-    id: "input_library_search"
-- eraseText: 15
-- hideKeyboard
+    id: "btn_clear_library_search"
 
 - tapOn:
     id: "btn_add_custom_routine"
@@ -89,6 +85,10 @@ appId: io.appfactory.ironrack
 - tapOn:
     id: "tab_workout"
 - assertVisible: "Conventional Barbell Deadlift"
+- scrollUntilVisible:
+    element:
+      id: "btn_discard_workout"
+    direction: UP
 - tapOn:
     id: "btn_discard_workout"
 - tapOn:

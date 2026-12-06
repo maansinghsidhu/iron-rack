@@ -308,7 +308,7 @@
 
     <!-- Settings Screen & Dialogs -->
     <string name="settings_title">設定＆保管庫</string>
-    <string name="settings_foss_header" formatted="false">100%オフライン＆ローカルプライバシー</string>
+    <string name="settings_foss_header" formatted="false">100%オフライン＆ローカル保護</string>
     <string name="settings_foss_desc">FOSS版：ネットワーク権限ゼロ、テレメトリゼロ、クラウド依存ゼロ。</string>
     <string name="settings_foss_backup_btn">ローカルJSONバックアップを作成</string>
     <string name="settings_account_header">アカウント＆クラウド同期</string>

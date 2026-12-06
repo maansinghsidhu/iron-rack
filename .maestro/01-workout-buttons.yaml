@@ -64,6 +64,10 @@ appId: io.appfactory.ironrack
     id: "active_workout_card"
 - takeScreenshot: "maestro-artifacts/buttons/07_workout_routine_started"
 
+- scrollUntilVisible:
+    element:
+      id: "btn_discard_workout"
+    direction: UP
 - tapOn:
     id: "btn_discard_workout"
 - assertVisible:
@@ -72,6 +76,10 @@ appId: io.appfactory.ironrack
     id: "btn_keep_lifting"
 - assertVisible:
     id: "active_workout_card"
+- scrollUntilVisible:
+    element:
+      id: "btn_discard_workout"
+    direction: UP
 - tapOn:
     id: "btn_discard_workout"
 - tapOn:
