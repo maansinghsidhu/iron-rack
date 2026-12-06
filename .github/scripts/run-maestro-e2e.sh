@@ -31,10 +31,14 @@ REC_PID=$!
 
 MAESTRO_EXIT=0
 if [ -d ".maestro" ] && [ -n "$(find .maestro -maxdepth 1 \( -name '*.yaml' -o -name '*.yml' \))" ]; then
+  rm -rf maestro-artifacts/raw-buttons maestro-artifacts/debug
   maestro test .maestro/ \
     --format junit \
     --output maestro-artifacts/maestro-report.xml \
+    --test-output-dir maestro-artifacts/raw-buttons \
     --debug-output maestro-artifacts/debug || MAESTRO_EXIT=$?
+  find maestro-artifacts/raw-buttons maestro-artifacts/debug "$HOME/.maestro/tests" \
+    -type f -name '[0-9][0-9]_*.png' -exec cp -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
 else
   echo "::error::No .maestro/*.yaml flows found!"
   MAESTRO_EXIT=1
@@ -57,18 +61,27 @@ for LOCALE in "${LOCALES[@]}"; do
   ACTUAL_LOCALE=$(adb shell cmd locale get-app-locales "$APP_ID" | tr -d '\r')
   echo "Applied per-app locale: $ACTUAL_LOCALE"
 
-  rm -f maestro-artifacts/i18n/tmp_01_home.png maestro-artifacts/i18n/tmp_02_settings.png
-  maestro test .github/scripts/maestro-i18n-capture.yaml || I18N_EXIT=$?
+  rm -rf maestro-artifacts/raw-i18n
+  maestro test .github/scripts/maestro-i18n-capture.yaml \
+    --test-output-dir maestro-artifacts/raw-i18n || I18N_EXIT=$?
 
-  if [ -f "maestro-artifacts/i18n/tmp_01_home.png" ]; then
-    mv "maestro-artifacts/i18n/tmp_01_home.png" "maestro-artifacts/i18n/${LOCALE}_01_home.png"
+  HOME_SHOT=$(find maestro-artifacts/raw-i18n "$HOME/.maestro/tests" -type f -name 'tmp_01_home.png' 2>/dev/null | head -n 1 || true)
+  SETTINGS_SHOT=$(find maestro-artifacts/raw-i18n "$HOME/.maestro/tests" -type f -name 'tmp_02_settings.png' 2>/dev/null | head -n 1 || true)
+  if [ -n "$HOME_SHOT" ] && [ -f "$HOME_SHOT" ]; then
+    mv -f "$HOME_SHOT" "maestro-artifacts/i18n/${LOCALE}_01_home.png"
   else
-    adb exec-out screencap -p > "maestro-artifacts/i18n/${LOCALE}_01_home.png" || true
+    echo "::warning::tmp_01_home.png not found for locale $LOCALE"
   fi
-  if [ -f "maestro-artifacts/i18n/tmp_02_settings.png" ]; then
-    mv "maestro-artifacts/i18n/tmp_02_settings.png" "maestro-artifacts/i18n/${LOCALE}_02_settings.png"
+  if [ -n "$SETTINGS_SHOT" ] && [ -f "$SETTINGS_SHOT" ]; then
+    mv -f "$SETTINGS_SHOT" "maestro-artifacts/i18n/${LOCALE}_02_settings.png"
+  else
+    adb exec-out screencap -p > "maestro-artifacts/i18n/${LOCALE}_02_settings.png" || true
   fi
+  rm -rf maestro-artifacts/raw-i18n "$HOME/.maestro/tests"
 done
+
+# Clean up raw maestro output dirs before artifact upload
+rm -rf maestro-artifacts/raw-buttons
 
 # Reset app locale back to system default
 adb shell cmd locale set-app-locales "$APP_ID" --locales "" || true
@@ -78,8 +91,18 @@ echo "=== Generating Contact Sheets ==="
 python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet pillow
 python3 .github/scripts/generate_contact_sheets.py
 
-echo "Button screenshots count: $(find maestro-artifacts/buttons -name '*.png' | wc -l)"
-echo "i18n screenshots count: $(find maestro-artifacts/i18n -name '*.png' | wc -l)"
+BUTTON_COUNT=$(find maestro-artifacts/buttons -name '*.png' | wc -l)
+I18N_COUNT=$(find maestro-artifacts/i18n -name '*.png' | wc -l)
+echo "Button screenshots count: $BUTTON_COUNT"
+echo "i18n screenshots count: $I18N_COUNT"
+if [ "$MAESTRO_EXIT" -eq 0 ] && [ "$BUTTON_COUNT" -lt 50 ]; then
+  echo "::error::Expected at least 50 button screenshots, found $BUTTON_COUNT"
+  exit 1
+fi
+if [ "$I18N_COUNT" -lt 26 ]; then
+  echo "::error::Expected 26 i18n screenshots (13 locales x 2), found $I18N_COUNT"
+  exit 1
+fi
 
 # Capture full logcat and assert zero fatal crashes for our app package
 adb logcat -d > maestro-artifacts/logcat.txt || true

@@ -39,10 +39,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ironrack.R
@@ -274,7 +277,7 @@ private val customEquipChoices =
         EquipmentType.BODYWEIGHT,
     )
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 private fun AddCustomExerciseDialog(
     onConfirm: (String, MuscleGroup, EquipmentType, String) -> Unit,
@@ -289,6 +292,7 @@ private fun AddCustomExerciseDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.library_dialog_exercise_title)) },
         text = {
             Column(
@@ -353,6 +357,7 @@ private fun AddCustomExerciseDialog(
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun AddCustomRoutineDialog(
     exercises: List<Exercise>,
@@ -380,6 +385,7 @@ private fun AddCustomRoutineDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.library_dialog_routine_title)) },
         text = {
             CustomRoutineDialogContent(

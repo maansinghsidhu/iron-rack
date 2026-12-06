@@ -6,6 +6,10 @@ appId: io.appfactory.ironrack
     id: "onboarding_card"
 - tapOn:
     id: "btn_onboarding_demo_log"
+- scrollUntilVisible:
+    element:
+      text: "RECENT SESSIONS (3)"
+    direction: DOWN
 - assertVisible: "RECENT SESSIONS (3)"
 
 - tapOn:
@@ -66,9 +70,17 @@ appId: io.appfactory.ironrack
     direction: DOWN
 - tapOn:
     id: "btn_advance_mesocycle_week"
+- scrollUntilVisible:
+    element:
+      text: ".*Week 3/6.*"
+    direction: UP
 - assertVisible: ".*Week 3/6.*"
 - takeScreenshot: "maestro-artifacts/buttons/37_analytics_meso_next_week"
 
+- scrollUntilVisible:
+    element:
+      id: "btn_edit_mesocycle"
+    direction: DOWN
 - tapOn:
     id: "btn_edit_mesocycle"
 - assertVisible:
@@ -77,9 +89,17 @@ appId: io.appfactory.ironrack
     id: "chip_meso_weeks_8"
 - tapOn:
     id: "btn_save_mesocycle"
+- scrollUntilVisible:
+    element:
+      text: ".*Week 3/8.*"
+    direction: UP
 - assertVisible: ".*Week 3/8.*"
 - takeScreenshot: "maestro-artifacts/buttons/38_analytics_meso_edited"
 
+- scrollUntilVisible:
+    element:
+      id: "btn_export_pdf_report"
+    direction: DOWN
 - tapOn:
     id: "btn_export_pdf_report"
 - waitForAnimationToEnd

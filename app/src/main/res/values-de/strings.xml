@@ -33,8 +33,8 @@
     <string name="nav_workout">Training</string>
     <string name="nav_plates">Scheiben</string>
     <string name="nav_library">Übungen</string>
-    <string name="nav_progress">Fortschritt</string>
-    <string name="nav_settings">Einstellungen</string>
+    <string name="nav_progress">Analyse</string>
+    <string name="nav_settings">Optionen</string>
 
     <!-- Common Actions & Badges -->
     <string name="action_cancel">Abbrechen</string>

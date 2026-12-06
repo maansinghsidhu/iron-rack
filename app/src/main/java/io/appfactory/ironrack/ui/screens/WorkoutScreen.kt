@@ -43,11 +43,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -152,6 +155,7 @@ fun WorkoutScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, mo
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun WorkoutDialogs(
     showExercisePicker: Boolean,
@@ -176,6 +180,7 @@ private fun WorkoutDialogs(
     pendingDeleteSessionId?.let { sessionId ->
         AlertDialog(
             onDismissRequest = onDismissDelete,
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
             title = { Text(stringResource(R.string.workout_delete_dialog_title)) },
             text = { Text(stringResource(R.string.workout_delete_dialog_body)) },
             confirmButton = {
@@ -198,6 +203,7 @@ private fun WorkoutDialogs(
     if (confirmDiscardWorkout) {
         AlertDialog(
             onDismissRequest = onDismissDiscard,
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
             title = { Text(stringResource(R.string.workout_discard_dialog_title)) },
             text = { Text(stringResource(R.string.workout_discard_dialog_body)) },
             confirmButton = {
@@ -765,6 +771,7 @@ private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDe
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun ExercisePickerDialog(exercises: List<Exercise>, onSelect: (Exercise) -> Unit, onDismiss: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
@@ -788,6 +795,7 @@ private fun ExercisePickerDialog(exercises: List<Exercise>, onSelect: (Exercise)
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.workout_add_exercise_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

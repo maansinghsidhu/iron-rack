@@ -328,7 +328,7 @@
     <string name="settings_sub_header">الاشتراك والخطة</string>
     <string name="settings_sub_free_title">الأساسية المجانية</string>
     <string name="settings_sub_pro_desc">مخطط الدورات، خريطة التوازن، المدرب الذكي وتقارير PDF مفعّلة.</string>
-    <string name="settings_sub_free_desc">قارن بين الخطة المجانية وخطة Pro للدورة المتوسطة والمدرب الذكي والنسخ المشفّر.</string>
+    <string name="settings_sub_free_desc">قارن بين الخطة المجانية وخطة Pro للتدريب المرحلي والمدرب الذكي والنسخ المشفّر.</string>
     <string name="settings_sub_manage">إدارة الخطة والميزات</string>
     <string name="settings_sub_compare">مقارنة الخطط والترقية</string>
     <string name="settings_training_header">تفضيلات التدريب</string>

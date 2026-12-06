@@ -34,7 +34,7 @@
     <string name="nav_plates">Dischi</string>
     <string name="nav_library">Esercizi</string>
     <string name="nav_progress">Progressi</string>
-    <string name="nav_settings">Impostazioni</string>
+    <string name="nav_settings">Opzioni</string>
 
     <!-- Common Actions & Badges -->
     <string name="action_cancel">Annulla</string>

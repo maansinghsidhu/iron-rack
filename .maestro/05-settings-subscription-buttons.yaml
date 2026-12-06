@@ -200,6 +200,13 @@ appId: io.appfactory.ironrack
         id: "settings_screen"
     commands:
       - pressKey: back
+- runFlow:
+    when:
+      notVisible:
+        id: "settings_screen"
+    commands:
+      - launchApp:
+          clearState: false
 - tapOn:
     id: "btn_share_app"
 - waitForAnimationToEnd
@@ -209,6 +216,13 @@ appId: io.appfactory.ironrack
         id: "settings_screen"
     commands:
       - pressKey: back
+- runFlow:
+    when:
+      notVisible:
+        id: "settings_screen"
+    commands:
+      - launchApp:
+          clearState: false
 - tapOn:
     id: "btn_send_feedback"
 - waitForAnimationToEnd
@@ -218,6 +232,13 @@ appId: io.appfactory.ironrack
         id: "settings_screen"
     commands:
       - pressKey: back
+- runFlow:
+    when:
+      notVisible:
+        id: "settings_screen"
+    commands:
+      - launchApp:
+          clearState: false
 - takeScreenshot: "maestro-artifacts/buttons/54_settings_about_growth"
 
 - scrollUntilVisible:

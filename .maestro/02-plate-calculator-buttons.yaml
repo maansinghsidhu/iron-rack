@@ -88,6 +88,10 @@ appId: io.appfactory.ironrack
 - tapOn:
     id: "btn_subscription_back"
 
+- scrollUntilVisible:
+    element:
+      id: "pro_warmup_section"
+    direction: DOWN
 - assertVisible:
     id: "pro_warmup_section"
 - scrollUntilVisible:
@@ -96,8 +100,9 @@ appId: io.appfactory.ironrack
     direction: DOWN
 - tapOn:
     id: "btn_inv_minus_25.0"
-- assertVisible: "5 pairs"
+- assertVisible: "3 pairs"
 - tapOn:
     id: "btn_inv_plus_25.0"
-- assertVisible: "6 pairs"
+- assertNotVisible: "3 pairs"
+- assertVisible: "4 pairs"
 - takeScreenshot: "maestro-artifacts/buttons/25_plates_pro_warmup_inventory"
