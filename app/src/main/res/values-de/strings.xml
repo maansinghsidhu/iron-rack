@@ -33,8 +33,8 @@
     <string name="nav_workout">Training</string>
     <string name="nav_plates">Scheiben</string>
     <string name="nav_library">Übungen</string>
-    <string name="nav_progress">Fortschritt</string>
-    <string name="nav_settings">Einstellungen</string>
+    <string name="nav_progress">Analyse</string>
+    <string name="nav_settings">Optionen</string>
 
     <!-- Common Actions & Badges -->
     <string name="action_cancel">Abbrechen</string>
@@ -97,7 +97,7 @@
 
     <!-- Volume Zones -->
     <string name="zone_under_mev">Unter MEV</string>
-    <string name="zone_optimal_mav">Optimal MAV</string>
+    <string name="zone_optimal_mav">Optimaler MAV</string>
     <string name="zone_near_mrv">Nahe MRV</string>
     <string name="zone_over_mrv">Über MRV</string>
 
@@ -105,7 +105,7 @@
     <string name="workout_subtitle">SCHMIEDEEISEN-LOGBUCH · OFFLINE</string>
     <string name="workout_kpi_tonnage">7T TONNAGE</string>
     <string name="workout_kpi_sessions">EINHEITEN</string>
-    <string name="workout_kpi_prs">PRS</string>
+    <string name="workout_kpi_prs">REKORDE</string>
     <string name="workout_onboarding_title">Willkommen am Rack</string>
     <string name="workout_onboarding_body">Keine Abos, keine Cloud-Bindung. Logge Sätze offline, belade Wettkampfscheiben visuell und verfolge deine progressive Überlastung.</string>
     <string name="workout_onboarding_first_lift">Erstes Training</string>
@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">Grünes Licht: Aggressive Steigerung</string>
     <string name="coach_headline_steady">Stetige lineare Progression</string>
     <string name="coach_summary_baseline">Logge 2–3 Einheiten mit RPE-Werten, damit IronRack Überlastungstrends, Plateaus und das ideale Deload-Timing erkennt.</string>
-    <string name="coach_summary_deload" formatted="false">Durchschnittliche Arbeits-RPE (%1$s) und angesammelte Ermüdung sprechen für einen 5–7-tägigen Deload mit 65% Intensität und halbem Volumen vor neuen PRs.</string>
+    <string name="coach_summary_deload">Durchschnittliche Arbeits-RPE (%1$s) und angesammelte Ermüdung sprechen für einen 5–7-tägigen Deload mit 65%% Intensität und halbem Volumen vor neuen PRs.</string>
     <string name="coach_summary_normal">Durchschnittliche Arbeits-RPE liegt bei %1$s über %2$d aktuelle Einheiten. Ziele für progressive Überlastung nächste Woche sind bereit.</string>
     <string name="coach_target_baseline">Basislinie</string>
 
@@ -539,10 +539,10 @@
     <string name="exercise_trap_bar_deadlift">Trap-Bar-Kreuzheben</string>
     <string name="exercise_hack_squat">Hackenschmidt-Kniebeuge-Maschine</string>
     <string name="exercise_leg_press">45-Grad-Beinpresse</string>
-    <string name="exercise_pendulum_squat">Pendulum Squat</string>
+    <string name="exercise_pendulum_squat">Pendelsquat</string>
     <string name="exercise_leg_extension">Sitzender Beinstrecker</string>
     <string name="exercise_bulgarian_split_squat">Bulgarische Kniebeugen</string>
-    <string name="exercise_goblet_squat">Goblet Squat</string>
+    <string name="exercise_goblet_squat">Goblet Squat (Kelch-Kniebeuge)</string>
     <string name="exercise_db_walking_lunge">Gehende Ausfallschritte mit Kurzhanteln</string>
     <string name="exercise_db_step_up">Step-Ups mit Kurzhanteln</string>
     <string name="exercise_sissy_squat">Körpergewicht-Sissy-Squat</string>
@@ -555,7 +555,7 @@
     <string name="exercise_single_leg_db_rdl">Einbeiniges Rumänisches Kreuzheben (KH)</string>
     <string name="exercise_lying_leg_curl">Beinbeuger liegend</string>
     <string name="exercise_seated_leg_curl">Beinbeuger sitzend</string>
-    <string name="exercise_nordic_hamstring_curl">Nordic Hamstring Curl</string>
+    <string name="exercise_nordic_hamstring_curl">Nordic Hamstring Curl (Beinbeuger)</string>
     <string name="exercise_glute_ham_raise">Glute-Ham-Raise</string>
     <string name="exercise_cable_pull_through">Kabel-Pull-Through</string>
     <string name="exercise_cable_glute_kickback">Kickbacks am Kabelzug</string>
@@ -576,7 +576,7 @@
     <string name="exercise_reverse_pec_deck">Reverse Butterfly am Gerät</string>
     <string name="exercise_machine_shoulder_press">Schulterpresse am Gerät</string>
     <string name="exercise_upright_barbell_row">Breites aufrechtes Rudern</string>
-    <string name="exercise_kb_clean_and_press">Kettlebell Clean &amp; Press</string>
+    <string name="exercise_kb_clean_and_press">Kettlebell Umsetzen &amp; Drücken</string>
     <string name="exercise_barbell_curl">Stehende Langhantel-Curls</string>
     <string name="exercise_ez_bar_curl">Stehende SZ-Stangen-Curls</string>
     <string name="exercise_ez_preacher_curl">Scott-Curls mit SZ-Stange</string>
@@ -601,7 +601,7 @@
     <string name="exercise_pallof_press">Pallof Press am Kabelzug</string>
     <string name="exercise_cable_woodchop">Woodchopper am Kabelzug</string>
     <string name="exercise_weighted_plank">Unterarmstütz mit Zusatzgewicht</string>
-    <string name="exercise_dragon_flag">Dragon Flag Progression</string>
+    <string name="exercise_dragon_flag">Dragon-Flag-Progression</string>
     <string name="exercise_decline_sit_up">Negativ-Sit-Ups mit Zusatzgewicht</string>
     <string name="exercise_standing_calf_raise">Wadenheben stehend</string>
     <string name="exercise_seated_calf_raise">Wadenheben sitzend</string>
@@ -615,5 +615,5 @@
     <string name="exercise_barbell_wrist_curl">Handgelenk-Curls mit Langhantel</string>
     <string name="exercise_reverse_ez_curl">Reverse-Curls mit SZ-Stange</string>
     <string name="exercise_dead_hang">Zeitgestütztes Aushängen (Dead Hang)</string>
-    <string name="exercise_kb_goblet_carry">Kettlebell Suitcase Carry</string>
+    <string name="exercise_kb_goblet_carry">Kettlebell Koffertragen</string>
 </resources>

@@ -97,7 +97,7 @@
 
     <!-- Volume Zones -->
     <string name="zone_under_mev">MEV Altı</string>
-    <string name="zone_optimal_mav">Optimal MAV</string>
+    <string name="zone_optimal_mav">En İyi MAV</string>
     <string name="zone_near_mrv">MRV Yakını</string>
     <string name="zone_over_mrv">MRV Üstü</string>
 
@@ -148,7 +148,7 @@
     <string name="plates_target_load">HEDEF AĞIRLIK</string>
     <string name="plates_delta">Fark %1$s</string>
     <string name="plates_bar_collars_header">BAR &amp; KİLİTLER</string>
-    <string name="plates_bar_chip">Bar %1$s</string>
+    <string name="plates_bar_chip">Halter %1$s</string>
     <string name="plates_collars_kg">Yarışma Kilidi (+5kg)</string>
     <string name="plates_collars_lb">Yarışma Kilidi (+10lb)</string>
     <string name="plates_quick_rest_header">HIZLI DİNLENME SAYACI</string>
@@ -187,11 +187,11 @@
 
     <!-- Analytics Screen -->
     <string name="analytics_title">ARTAN YÜKLEME &amp; 1RM</string>
-    <string name="analytics_feat_squat">Back Squat</string>
-    <string name="analytics_feat_bench">Bench Press</string>
-    <string name="analytics_feat_deadlift">Deadlift</string>
+    <string name="analytics_feat_squat">Arka Squat</string>
+    <string name="analytics_feat_bench">Bench Press (Göğüs)</string>
+    <string name="analytics_feat_deadlift">Deadlift (Yer Çekiş)</string>
     <string name="analytics_feat_ohp">Overhead Press</string>
-    <string name="analytics_feat_row">Barbell Row</string>
+    <string name="analytics_feat_row">Halter Kürek</string>
     <string name="analytics_est_1rm">Tahm. 1RM: %1$s</string>
     <string name="analytics_no_history">Henüz geçmiş yok</string>
     <string name="analytics_empty_chart">Tahmini 1RM ve tonaj gelişimini grafikte görmek için %1$s çalışma setlerini kaydedin.</string>
@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">Yeşil Işık: Agresif Yükleme</string>
     <string name="coach_headline_steady">Düzenli Doğrusal İlerleme</string>
     <string name="coach_summary_baseline">IronRack\'in artan yükleme eğilimlerini, platoları ve ideal deload zamanlamasını tespit edebilmesi için RPE etiketli 2–3 antrenman kaydedin.</string>
-    <string name="coach_summary_deload" formatted="false">Ortalama çalışma RPE\'si (%1$s) ve biriken yorgunluk, yeni rekorlara geçmeden önce %65 yoğunlukta ve yarı hacimde 5–7 günlük bir deload öneriyor.</string>
+    <string name="coach_summary_deload">Ortalama çalışma RPE\'si (%1$s) ve biriken yorgunluk, yeni rekorlara geçmeden önce %%65 yoğunlukta ve yarı hacimde 5–7 günlük bir deload öneriyor.</string>
     <string name="coach_summary_normal">Son %2$d antrenmandaki ortalama çalışma RPE\'si %1$s. Gelecek hafta için artan yükleme hedefleri hazır.</string>
     <string name="coach_target_baseline">Temel</string>
 
@@ -269,7 +269,7 @@
     <string name="auth_forgot_send">Bağlantı Gönder</string>
 
     <!-- Subscription Screen -->
-    <string name="sub_title">IRONRACK PLAN &amp; PRO</string>
+    <string name="sub_title">IRONRACK PLAN VE PRO</string>
     <string name="sub_subtitle">Baskısız antrenman araçları — temel kayıt her zaman ücretsiz</string>
     <string name="sub_plan_pro_title">IronRack Pro</string>
     <string name="sub_plan_free_title">Ücretsiz Temel Plan</string>
@@ -492,17 +492,17 @@
     <string name="exercise_cue_overhead_press">Kalçaları sıkın, başın üstüne düz itin, tepe noktada başı öne alın.</string>
 
     <!-- Built-in Exercises (124) -->
-    <string name="exercise_barbell_bench_press">Barbell Bench Press</string>
-    <string name="exercise_incline_barbell_bench">Incline Barbell Bench Press</string>
-    <string name="exercise_decline_barbell_bench">Decline Barbell Bench Press</string>
+    <string name="exercise_barbell_bench_press">Halter Bench Press</string>
+    <string name="exercise_incline_barbell_bench">Eğimli Halter Bench Press</string>
+    <string name="exercise_decline_barbell_bench">Aşağı Eğimli Halter Bench Press</string>
     <string name="exercise_close_grip_bench">Dar Tutuş Barbell Bench Press</string>
-    <string name="exercise_spoto_press">Spoto Pause Bench Press</string>
-    <string name="exercise_floor_press">Barbell Floor Press</string>
-    <string name="exercise_db_bench_press">Dumbbell Flat Bench Press</string>
-    <string name="exercise_incline_db_press">Incline Dumbbell Press</string>
-    <string name="exercise_decline_db_press">Decline Dumbbell Press</string>
-    <string name="exercise_db_chest_fly">Dumbbell Chest Fly</string>
-    <string name="exercise_incline_db_fly">Incline Dumbbell Fly</string>
+    <string name="exercise_spoto_press">Spoto Duraklamalı Bench Press</string>
+    <string name="exercise_floor_press">Yerde Halter Press</string>
+    <string name="exercise_db_bench_press">Dambıl Düz Bench Press</string>
+    <string name="exercise_incline_db_press">Eğimli Dambıl Press</string>
+    <string name="exercise_decline_db_press">Aşağı Eğimli Dambıl Press</string>
+    <string name="exercise_db_chest_fly">Dambıl Göğüs Açış</string>
+    <string name="exercise_incline_db_fly">Eğimli Dambıl Açış</string>
     <string name="exercise_cable_chest_fly">Ayakta Cable Chest Fly</string>
     <string name="exercise_low_to_high_cable_fly">Alttan Üste Cable Fly</string>
     <string name="exercise_pec_deck_fly">Pec Deck Makine Fly</string>
@@ -514,8 +514,8 @@
     <string name="exercise_barbell_row">Eğilerek Barbell Row</string>
     <string name="exercise_pendlay_row">Sıkı Form Pendlay Row</string>
     <string name="exercise_t_bar_row">Göğüs Destekli T-Bar Row</string>
-    <string name="exercise_seal_row">Barbell Seal Row</string>
-    <string name="exercise_rack_pull">Barbell Rack Pull</string>
+    <string name="exercise_seal_row">Sehpada Halter Kürek (Seal Row)</string>
+    <string name="exercise_rack_pull">Rack Pull (Yüksek Deadlift)</string>
     <string name="exercise_pull_up">Barfiks (Üstten Tutuş)</string>
     <string name="exercise_weighted_pull_up">Ağırlıklı Barfiks</string>
     <string name="exercise_chin_up">Ters Tutuş Barfiks (Chin-Up)</string>
@@ -530,40 +530,40 @@
     <string name="exercise_db_pullover">Dambıl Pullover</string>
     <string name="exercise_machine_high_row">Plaka Yüklü High Row</string>
     <string name="exercise_machine_low_row">Plaka Yüklü Low Row</string>
-    <string name="exercise_barbell_back_squat">Barbell Back Squat</string>
-    <string name="exercise_barbell_front_squat">Barbell Front Squat</string>
+    <string name="exercise_barbell_back_squat">Halter Arka Squat</string>
+    <string name="exercise_barbell_front_squat">Halter Ön Squat</string>
     <string name="exercise_pause_back_squat">Duraklamalı Back Squat</string>
-    <string name="exercise_box_squat">Barbell Box Squat</string>
-    <string name="exercise_zercher_squat">Barbell Zercher Squat</string>
-    <string name="exercise_barbell_split_squat">Barbell Split Squat</string>
+    <string name="exercise_box_squat">Kutu Üstü Halter Squat</string>
+    <string name="exercise_zercher_squat">Halter Zercher Squat</string>
+    <string name="exercise_barbell_split_squat">Halter Split Squat</string>
     <string name="exercise_trap_bar_deadlift">Trap Bar Deadlift</string>
     <string name="exercise_hack_squat">Hack Squat Makinesi</string>
     <string name="exercise_leg_press">45 Derece Leg Press</string>
-    <string name="exercise_pendulum_squat">Pendulum Squat</string>
+    <string name="exercise_pendulum_squat">Sarkaç Squat</string>
     <string name="exercise_leg_extension">Oturarak Leg Extension</string>
-    <string name="exercise_bulgarian_split_squat">Bulgarian Split Squat</string>
-    <string name="exercise_goblet_squat">Goblet Squat</string>
+    <string name="exercise_bulgarian_split_squat">Bulgar Split Squat</string>
+    <string name="exercise_goblet_squat">Goblet Squat (Önde Ağırlık)</string>
     <string name="exercise_db_walking_lunge">Dambıl Yürüyen Lunge</string>
     <string name="exercise_db_step_up">Dambıl Step-Up</string>
     <string name="exercise_sissy_squat">Vücut Ağırlığı Sissy Squat</string>
     <string name="exercise_romanian_deadlift">Barbell Romen Deadlift</string>
     <string name="exercise_stiff_leg_deadlift">Düz Bacak Deadlift</string>
-    <string name="exercise_sumo_deadlift">Sumo Barbell Deadlift</string>
-    <string name="exercise_good_morning">Barbell Good Morning</string>
-    <string name="exercise_barbell_hip_thrust">Barbell Hip Thrust</string>
+    <string name="exercise_sumo_deadlift">Sumo Halter Deadlift</string>
+    <string name="exercise_good_morning">Halter Good Morning</string>
+    <string name="exercise_barbell_hip_thrust">Halter Kalça İtişi (Hip Thrust)</string>
     <string name="exercise_db_rdl">Dambıl Romen Deadlift</string>
     <string name="exercise_single_leg_db_rdl">Tek Bacak Dambıl RDL</string>
     <string name="exercise_lying_leg_curl">Yatarak Leg Curl</string>
     <string name="exercise_seated_leg_curl">Oturarak Leg Curl</string>
-    <string name="exercise_nordic_hamstring_curl">Nordic Hamstring Curl</string>
-    <string name="exercise_glute_ham_raise">Glute-Ham Raise</string>
-    <string name="exercise_cable_pull_through">Cable Pull-Through</string>
+    <string name="exercise_nordic_hamstring_curl">Nordik Arka Bacak Bükme</string>
+    <string name="exercise_glute_ham_raise">Kalça-Arka Bacak Kaldırış</string>
+    <string name="exercise_cable_pull_through">Kablo Pull-Through</string>
     <string name="exercise_cable_glute_kickback">Cable Kalça Kickback</string>
     <string name="exercise_hip_abduction_machine">Kalça Abdüksiyon Makinesi</string>
     <string name="exercise_kettlebell_swing">Rus Kettlebell Swing</string>
     <string name="exercise_back_extension_45">45 Derece Ters Mekik (Back Ext.)</string>
-    <string name="exercise_overhead_press">Barbell Overhead Press</string>
-    <string name="exercise_push_press">Barbell Push Press</string>
+    <string name="exercise_overhead_press">Ayakta Halter Omuz İtiş</string>
+    <string name="exercise_push_press">İvmeli Halter Omuz İtiş</string>
     <string name="exercise_seated_barbell_ohp">Oturarak Barbell Omuz Press</string>
     <string name="exercise_landmine_press">Tek Kol Landmine Press</string>
     <string name="exercise_seated_db_ohp">Oturarak Dambıl Omuz Press</string>
@@ -573,22 +573,22 @@
     <string name="exercise_db_front_raise">Dambıl Ön Omuz Kaldırış</string>
     <string name="exercise_cable_lateral_raise">Kablo Yan Açış</string>
     <string name="exercise_cable_face_pull">Halatla Face Pull</string>
-    <string name="exercise_reverse_pec_deck">Reverse Pec Deck Fly</string>
+    <string name="exercise_reverse_pec_deck">Ters Pec Deck Arka Omuz</string>
     <string name="exercise_machine_shoulder_press">Makine Omuz Press</string>
     <string name="exercise_upright_barbell_row">Geniş Tutuş Upright Row</string>
-    <string name="exercise_kb_clean_and_press">Kettlebell Clean &amp; Press</string>
+    <string name="exercise_kb_clean_and_press">Kettlebell Çekiş ve Omuz İtiş</string>
     <string name="exercise_barbell_curl">Ayakta Barbell Curl</string>
     <string name="exercise_ez_bar_curl">Ayakta Z Bar Curl</string>
     <string name="exercise_ez_preacher_curl">Z Bar Scott Sehpası Curl</string>
     <string name="exercise_incline_db_curl">Eğik Sehpa Dambıl Curl</string>
     <string name="exercise_hammer_curl">Dambıl Hammer Curl</string>
-    <string name="exercise_concentration_curl">Concentration Curl</string>
+    <string name="exercise_concentration_curl">Konsantre Biseps Bükme</string>
     <string name="exercise_spider_curl">Dambıl Spider Curl</string>
     <string name="exercise_cable_rope_hammer_curl">Kablo Halat Hammer Curl</string>
     <string name="exercise_bayesian_cable_curl">Bayesian Kablo Curl</string>
     <string name="exercise_machine_preacher_curl">Makine Scott Curl</string>
     <string name="exercise_ez_skullcrusher">Z Bar Skullcrusher</string>
-    <string name="exercise_jm_press">Barbell JM Press</string>
+    <string name="exercise_jm_press">Halter JM Press</string>
     <string name="exercise_cable_rope_pushdown">Kablo Halat Triseps Pushdown</string>
     <string name="exercise_cable_bar_pushdown">Düz Bar Triseps Pushdown</string>
     <string name="exercise_overhead_cable_ext">Baş Üstü Kablo Triseps Uzatma</string>
@@ -608,9 +608,9 @@
     <string name="exercise_leg_press_calf_raise">Leg Press Baldır Kaldırma</string>
     <string name="exercise_donkey_calf_raise">Donkey Baldır Kaldırma</string>
     <string name="exercise_single_leg_db_calf">Tek Bacak Dambıl Baldır Kaldırma</string>
-    <string name="exercise_barbell_shrug">Barbell Power Shrug</string>
+    <string name="exercise_barbell_shrug">Halter Güç Omuz Silkme</string>
     <string name="exercise_db_shrug">Dambıl Shrug</string>
-    <string name="exercise_trap_bar_shrug">Trap Bar Shrug</string>
+    <string name="exercise_trap_bar_shrug">Trap Bar Omuz Silkme</string>
     <string name="exercise_farmers_walk">Ağır Farmer\'s Carry</string>
     <string name="exercise_barbell_wrist_curl">Barbell Bilek Curl</string>
     <string name="exercise_reverse_ez_curl">Ters Tutuş Z Bar Curl</string>

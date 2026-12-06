@@ -1,0 +1,320 @@
+appId: io.appfactory.ironrack
+---
+- launchApp:
+    clearState: true
+- assertVisible: "IRONRACK"
+- tapOn:
+    id: "tab_settings"
+- assertVisible:
+    id: "settings_screen"
+- takeScreenshot: "maestro-artifacts/buttons/42_settings_home"
+
+- tapOn:
+    id: "btn_foss_local_backup"
+- scrollUntilVisible:
+    element:
+      id: "export_preview_text"
+    direction: DOWN
+- assertVisible:
+    id: "export_preview_text"
+- takeScreenshot: "maestro-artifacts/buttons/43_settings_foss_vault_backup"
+
+- tapOn:
+    id: "tab_workout"
+- tapOn:
+    id: "tab_settings"
+- scrollUntilVisible:
+    element:
+      id: "chip_settings_unit_lb"
+    direction: DOWN
+- tapOn:
+    id: "chip_settings_unit_lb"
+- tapOn:
+    id: "chip_settings_rest_120s"
+- tapOn:
+    id: "chip_settings_formula_brzycki"
+- tapOn:
+    id: "switch_haptics"
+- takeScreenshot: "maestro-artifacts/buttons/44_settings_training_prefs"
+
+- scrollUntilVisible:
+    element:
+      id: "chip_theme_light"
+    direction: DOWN
+- tapOn:
+    id: "chip_theme_light"
+- takeScreenshot: "maestro-artifacts/buttons/45_settings_chalk_light_theme"
+
+- tapOn:
+    id: "chip_theme_dark"
+- tapOn:
+    id: "switch_dynamic_color"
+- tapOn:
+    id: "switch_dynamic_color"
+- takeScreenshot: "maestro-artifacts/buttons/46_settings_forged_dark_theme"
+
+- scrollUntilVisible:
+    element:
+      id: "settings_language_card"
+    direction: DOWN
+- tapOn:
+    id: "settings_language_card"
+- assertVisible:
+    id: "lang_option_es"
+- tapOn:
+    id: "lang_option_es"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "settings_screen"
+- takeScreenshot: "maestro-artifacts/buttons/47_settings_language_es"
+
+- tapOn:
+    id: "tab_workout"
+- tapOn:
+    id: "tab_settings"
+- scrollUntilVisible:
+    element:
+      id: "settings_language_card"
+    direction: DOWN
+- tapOn:
+    id: "settings_language_card"
+- tapOn:
+    id: "lang_option_en"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "settings_screen"
+- takeScreenshot: "maestro-artifacts/buttons/48_settings_language_en_restored"
+
+- tapOn:
+    id: "tab_workout"
+- tapOn:
+    id: "tab_settings"
+- scrollUntilVisible:
+    element:
+      id: "btn_export_json"
+    direction: DOWN
+- tapOn:
+    id: "btn_export_json"
+- scrollUntilVisible:
+    element:
+      id: "export_preview_text"
+    direction: DOWN
+- assertVisible:
+    id: "export_preview_text"
+- takeScreenshot: "maestro-artifacts/buttons/49_settings_export_json"
+
+- tapOn:
+    id: "tab_workout"
+- tapOn:
+    id: "tab_settings"
+- scrollUntilVisible:
+    element:
+      id: "btn_export_csv"
+    direction: DOWN
+- tapOn:
+    id: "btn_export_csv"
+- scrollUntilVisible:
+    element:
+      id: "export_preview_text"
+    direction: DOWN
+- assertVisible:
+    id: "export_preview_text"
+- takeScreenshot: "maestro-artifacts/buttons/50_settings_export_csv"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_share_last_export"
+    direction: DOWN
+- tapOn:
+    id: "btn_share_last_export"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible:
+        id: "settings_screen"
+    commands:
+      - pressKey: back
+- assertVisible:
+    id: "settings_screen"
+
+- tapOn:
+    id: "tab_workout"
+- tapOn:
+    id: "tab_settings"
+- scrollUntilVisible:
+    element:
+      id: "btn_import_backup"
+    direction: DOWN
+- tapOn:
+    id: "btn_import_backup"
+- assertVisible:
+    id: "input_import_backup"
+- tapOn:
+    id: "input_import_backup"
+- inputText: '{"schemaVersion":1,"exportedAtEpochMs":1700000000000}'
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_import"
+- assertVisible:
+    id: "settings_screen"
+- takeScreenshot: "maestro-artifacts/buttons/51_settings_import_backup"
+
+- tapOn:
+    id: "btn_clear_cache"
+- assertVisible:
+    id: "btn_confirm_clear_cache"
+- tapOn:
+    id: "btn_confirm_clear_cache"
+- assertNotVisible:
+    id: "export_preview_text"
+- takeScreenshot: "maestro-artifacts/buttons/52_settings_cache_cleared"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_privacy_policy"
+    direction: DOWN
+- tapOn:
+    id: "btn_privacy_policy"
+- assertVisible: "Privacy Policy"
+- tapOn: "Close"
+- tapOn:
+    id: "btn_terms_of_service"
+- assertVisible: "Terms of Service"
+- takeScreenshot: "maestro-artifacts/buttons/53_settings_legal_dialog"
+- tapOn: "Close"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_open_licenses"
+    direction: DOWN
+- tapOn:
+    id: "btn_open_licenses"
+- assertVisible: "Open-Source Licenses"
+- tapOn: "Close"
+- tapOn:
+    id: "btn_rate_app"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible:
+        id: "settings_screen"
+    commands:
+      - pressKey: back
+- runFlow:
+    when:
+      notVisible:
+        id: "settings_screen"
+    commands:
+      - launchApp:
+          clearState: false
+- tapOn:
+    id: "btn_share_app"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible:
+        id: "settings_screen"
+    commands:
+      - pressKey: back
+- runFlow:
+    when:
+      notVisible:
+        id: "settings_screen"
+    commands:
+      - launchApp:
+          clearState: false
+- tapOn:
+    id: "btn_send_feedback"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible:
+        id: "settings_screen"
+    commands:
+      - pressKey: back
+- runFlow:
+    when:
+      notVisible:
+        id: "settings_screen"
+    commands:
+      - launchApp:
+          clearState: false
+- takeScreenshot: "maestro-artifacts/buttons/54_settings_about_growth"
+
+- scrollUntilVisible:
+    element:
+      id: "developer_preview_toggle"
+    direction: DOWN
+- tapOn:
+    id: "developer_preview_toggle"
+- scrollUntilVisible:
+    element:
+      id: "tier_switch_pro"
+    direction: DOWN
+- tapOn:
+    id: "tier_switch_pro"
+- scrollUntilVisible:
+    element:
+      id: "tier_switch_pro"
+    direction: DOWN
+- assertVisible:
+    id: "tier_switch_pro"
+- takeScreenshot: "maestro-artifacts/buttons/55_settings_pro_preview"
+
+- scrollUntilVisible:
+    element:
+      id: "input_backup_passphrase"
+    direction: UP
+- tapOn:
+    id: "input_backup_passphrase"
+- inputText: "ironpass123"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_export_encrypted"
+    direction: DOWN
+- tapOn:
+    id: "btn_export_encrypted"
+- scrollUntilVisible:
+    element:
+      id: "export_preview_text"
+    direction: DOWN
+- assertVisible: ".*IRONRACK_AES256GCM_V1:.*"
+- takeScreenshot: "maestro-artifacts/buttons/56_settings_encrypted_backup"
+
+- tapOn:
+    id: "tab_workout"
+- tapOn:
+    id: "tab_settings"
+- scrollUntilVisible:
+    element:
+      id: "btn_open_subscription"
+    direction: DOWN
+- tapOn:
+    id: "btn_open_subscription"
+- assertVisible:
+    id: "subscription_screen"
+- assertVisible: "PRO ACTIVE"
+- takeScreenshot: "maestro-artifacts/buttons/57_subscription_pro_screen"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_sub_privacy"
+    direction: DOWN
+- tapOn:
+    id: "btn_sub_privacy"
+- assertVisible: "Privacy Policy"
+- tapOn: "Close"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_subscription_downgrade"
+    direction: UP
+- tapOn:
+    id: "btn_subscription_downgrade"
+- scrollUntilVisible:
+    element:
+      id: "subscription_plan_badge"
+    direction: UP
+- assertVisible: "FREE"
+- takeScreenshot: "maestro-artifacts/buttons/58_subscription_downgraded_free"

@@ -17,6 +17,7 @@ import io.appfactory.ironrack.platform.RestTimerController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 
 class AppContainer(
     context: Context,
@@ -67,4 +68,10 @@ class AppContainer(
         PlatformFactory.createInAppReviewHelper()
 
     val restTimerController: RestTimerController = RestTimerController(appContext)
+
+    fun close() {
+        restTimerController.close()
+        containerScope.cancel()
+        database.close()
+    }
 }

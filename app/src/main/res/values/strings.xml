@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">Green Light: Aggressive Overload</string>
     <string name="coach_headline_steady">Steady Linear Progression</string>
     <string name="coach_summary_baseline">Log 2–3 sessions with RPE tags so IronRack can detect progressive overload trends, plateaus, and optimal deload timing.</string>
-    <string name="coach_summary_deload" formatted="false">Average working RPE (%1$s) and accumulated fatigue indicate a 5–7 day deload at 65% intensity and half volume before pushing new PRs.</string>
+    <string name="coach_summary_deload">Average working RPE (%1$s) and accumulated fatigue indicate a 5–7 day deload at 65%% intensity and half volume before pushing new PRs.</string>
     <string name="coach_summary_normal">Avg working RPE is %1$s across %2$d recent sessions. Progressive overload targets are ready for next week.</string>
     <string name="coach_target_baseline">Baseline</string>
 

@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">Sinal verde: sobrecarga agressiva</string>
     <string name="coach_headline_steady">Progressão linear constante</string>
     <string name="coach_summary_baseline">Registre 2–3 treinos com tags de RPE para o IronRack detectar tendências de sobrecarga, platôs e o melhor momento de deload.</string>
-    <string name="coach_summary_deload" formatted="false">O RPE médio de trabalho (%1$s) e a fadiga acumulada indicam um deload de 5–7 dias a 65% de intensidade e metade do volume antes de buscar novos PRs.</string>
+    <string name="coach_summary_deload">O RPE médio de trabalho (%1$s) e a fadiga acumulada indicam um deload de 5–7 dias a 65%% de intensidade e metade do volume antes de buscar novos PRs.</string>
     <string name="coach_summary_normal">O RPE médio de trabalho é %1$s em %2$d sessões recentes. As metas de sobrecarga progressiva para a próxima semana estão prontas.</string>
     <string name="coach_target_baseline">Base</string>
 
@@ -468,7 +468,7 @@
     <string name="legal_license_4_body">SIL Open Font License 1.1 (OFL) — Incluídas localmente nos recursos do app.</string>
 
     <!-- Starter Programs -->
-    <string name="routine_group_ppl">Push / Pull / Legs</string>
+    <string name="routine_group_ppl">Empurrar / Puxar / Pernas</string>
     <string name="routine_group_upper_lower">Superior / Inferior</string>
     <string name="routine_group_5x5">Força 5×5</string>
     <string name="routine_name_ppl_push">PPL — Empurrar (Pesado)</string>

@@ -241,7 +241,7 @@
     <string name="coach_headline_aggressive">Luz verde: sobrecarga agresiva</string>
     <string name="coach_headline_steady">Progresión lineal constante</string>
     <string name="coach_summary_baseline">Registra 2–3 sesiones con etiquetas de RPE para que IronRack detecte tendencias de sobrecarga, estancamientos y descargas óptimas.</string>
-    <string name="coach_summary_deload" formatted="false">El RPE promedio de trabajo (%1$s) y la fatiga acumulada indican una descarga de 5–7 días al 65% de intensidad y mitad de volumen antes de buscar nuevos PR.</string>
+    <string name="coach_summary_deload">El RPE promedio de trabajo (%1$s) y la fatiga acumulada indican una descarga de 5–7 días al 65%% de intensidad y mitad de volumen antes de buscar nuevos PR.</string>
     <string name="coach_summary_normal">El RPE promedio de trabajo es %1$s en %2$d sesiones recientes. Los objetivos de sobrecarga para la próxima semana están listos.</string>
     <string name="coach_target_baseline">Base</string>
 

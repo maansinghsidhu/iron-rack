@@ -19,6 +19,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -116,6 +117,11 @@ class RestTimerController(
         timerJob?.cancel()
         _state.updateAndGet { RestTimerState(isRunning = false, remainingSeconds = 0, totalSeconds = it.totalSeconds) }
         cancelNotification()
+    }
+
+    fun close() {
+        skip()
+        scope.cancel()
     }
 
     private val locContext: Context

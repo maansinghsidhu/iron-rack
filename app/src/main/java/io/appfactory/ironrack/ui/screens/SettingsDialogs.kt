@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -43,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -101,6 +103,7 @@ fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun LanguagePickerDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -111,6 +114,7 @@ fun LanguagePickerDialog(onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.settings_language_dialog_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
@@ -130,7 +134,8 @@ fun LanguagePickerDialog(onDismiss: () -> Unit) {
                                         AppLocaleManager.setApplicationLocale(activity, tag)
                                     }
                                 },
-                            ),
+                            )
+                            .testTag("lang_option_${tag.ifEmpty { "system" }}"),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         RadioButton(selected = selected, onClick = null)
@@ -154,6 +159,7 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
     else -> null
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun LegalDocumentDialog(
     title: String,
@@ -164,6 +170,7 @@ fun LegalDocumentDialog(
     val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(title, style = MaterialTheme.typography.headlineSmall) },
         text = {
             Column(
@@ -196,10 +203,12 @@ fun LegalDocumentDialog(
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun LogoutConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_logout_title)) },
         text = {
             Text(
@@ -218,6 +227,7 @@ fun LogoutConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun DeleteAccountTwoStepDialog(email: String, onConfirmDelete: () -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -226,6 +236,7 @@ fun DeleteAccountTwoStepDialog(email: String, onConfirmDelete: () -> Unit, onDis
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 if (step == 1) {
@@ -293,6 +304,7 @@ fun DeleteAccountTwoStepDialog(email: String, onConfirmDelete: () -> Unit, onDis
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun DeleteReauthDialog(
     prompt: DeleteAccountOutcome.RequiresRecentLogin,
@@ -306,6 +318,7 @@ fun DeleteReauthDialog(
 
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_reauth_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -348,10 +361,12 @@ fun DeleteReauthDialog(
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ClearCacheConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_clear_cache_title)) },
         text = {
             Text(
@@ -370,6 +385,7 @@ fun ClearCacheConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ImportBackupDialog(
     rawText: String,
@@ -387,10 +403,14 @@ fun ImportBackupDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_import_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onPickFile, modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(
+                    onClick = onPickFile,
+                    modifier = Modifier.fillMaxWidth().testTag("btn_pick_import_file"),
+                ) {
                     Text(stringResource(R.string.dialog_import_pick_file))
                 }
                 OutlinedTextField(
@@ -430,12 +450,15 @@ fun ImportBackupDialog(
                     }
                     onDismiss()
                 },
+                modifier = Modifier.testTag("btn_confirm_import"),
             ) {
                 Text(stringResource(R.string.dialog_import_btn))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_import")) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }

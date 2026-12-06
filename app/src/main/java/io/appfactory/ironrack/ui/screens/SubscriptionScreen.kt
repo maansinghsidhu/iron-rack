@@ -434,7 +434,7 @@ private fun SubscriptionLegalRow(onTerms: () -> Unit, onPrivacy: () -> Unit) {
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TextButton(onClick = onTerms) {
+        TextButton(onClick = onTerms, modifier = Modifier.testTag("btn_sub_terms")) {
             Text(
                 stringResource(R.string.terms_of_service_title),
                 style = TabularSmallStyle,
@@ -443,7 +443,7 @@ private fun SubscriptionLegalRow(onTerms: () -> Unit, onPrivacy: () -> Unit) {
             )
         }
         Text("·", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        TextButton(onClick = onPrivacy) {
+        TextButton(onClick = onPrivacy, modifier = Modifier.testTag("btn_sub_privacy")) {
             Text(
                 stringResource(R.string.privacy_policy_title),
                 style = TabularSmallStyle,

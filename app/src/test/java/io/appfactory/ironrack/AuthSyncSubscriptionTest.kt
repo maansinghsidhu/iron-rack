@@ -93,14 +93,20 @@ class AuthSyncSubscriptionTest {
             )
         val factory = IronRackViewModel.Factory(context, container)
         viewModel = ViewModelProvider(viewModelStore, factory)[IronRackViewModel::class.java]
-        waitUntil { viewModel.uiState.value.accountState is AccountState.SignedIn }
+        waitUntil {
+            val s = viewModel.uiState.value
+            s.accountState is AccountState.SignedIn &&
+                s.exercises.isNotEmpty() &&
+                s.routines.isNotEmpty() &&
+                s.activeMesocycle != null
+        }
     }
 
     @After
     fun tearDown() {
         viewModelStore.clear()
-        container.restTimerController.skip()
-        container.database.close()
+        ShadowLooper.idleMainLooper()
+        container.close()
         testScope.cancel()
         prefsDir.deleteRecursively()
         entitlementDir.deleteRecursively()

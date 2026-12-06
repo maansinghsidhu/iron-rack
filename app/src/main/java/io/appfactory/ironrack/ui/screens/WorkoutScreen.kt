@@ -43,11 +43,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -152,6 +155,7 @@ fun WorkoutScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, mo
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun WorkoutDialogs(
     showExercisePicker: Boolean,
@@ -176,6 +180,7 @@ private fun WorkoutDialogs(
     pendingDeleteSessionId?.let { sessionId ->
         AlertDialog(
             onDismissRequest = onDismissDelete,
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
             title = { Text(stringResource(R.string.workout_delete_dialog_title)) },
             text = { Text(stringResource(R.string.workout_delete_dialog_body)) },
             confirmButton = {
@@ -184,16 +189,21 @@ private fun WorkoutDialogs(
                         onAction(IronRackAction.DeleteSession(sessionId))
                         onDismissDelete()
                     },
+                    modifier = Modifier.testTag("btn_confirm_delete_session"),
                 ) { Text(stringResource(R.string.action_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = onDismissDelete) { Text(stringResource(R.string.action_cancel)) }
+                TextButton(
+                    onClick = onDismissDelete,
+                    modifier = Modifier.testTag("btn_cancel_delete_session"),
+                ) { Text(stringResource(R.string.action_cancel)) }
             },
         )
     }
     if (confirmDiscardWorkout) {
         AlertDialog(
             onDismissRequest = onDismissDiscard,
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
             title = { Text(stringResource(R.string.workout_discard_dialog_title)) },
             text = { Text(stringResource(R.string.workout_discard_dialog_body)) },
             confirmButton = {
@@ -202,10 +212,14 @@ private fun WorkoutDialogs(
                         onAction(IronRackAction.DiscardActiveWorkout)
                         onDismissDiscard()
                     },
+                    modifier = Modifier.testTag("btn_confirm_discard"),
                 ) { Text(stringResource(R.string.action_discard)) }
             },
             dismissButton = {
-                TextButton(onClick = onDismissDiscard) { Text(stringResource(R.string.workout_discard_keep)) }
+                TextButton(
+                    onClick = onDismissDiscard,
+                    modifier = Modifier.testTag("btn_keep_lifting"),
+                ) { Text(stringResource(R.string.workout_discard_keep)) }
             },
         )
     }
@@ -377,14 +391,20 @@ private fun FirstRunOnboardingCard(onStartQuick: () -> Unit, onLoadSample: () ->
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onStartQuick, modifier = Modifier.weight(1f)) {
+                Button(
+                    onClick = onStartQuick,
+                    modifier = Modifier.weight(1f).testTag("btn_onboarding_first_lift"),
+                ) {
                     Text(
                         stringResource(R.string.workout_onboarding_first_lift),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                OutlinedButton(onClick = onLoadSample, modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = onLoadSample,
+                    modifier = Modifier.weight(1f).testTag("btn_onboarding_demo_log"),
+                ) {
                     Text(
                         stringResource(R.string.workout_onboarding_demo_log),
                         maxLines = 1,
@@ -392,7 +412,10 @@ private fun FirstRunOnboardingCard(onStartQuick: () -> Unit, onLoadSample: () ->
                     )
                 }
             }
-            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.align(Alignment.End).testTag("btn_onboarding_dismiss"),
+            ) {
                 Text(stringResource(R.string.action_dismiss), maxLines = 1)
             }
         }
@@ -469,7 +492,10 @@ private fun ActiveWorkoutHeaderRow(title: String, onRequestDiscard: () -> Unit) 
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        TextButton(onClick = onRequestDiscard) { Text(stringResource(R.string.action_cancel), maxLines = 1) }
+        TextButton(
+            onClick = onRequestDiscard,
+            modifier = Modifier.testTag("btn_discard_workout"),
+        ) { Text(stringResource(R.string.action_cancel), maxLines = 1) }
     }
 }
 
@@ -585,7 +611,7 @@ private fun WorkoutSetRow(
             label = { Text(stringResource(unit.shortLabelRes), maxLines = 1) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("input_weight_${set.exerciseId}_${set.setNumber}"),
         )
         OutlinedTextField(
             value = repsText,
@@ -600,7 +626,7 @@ private fun WorkoutSetRow(
             label = { Text(stringResource(R.string.workout_reps_label), maxLines = 1) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            modifier = Modifier.weight(0.8f),
+            modifier = Modifier.weight(0.8f).testTag("input_reps_${set.exerciseId}_${set.setNumber}"),
         )
         SetCompleteColumn(set = set, est1Rm = est1Rm, onToggleComplete = onToggleComplete)
         if (canRemove) {
@@ -731,7 +757,10 @@ private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDe
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
+            IconButton(
+                onClick = onDelete,
+                modifier = Modifier.size(48.dp).testTag("btn_delete_session_${session.id}"),
+            ) {
                 Icon(
                     imageVector = Icons.Default.Delete,
                     contentDescription = stringResource(R.string.workout_delete_session_cd, sessionTitle),
@@ -742,6 +771,7 @@ private fun CompletedSessionCard(session: WorkoutSession, unit: WeightUnit, onDe
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun ExercisePickerDialog(exercises: List<Exercise>, onSelect: (Exercise) -> Unit, onDismiss: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
@@ -765,6 +795,7 @@ private fun ExercisePickerDialog(exercises: List<Exercise>, onSelect: (Exercise)
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.workout_add_exercise_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -773,12 +804,15 @@ private fun ExercisePickerDialog(exercises: List<Exercise>, onSelect: (Exercise)
                     onValueChange = { query = it },
                     label = { Text(stringResource(R.string.workout_search_exercises_hint)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("input_picker_search"),
                 )
                 LazyColumn(modifier = Modifier.height(260.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     items(filtered, key = { it.first.id }) { (ex, locName, locMuscle) ->
                         val equipName = stringResource(ex.equipment.displayNameRes)
-                        TextButton(onClick = { onSelect(ex) }, modifier = Modifier.fillMaxWidth()) {
+                        TextButton(
+                            onClick = { onSelect(ex) },
+                            modifier = Modifier.fillMaxWidth().testTag("picker_item_${ex.id}"),
+                        ) {
                             Column(modifier = Modifier.fillMaxWidth()) {
                                 Text(locName, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text(
@@ -794,7 +828,9 @@ private fun ExercisePickerDialog(exercises: List<Exercise>, onSelect: (Exercise)
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_picker_close")) {
+                Text(stringResource(R.string.action_close))
+            }
         },
     )
 }

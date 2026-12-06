@@ -224,6 +224,7 @@ private fun BarCollarAndRestCard(state: IronRackUiState, onAction: (IronRackActi
                     selected = activeBar == barW,
                     onClick = { onAction(IronRackAction.SetBarWeight(barW)) },
                     label = { Text(stringResource(R.string.plates_bar_chip, unit.format(barW)), maxLines = 1) },
+                    modifier = Modifier.testTag("chip_bar_${barW.toInt()}"),
                 )
             }
             FilterChip(
@@ -248,6 +249,7 @@ private fun BarCollarAndRestCard(state: IronRackUiState, onAction: (IronRackActi
                         }
                     Text(label, maxLines = 1)
                 },
+                modifier = Modifier.testTag("chip_collars"),
             )
         }
 
@@ -393,7 +395,7 @@ private fun CustomPlateInventoryList(state: IronRackUiState, onAction: (IronRack
             ) {
                 OutlinedButton(
                     onClick = { onAction(IronRackAction.AdjustPlateInventoryPairs(spec.weight, -1)) },
-                    modifier = Modifier.height(48.dp),
+                    modifier = Modifier.height(48.dp).testTag("btn_inv_minus_${spec.weight}"),
                 ) { Text("-") }
                 Text(
                     stringResource(R.string.plates_pairs_count, spec.availablePairs),
@@ -401,7 +403,7 @@ private fun CustomPlateInventoryList(state: IronRackUiState, onAction: (IronRack
                 )
                 OutlinedButton(
                     onClick = { onAction(IronRackAction.AdjustPlateInventoryPairs(spec.weight, 1)) },
-                    modifier = Modifier.height(48.dp),
+                    modifier = Modifier.height(48.dp).testTag("btn_inv_plus_${spec.weight}"),
                 ) { Text("+") }
             }
         }

@@ -1,0 +1,136 @@
+appId: io.appfactory.ironrack
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "onboarding_card"
+- tapOn:
+    id: "btn_onboarding_demo_log"
+- scrollUntilVisible:
+    element:
+      text: "RECENT SESSIONS (3)"
+    direction: DOWN
+- assertVisible: "RECENT SESSIONS (3)"
+
+- tapOn:
+    id: "tab_progress"
+- assertVisible:
+    id: "analytics_screen"
+- assertVisible:
+    id: "pro_analytics_locked_card"
+- takeScreenshot: "maestro-artifacts/buttons/33_analytics_free_locked"
+
+- tapOn:
+    id: "chip_formula_brzycki"
+- tapOn:
+    id: "chip_formula_lombardi"
+- tapOn:
+    id: "chip_formula_epley"
+- takeScreenshot: "maestro-artifacts/buttons/34_analytics_formulas"
+
+- tapOn:
+    id: "chip_analytics_ex_barbell_bench_press"
+- assertVisible: "Barbell Bench Press"
+- takeScreenshot: "maestro-artifacts/buttons/35_analytics_exercise_switch"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_unlock_pro_analytics"
+    direction: DOWN
+- tapOn:
+    id: "btn_unlock_pro_analytics"
+- assertVisible:
+    id: "subscription_screen"
+- scrollUntilVisible:
+    element:
+      id: "btn_subscription_upgrade"
+    direction: DOWN
+- tapOn:
+    id: "btn_subscription_upgrade"
+- scrollUntilVisible:
+    element:
+      id: "btn_subscription_back"
+    direction: UP
+- tapOn:
+    id: "btn_subscription_back"
+
+- assertVisible:
+    id: "analytics_screen"
+- scrollUntilVisible:
+    element:
+      id: "mesocycle_planner_card"
+    direction: DOWN
+- assertVisible:
+    id: "mesocycle_planner_card"
+- takeScreenshot: "maestro-artifacts/buttons/36_analytics_pro_mesocycle"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_advance_mesocycle_week"
+    direction: DOWN
+- tapOn:
+    id: "btn_advance_mesocycle_week"
+- scrollUntilVisible:
+    element:
+      text: ".*Week 3/6.*"
+    direction: UP
+- assertVisible: ".*Week 3/6.*"
+- takeScreenshot: "maestro-artifacts/buttons/37_analytics_meso_next_week"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_edit_mesocycle"
+    direction: DOWN
+- tapOn:
+    id: "btn_edit_mesocycle"
+- assertVisible:
+    id: "input_meso_name"
+- tapOn:
+    id: "chip_meso_weeks_8"
+- tapOn:
+    id: "btn_save_mesocycle"
+- scrollUntilVisible:
+    element:
+      text: ".*Week 3/8.*"
+    direction: UP
+- assertVisible: ".*Week 3/8.*"
+- takeScreenshot: "maestro-artifacts/buttons/38_analytics_meso_edited"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_export_pdf_report"
+    direction: DOWN
+- tapOn:
+    id: "btn_export_pdf_report"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/39_analytics_pdf_export"
+- runFlow:
+    when:
+      notVisible:
+        id: "analytics_screen"
+    commands:
+      - pressKey: back
+- assertVisible:
+    id: "analytics_screen"
+
+- scrollUntilVisible:
+    element:
+      id: "volume_symmetry_heatmap"
+    direction: DOWN
+- assertVisible:
+    id: "volume_symmetry_heatmap"
+- takeScreenshot: "maestro-artifacts/buttons/40_analytics_symmetry_heatmap"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_run_ai_coach"
+    direction: DOWN
+- tapOn:
+    id: "btn_run_ai_coach"
+- scrollUntilVisible:
+    element:
+      id: "ai_coach_result"
+    direction: DOWN
+- assertVisible:
+    id: "ai_coach_result"
+- takeScreenshot: "maestro-artifacts/buttons/41_analytics_ai_coach_result"

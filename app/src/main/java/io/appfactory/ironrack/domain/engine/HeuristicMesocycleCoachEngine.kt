@@ -80,12 +80,14 @@ object HeuristicMesocycleCoachEngine {
                     currentTopSet = "Baseline",
                     recommendedNext = "3×5 @ RPE 7.5",
                     rationale = "Establish clean bar speed before adding weekly load.",
+                    exerciseId = "barbell_back_squat",
                 ),
                 ProgressionSuggestion(
                     exerciseName = "Barbell Bench Press",
                     currentTopSet = "Baseline",
                     recommendedNext = "3×6 @ RPE 7.5",
                     rationale = "Leave 2–3 reps in reserve for Week 1 accumulation.",
+                    exerciseId = "barbell_bench_press",
                 ),
             ),
             generatedAtEpochMs = nowEpochMs,
@@ -158,6 +160,7 @@ object HeuristicMesocycleCoachEngine {
                 currentTopSet = "$currentDisp × ${top.reps}",
                 recommendedNext = "$nextDisp × $nextReps",
                 rationale = rationale,
+                exerciseId = top.exerciseId,
             )
         }
     }
