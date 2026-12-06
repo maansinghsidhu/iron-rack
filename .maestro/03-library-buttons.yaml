@@ -1,0 +1,97 @@
+appId: io.appfactory.ironrack
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "onboarding_card"
+- tapOn:
+    id: "btn_onboarding_first_lift"
+- assertVisible:
+    id: "active_workout_card"
+
+- tapOn:
+    id: "tab_library"
+- assertVisible:
+    id: "library_screen"
+- takeScreenshot: "maestro-artifacts/buttons/26_library_home"
+
+- tapOn:
+    id: "chip_muscle_chest"
+- assertVisible: "Barbell Bench Press"
+- takeScreenshot: "maestro-artifacts/buttons/27_library_filter_chest"
+
+- tapOn:
+    id: "chip_muscle_all"
+- tapOn:
+    id: "input_library_search"
+- inputText: "Conventional Barbell Deadlift"
+- hideKeyboard
+- assertVisible: "Conventional Barbell Deadlift"
+- takeScreenshot: "maestro-artifacts/buttons/28_library_search_deadlift"
+
+- tapOn:
+    id: "btn_library_add_conventional_deadlift"
+- tapOn:
+    id: "input_library_search"
+- eraseText: 32
+- hideKeyboard
+- takeScreenshot: "maestro-artifacts/buttons/29_library_add_to_workout"
+
+- tapOn:
+    id: "btn_add_custom_exercise"
+- assertVisible:
+    id: "input_custom_exercise_name"
+- tapOn:
+    id: "input_custom_exercise_name"
+- inputText: "Belt Squat"
+- hideKeyboard
+- tapOn:
+    id: "chip_custom_muscle_quads"
+- tapOn:
+    id: "chip_custom_equip_machine"
+- tapOn:
+    id: "input_custom_exercise_cues"
+- inputText: "Drive knees out"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_custom_exercise"
+- tapOn:
+    id: "input_library_search"
+- inputText: "Belt Squat"
+- hideKeyboard
+- assertVisible: "Belt Squat"
+- takeScreenshot: "maestro-artifacts/buttons/30_library_custom_exercise_saved"
+- tapOn:
+    id: "input_library_search"
+- eraseText: 15
+- hideKeyboard
+
+- tapOn:
+    id: "btn_add_custom_routine"
+- assertVisible:
+    id: "input_custom_routine_name"
+- tapOn:
+    id: "input_custom_routine_name"
+- inputText: "Upper Power"
+- hideKeyboard
+- tapOn:
+    id: "chip_routine_sets"
+- tapOn:
+    id: "chip_routine_reps"
+- tapOn:
+    id: "btn_save_custom_routine"
+- takeScreenshot: "maestro-artifacts/buttons/31_library_custom_routine_saved"
+
+- tapOn:
+    id: "tab_workout"
+- assertVisible: "Conventional Barbell Deadlift"
+- tapOn:
+    id: "btn_discard_workout"
+- tapOn:
+    id: "btn_confirm_discard"
+- scrollUntilVisible:
+    element:
+      text: "Upper Power"
+    direction: DOWN
+- assertVisible: "Upper Power"
+- takeScreenshot: "maestro-artifacts/buttons/32_library_routine_on_workout"

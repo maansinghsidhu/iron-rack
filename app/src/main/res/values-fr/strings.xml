@@ -89,11 +89,11 @@
     <string name="equip_barbell">Barre</string>
     <string name="equip_dumbbell">Haltère</string>
     <string name="equip_cable">Poulie</string>
-    <string name="equip_machine">Machine</string>
+    <string name="equip_machine">Appareil guidé</string>
     <string name="equip_bodyweight">Poids du corps</string>
     <string name="equip_kettlebell">Kettlebell</string>
     <string name="equip_ez_bar">Barre EZ</string>
-    <string name="equip_trap_bar">Trap Bar</string>
+    <string name="equip_trap_bar">Barre hexagonale</string>
 
     <!-- Volume Zones -->
     <string name="zone_under_mev">Sous le MEV</string>
@@ -468,7 +468,7 @@
     <string name="legal_license_4_body">SIL Open Font License 1.1 (OFL) — Embarquées localement dans les ressources de l\'app.</string>
 
     <!-- Starter Programs -->
-    <string name="routine_group_ppl">Push / Pull / Legs</string>
+    <string name="routine_group_ppl">Poussée / Tirage / Jambes</string>
     <string name="routine_group_upper_lower">Haut / Bas</string>
     <string name="routine_group_5x5">Force 5×5</string>
     <string name="routine_name_ppl_push">PPL — Poussée (Lourd)</string>
@@ -537,12 +537,12 @@
     <string name="exercise_zercher_squat">Squat Zercher Barre</string>
     <string name="exercise_barbell_split_squat">Fente Statique Barre</string>
     <string name="exercise_trap_bar_deadlift">Soulevé de Terre Trap Bar</string>
-    <string name="exercise_hack_squat">Hack Squat Machine</string>
+    <string name="exercise_hack_squat">Squat guidé (Hack Squat)</string>
     <string name="exercise_leg_press">Presse à Cuisses 45°</string>
-    <string name="exercise_pendulum_squat">Pendulum Squat</string>
+    <string name="exercise_pendulum_squat">Squat pendulaire</string>
     <string name="exercise_leg_extension">Leg Extension Assis</string>
     <string name="exercise_bulgarian_split_squat">Squat Bulgare</string>
-    <string name="exercise_goblet_squat">Goblet Squat</string>
+    <string name="exercise_goblet_squat">Squat gobelet</string>
     <string name="exercise_db_walking_lunge">Fentes Marchées Haltères</string>
     <string name="exercise_db_step_up">Montées sur Banc Haltères</string>
     <string name="exercise_sissy_squat">Sissy Squat Poids du Corps</string>
@@ -555,7 +555,7 @@
     <string name="exercise_single_leg_db_rdl">RDL Unilatéral Haltère</string>
     <string name="exercise_lying_leg_curl">Leg Curl Allongé</string>
     <string name="exercise_seated_leg_curl">Leg Curl Assis</string>
-    <string name="exercise_nordic_hamstring_curl">Nordic Hamstring Curl</string>
+    <string name="exercise_nordic_hamstring_curl">Flexion nordique des ischios</string>
     <string name="exercise_glute_ham_raise">Glute-Ham Raise (GHR)</string>
     <string name="exercise_cable_pull_through">Pull-Through à la Poulie</string>
     <string name="exercise_cable_glute_kickback">Extension Hanche Poulie (Kickback)</string>

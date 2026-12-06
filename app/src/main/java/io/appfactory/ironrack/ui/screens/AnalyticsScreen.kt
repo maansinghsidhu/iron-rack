@@ -35,10 +35,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.appfactory.ironrack.R
 import io.appfactory.ironrack.domain.model.AiCoachRecommendation
@@ -158,6 +160,7 @@ private fun AnalyticsHeaderSection(state: IronRackUiState, onAction: (IronRackAc
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
+                    modifier = Modifier.testTag("chip_formula_${formula.name.lowercase()}"),
                 )
             }
         }
@@ -167,6 +170,7 @@ private fun AnalyticsHeaderSection(state: IronRackUiState, onAction: (IronRackAc
                     selected = state.selectedAnalyticsExerciseId == id,
                     onClick = { onAction(IronRackAction.SelectAnalyticsExercise(id)) },
                     label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    modifier = Modifier.testTag("chip_analytics_ex_$id"),
                 )
             }
         }
@@ -344,7 +348,7 @@ private fun EditMesocycleDialog(
                     onValueChange = { name = it },
                     label = { Text(stringResource(R.string.analytics_meso_block_name)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("input_meso_name"),
                 )
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(4, 6, 8, 12).forEach { w ->
@@ -352,7 +356,7 @@ private fun EditMesocycleDialog(
                             selected = weeks == w,
                             onClick = { weeks = w },
                             label = { Text(stringResource(R.string.analytics_meso_weeks_chip, w), maxLines = 1) },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).testTag("chip_meso_weeks_$w"),
                         )
                     }
                 }
@@ -362,7 +366,7 @@ private fun EditMesocycleDialog(
                     label = { Text(stringResource(R.string.analytics_meso_increment_label, unitLabel)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("input_meso_increment"),
                 )
             }
         },
@@ -375,6 +379,7 @@ private fun EditMesocycleDialog(
                     val preservedWeek = (currentPlan?.currentWeek ?: 1).coerceIn(1, weeks)
                     onConfirm(name, weeks, preservedWeek, incKg)
                 },
+                modifier = Modifier.testTag("btn_save_mesocycle"),
             ) { Text(stringResource(R.string.analytics_meso_save_block)) }
         },
         dismissButton = {
@@ -494,14 +499,13 @@ private fun AiMesocycleCoachCard(
                     color = accentSecondaryTextColor(),
                 )
                 Text(recommendation.localizedSummary(symmetryNote), style = MaterialTheme.typography.bodyMedium)
+                val arrow = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "←" else "→"
                 recommendation.progressionTargets.forEach { target ->
-                    val exName = localizedExerciseName(
-                        target.exerciseName.lowercase().replace(' ', '_'),
-                        target.exerciseName,
-                    )
+                    val resolvedId = target.exerciseId.ifBlank { target.exerciseName.lowercase().replace(' ', '_') }
+                    val exName = localizedExerciseName(resolvedId, target.exerciseName)
                     val cur = localizedCoachTargetValue(target.currentTopSet)
                     Text(
-                        text = "• $exName: $cur → ${target.recommendedNext}",
+                        text = "• $exName: $cur $arrow ${target.recommendedNext}",
                         style = TabularSmallStyle,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,

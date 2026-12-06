@@ -1,0 +1,14 @@
+appId: io.appfactory.ironrack
+---
+- launchApp:
+    clearState: false
+- assertVisible:
+    id: "workout_screen"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/i18n/tmp_01_home"
+- tapOn:
+    id: "tab_settings"
+- assertVisible:
+    id: "settings_screen"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/i18n/tmp_02_settings"

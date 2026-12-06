@@ -52,16 +52,33 @@ class LocalizationTest {
 
     @Test
     fun allTwelveTargetLocalesResolveCoreStringsWithoutFormatErrors() {
-        val enSettings = AppLocaleManager.createLocalizedContext(appContext, "en").getString(R.string.nav_settings)
+        val enContext = AppLocaleManager.createLocalizedContext(appContext, "en")
+        val enSettings = enContext.getString(R.string.nav_settings)
+        val enWorkoutStart = enContext.getString(R.string.workout_start_btn)
+        val enSubTitle = enContext.getString(R.string.sub_title)
+        val enPplGroup = enContext.getString(R.string.routine_group_ppl)
         for (locale in AppLocaleManager.supportedLocales.filter { it.languageTag != "en" }) {
             val localized = AppLocaleManager.createLocalizedContext(appContext, locale.languageTag)
             val appName = localized.getString(R.string.app_name)
             val settingsTitle = localized.getString(R.string.nav_settings)
             val langTitle = localized.getString(R.string.settings_language_title)
+            val workoutStart = localized.getString(R.string.workout_start_btn)
+            val subTitle = localized.getString(R.string.sub_title)
+            val pplGroup = localized.getString(R.string.routine_group_ppl)
+            val recentHeader = localized.getString(R.string.workout_recent_sessions, 3)
+            val mesoSub = localized.getString(R.string.analytics_meso_subtitle, "Block", 2, 6)
             assertFalse("Blank app_name for ${locale.languageTag}", appName.isBlank())
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
+            assertTrue("Missing count in recentHeader for ${locale.languageTag}", recentHeader.contains("3"))
+            assertTrue(
+                "Missing week in mesoSub for ${locale.languageTag}",
+                mesoSub.contains("2") && mesoSub.contains("6"),
+            )
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
+            assertNotEquals("Untranslated workout_start_btn for ${locale.languageTag}", enWorkoutStart, workoutStart)
+            assertNotEquals("Untranslated sub_title for ${locale.languageTag}", enSubTitle, subTitle)
+            assertNotEquals("Untranslated routine_group_ppl for ${locale.languageTag}", enPplGroup, pplGroup)
         }
     }
 }

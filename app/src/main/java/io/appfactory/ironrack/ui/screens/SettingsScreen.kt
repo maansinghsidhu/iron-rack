@@ -559,7 +559,7 @@ private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackA
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("chip_settings_unit_${u.name.lowercase()}"),
                 )
             }
         }
@@ -576,6 +576,7 @@ private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackA
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
+                    modifier = Modifier.testTag("chip_settings_rest_${sec}s"),
                 )
             }
         }
@@ -592,6 +593,7 @@ private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackA
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
+                    modifier = Modifier.testTag("chip_settings_formula_${formula.name.lowercase()}"),
                 )
             }
         }
@@ -608,6 +610,7 @@ private fun TrainingPreferencesCard(state: IronRackUiState, onAction: (IronRackA
             Switch(
                 checked = state.preferences.hapticsEnabled,
                 onCheckedChange = { onAction(IronRackAction.SetHapticsEnabled(it)) },
+                modifier = Modifier.testTag("switch_haptics"),
             )
         }
     }
@@ -624,7 +627,7 @@ private fun AppearanceSettingsCard(state: IronRackUiState, onAction: (IronRackAc
                     label = {
                         Text(stringResource(mode.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("chip_theme_${mode.name.lowercase()}"),
                 )
             }
         }
@@ -641,6 +644,7 @@ private fun AppearanceSettingsCard(state: IronRackUiState, onAction: (IronRackAc
             Switch(
                 checked = state.preferences.dynamicColor,
                 onCheckedChange = { onAction(IronRackAction.SetDynamicColor(it)) },
+                modifier = Modifier.testTag("switch_dynamic_color"),
             )
         }
     }
@@ -779,7 +783,7 @@ private fun AboutAndGrowthCard(
                     )
                     if (res.isFailure) onNotice(context.getString(R.string.settings_no_store_client))
                 },
-                modifier = Modifier.weight(1f).height(48.dp),
+                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_rate_app"),
             ) { Text(stringResource(R.string.settings_rate_app), maxLines = 1, overflow = TextOverflow.Ellipsis) }
             OutlinedButton(
                 onClick = {
@@ -787,7 +791,7 @@ private fun AboutAndGrowthCard(
                         onNotice(context.getString(R.string.settings_no_share_sheet))
                     }
                 },
-                modifier = Modifier.weight(1f).height(48.dp),
+                modifier = Modifier.weight(1f).height(48.dp).testTag("btn_share_app"),
             ) { Text(stringResource(R.string.settings_share_app), maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -797,7 +801,7 @@ private fun AboutAndGrowthCard(
                         onNotice(context.getString(R.string.settings_no_email_app))
                     }
                 },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).testTag("btn_send_feedback"),
             ) { Text(stringResource(R.string.settings_send_feedback), maxLines = 1, overflow = TextOverflow.Ellipsis) }
             TextButton(
                 onClick = onOpenLicenses,

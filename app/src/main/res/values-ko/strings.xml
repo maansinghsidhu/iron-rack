@@ -468,7 +468,7 @@
     <string name="legal_license_4_body">SIL Open Font License 1.1 (OFL) — 앱 리소스에 로컬 번들링됨.</string>
 
     <!-- Starter Programs -->
-    <string name="routine_group_ppl">Push / Pull / Legs</string>
+    <string name="routine_group_ppl">푸시 / 풀 / 레그</string>
     <string name="routine_group_upper_lower">상체 / 하체</string>
     <string name="routine_group_5x5">5×5 스트렝스</string>
     <string name="routine_name_ppl_push">PPL — 푸시 (고중량)</string>

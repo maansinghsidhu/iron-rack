@@ -187,7 +187,7 @@
 
     <!-- Analytics Screen -->
     <string name="analytics_title">SOVRACCARICO PROGRESSIVO &amp; 1RM</string>
-    <string name="analytics_feat_squat">Back Squat</string>
+    <string name="analytics_feat_squat">Squat posteriore</string>
     <string name="analytics_feat_bench">Panca Piana</string>
     <string name="analytics_feat_deadlift">Stacco da Terra</string>
     <string name="analytics_feat_ohp">Military Press</string>
@@ -539,10 +539,10 @@
     <string name="exercise_trap_bar_deadlift">Stacco con Trap Bar</string>
     <string name="exercise_hack_squat">Hack Squat alla Macchina</string>
     <string name="exercise_leg_press">Leg Press a 45 Gradi</string>
-    <string name="exercise_pendulum_squat">Pendulum Squat</string>
+    <string name="exercise_pendulum_squat">Squat pendolare</string>
     <string name="exercise_leg_extension">Leg Extension Seduto</string>
     <string name="exercise_bulgarian_split_squat">Squat Bulgaro (Bulgarian Split Squat)</string>
-    <string name="exercise_goblet_squat">Goblet Squat</string>
+    <string name="exercise_goblet_squat">Goblet Squat (con manubrio/KB)</string>
     <string name="exercise_db_walking_lunge">Affondi Camminati con Manubri</string>
     <string name="exercise_db_step_up">Step-Up con Manubri</string>
     <string name="exercise_sissy_squat">Sissy Squat a Corpo Libero</string>
@@ -555,8 +555,8 @@
     <string name="exercise_single_leg_db_rdl">Stacco Rumeno Monopodalico con Manubrio</string>
     <string name="exercise_lying_leg_curl">Leg Curl Sdraiato</string>
     <string name="exercise_seated_leg_curl">Leg Curl Seduto</string>
-    <string name="exercise_nordic_hamstring_curl">Nordic Hamstring Curl</string>
-    <string name="exercise_glute_ham_raise">Glute-Ham Raise</string>
+    <string name="exercise_nordic_hamstring_curl">Nordic Hamstring Curl (femorali)</string>
+    <string name="exercise_glute_ham_raise">Estensione glutei-femorali (GHR)</string>
     <string name="exercise_cable_pull_through">Pull-Through ai Cavi</string>
     <string name="exercise_cable_glute_kickback">Slanci Glutei ai Cavi</string>
     <string name="exercise_hip_abduction_machine">Abductor Machine</string>
@@ -576,7 +576,7 @@
     <string name="exercise_reverse_pec_deck">Reverse Pec Deck</string>
     <string name="exercise_machine_shoulder_press">Shoulder Press alla Macchina</string>
     <string name="exercise_upright_barbell_row">Tirate al Mento Presa Larga</string>
-    <string name="exercise_kb_clean_and_press">Kettlebell Clean &amp; Press</string>
+    <string name="exercise_kb_clean_and_press">Girata e spinta con kettlebell</string>
     <string name="exercise_barbell_curl">Curl in Piedi con Bilanciere</string>
     <string name="exercise_ez_bar_curl">Curl in Piedi con Bilanciere EZ</string>
     <string name="exercise_ez_preacher_curl">Curl alla Panca Scott con Bilanciere EZ</string>
@@ -596,7 +596,7 @@
     <string name="exercise_weighted_bench_dip">Dip alle Parallele per Tricipiti</string>
     <string name="exercise_single_arm_pushdown">Pushdown ai Cavi a Un Braccio</string>
     <string name="exercise_hanging_leg_raise">Sollevamento Gambe alla Sbarra</string>
-    <string name="exercise_ab_wheel_rollout">Ab Wheel Rollout</string>
+    <string name="exercise_ab_wheel_rollout">Rollout con ruota addominale</string>
     <string name="exercise_cable_crunch">Crunch in Ginocchio ai Cavi</string>
     <string name="exercise_pallof_press">Pallof Press ai Cavi</string>
     <string name="exercise_cable_woodchop">Woodchopper ai Cavi</string>
@@ -606,7 +606,7 @@
     <string name="exercise_standing_calf_raise">Calf Raise in Piedi</string>
     <string name="exercise_seated_calf_raise">Calf Raise Seduto</string>
     <string name="exercise_leg_press_calf_raise">Calf Raise alla Leg Press</string>
-    <string name="exercise_donkey_calf_raise">Donkey Calf Raise</string>
+    <string name="exercise_donkey_calf_raise">Polpacci a busto flesso</string>
     <string name="exercise_single_leg_db_calf">Calf Raise Monopodalico con Manubrio</string>
     <string name="exercise_barbell_shrug">Scrollate di Potenza con Bilanciere</string>
     <string name="exercise_db_shrug">Scrollate con Manubri</string>

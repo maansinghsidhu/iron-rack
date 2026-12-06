@@ -1,0 +1,103 @@
+appId: io.appfactory.ironrack
+---
+- launchApp:
+    clearState: true
+- assertVisible: "IRONRACK"
+- tapOn:
+    id: "tab_plates"
+- assertVisible:
+    id: "barbell_sleeve_canvas"
+- assertVisible: "100 kg"
+- takeScreenshot: "maestro-artifacts/buttons/16_plates_initial_100kg"
+
+- tapOn:
+    id: "btn_plate_plus_big"
+- assertVisible: "110 kg"
+- takeScreenshot: "maestro-artifacts/buttons/17_plates_plus_big_110kg"
+
+- tapOn:
+    id: "btn_plate_plus_small"
+- assertVisible: "112.5 kg"
+- takeScreenshot: "maestro-artifacts/buttons/18_plates_plus_small_112_5kg"
+
+- tapOn:
+    id: "btn_plate_minus_small"
+- assertVisible: "110 kg"
+- tapOn:
+    id: "btn_plate_minus_big"
+- assertVisible: "100 kg"
+- takeScreenshot: "maestro-artifacts/buttons/19_plates_minus_steps_100kg"
+
+- tapOn:
+    id: "chip_preset_140"
+- assertVisible: "140 kg"
+- takeScreenshot: "maestro-artifacts/buttons/20_plates_preset_140kg"
+
+- tapOn:
+    id: "chip_unit_lb"
+- assertVisible: "225 lb"
+- takeScreenshot: "maestro-artifacts/buttons/21_plates_unit_lb"
+
+- tapOn:
+    id: "chip_unit_kg"
+- assertVisible: "100 kg"
+
+- scrollUntilVisible:
+    element:
+      id: "chip_bar_15"
+    direction: DOWN
+- tapOn:
+    id: "chip_bar_15"
+- tapOn:
+    id: "chip_collars"
+- assertVisible: "100 kg"
+- takeScreenshot: "maestro-artifacts/buttons/22_plates_bar_15_and_collars"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_rest_60s"
+    direction: DOWN
+- tapOn:
+    id: "btn_rest_60s"
+- assertVisible:
+    id: "rest_timer_banner"
+- takeScreenshot: "maestro-artifacts/buttons/23_plates_quick_rest_60s"
+- tapOn:
+    id: "rest_timer_skip"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_unlock_pro_from_plates"
+    direction: DOWN
+- tapOn:
+    id: "btn_unlock_pro_from_plates"
+- assertVisible:
+    id: "subscription_screen"
+- takeScreenshot: "maestro-artifacts/buttons/24_plates_to_subscription"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_subscription_upgrade"
+    direction: DOWN
+- tapOn:
+    id: "btn_subscription_upgrade"
+- scrollUntilVisible:
+    element:
+      id: "btn_subscription_back"
+    direction: UP
+- tapOn:
+    id: "btn_subscription_back"
+
+- assertVisible:
+    id: "pro_warmup_section"
+- scrollUntilVisible:
+    element:
+      id: "btn_inv_minus_25.0"
+    direction: DOWN
+- tapOn:
+    id: "btn_inv_minus_25.0"
+- assertVisible: "5 pairs"
+- tapOn:
+    id: "btn_inv_plus_25.0"
+- assertVisible: "6 pairs"
+- takeScreenshot: "maestro-artifacts/buttons/25_plates_pro_warmup_inventory"

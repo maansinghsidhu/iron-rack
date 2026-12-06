@@ -227,11 +227,12 @@ private fun PlateBadgePill(spec: PlateSpec, countPerSide: Int) {
     val bg = Color(spec.colorHex)
     val isLight = spec.colorHex == 0xFFE5E7EB || spec.colorHex == 0xFFEAB308 || spec.colorHex == 0xFF9CA3AF
     val textColor = if (isLight) Color(0xFF131518) else Color.White
+    val unitText = stringResource(spec.unit.shortLabelRes)
     val label =
         if (spec.weight % 1.0 == 0.0) {
-            "$countPerSide×${spec.weight.toInt()}${spec.unit.shortLabel}"
+            "$countPerSide×${spec.weight.toInt()}$unitText"
         } else {
-            "$countPerSide×${spec.weight}${spec.unit.shortLabel}"
+            "$countPerSide×${spec.weight}$unitText"
         }
 
     Box(

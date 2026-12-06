@@ -1,0 +1,161 @@
+appId: io.appfactory.ironrack
+---
+- launchApp:
+    clearState: true
+- assertVisible: "IRONRACK"
+- assertVisible:
+    id: "onboarding_card"
+- takeScreenshot: "maestro-artifacts/buttons/01_workout_home_onboarding"
+
+- tapOn:
+    id: "btn_onboarding_dismiss"
+- assertNotVisible:
+    id: "onboarding_card"
+- takeScreenshot: "maestro-artifacts/buttons/02_workout_onboarding_dismissed"
+
+- tapOn:
+    id: "btn_quick_rest"
+- assertVisible:
+    id: "rest_timer_banner"
+- takeScreenshot: "maestro-artifacts/buttons/03_workout_quick_rest"
+
+- tapOn:
+    id: "rest_timer_add_30"
+- tapOn:
+    id: "rest_timer_skip"
+- assertNotVisible:
+    id: "rest_timer_banner"
+- takeScreenshot: "maestro-artifacts/buttons/04_workout_rest_skipped"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_load_sample_data"
+    direction: DOWN
+- tapOn:
+    id: "btn_load_sample_data"
+- assertVisible: "RECENT SESSIONS (3)"
+- takeScreenshot: "maestro-artifacts/buttons/05_workout_demo_loaded"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_delete_session_sample_legs_1"
+    direction: DOWN
+- tapOn:
+    id: "btn_delete_session_sample_legs_1"
+- assertVisible:
+    id: "btn_confirm_delete_session"
+- tapOn:
+    id: "btn_cancel_delete_session"
+- assertVisible: "RECENT SESSIONS (3)"
+- tapOn:
+    id: "btn_delete_session_sample_legs_1"
+- tapOn:
+    id: "btn_confirm_delete_session"
+- assertVisible: "RECENT SESSIONS (2)"
+- takeScreenshot: "maestro-artifacts/buttons/06_workout_session_deleted"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_start_routine_ppl_push"
+    direction: UP
+- tapOn:
+    id: "btn_start_routine_ppl_push"
+- assertVisible:
+    id: "active_workout_card"
+- takeScreenshot: "maestro-artifacts/buttons/07_workout_routine_started"
+
+- tapOn:
+    id: "btn_discard_workout"
+- assertVisible:
+    id: "btn_keep_lifting"
+- tapOn:
+    id: "btn_keep_lifting"
+- assertVisible:
+    id: "active_workout_card"
+- tapOn:
+    id: "btn_discard_workout"
+- tapOn:
+    id: "btn_confirm_discard"
+- assertNotVisible:
+    id: "active_workout_card"
+- takeScreenshot: "maestro-artifacts/buttons/08_workout_discarded"
+
+- tapOn:
+    id: "btn_start_empty_workout"
+- assertVisible:
+    id: "active_workout_card"
+- takeScreenshot: "maestro-artifacts/buttons/09_workout_empty_started"
+
+- tapOn:
+    id: "btn_add_set_barbell_bench_press"
+- assertVisible:
+    id: "btn_remove_set_2"
+- takeScreenshot: "maestro-artifacts/buttons/10_workout_set_added"
+
+- tapOn:
+    id: "btn_remove_set_2"
+- assertNotVisible:
+    id: "btn_remove_set_2"
+- takeScreenshot: "maestro-artifacts/buttons/11_workout_set_removed"
+
+- tapOn:
+    id: "input_weight_barbell_bench_press_1"
+- eraseText: 5
+- inputText: "85"
+- hideKeyboard
+- tapOn:
+    id: "input_reps_barbell_bench_press_1"
+- eraseText: 4
+- inputText: "6"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "input_workout_notes"
+    direction: DOWN
+- tapOn:
+    id: "input_workout_notes"
+- inputText: "Strong bar speed"
+- hideKeyboard
+- takeScreenshot: "maestro-artifacts/buttons/12_workout_inputs_edited"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_add_exercise_to_workout"
+    direction: DOWN
+- tapOn:
+    id: "btn_add_exercise_to_workout"
+- assertVisible:
+    id: "input_picker_search"
+- tapOn:
+    id: "input_picker_search"
+- inputText: "Back Squat"
+- hideKeyboard
+- tapOn:
+    id: "picker_item_barbell_back_squat"
+- assertVisible: "Barbell Back Squat"
+- takeScreenshot: "maestro-artifacts/buttons/13_workout_exercise_picked"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_complete_set_1"
+    direction: UP
+- tapOn:
+    id: "btn_complete_set_1"
+- assertVisible:
+    id: "rest_timer_banner"
+- takeScreenshot: "maestro-artifacts/buttons/14_workout_set_completed_timer"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_finish_workout"
+    direction: DOWN
+- tapOn:
+    id: "btn_finish_workout"
+- assertNotVisible:
+    id: "active_workout_card"
+- scrollUntilVisible:
+    element:
+      text: "Freestyle Iron Session"
+    direction: DOWN
+- assertVisible: "Freestyle Iron Session"
+- takeScreenshot: "maestro-artifacts/buttons/15_workout_finished_saved"

@@ -130,7 +130,8 @@ fun LanguagePickerDialog(onDismiss: () -> Unit) {
                                         AppLocaleManager.setApplicationLocale(activity, tag)
                                     }
                                 },
-                            ),
+                            )
+                            .testTag("lang_option_${tag.ifEmpty { "system" }}"),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         RadioButton(selected = selected, onClick = null)
@@ -390,7 +391,10 @@ fun ImportBackupDialog(
         title = { Text(stringResource(R.string.dialog_import_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onPickFile, modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(
+                    onClick = onPickFile,
+                    modifier = Modifier.fillMaxWidth().testTag("btn_pick_import_file"),
+                ) {
                     Text(stringResource(R.string.dialog_import_pick_file))
                 }
                 OutlinedTextField(
@@ -430,12 +434,15 @@ fun ImportBackupDialog(
                     }
                     onDismiss()
                 },
+                modifier = Modifier.testTag("btn_confirm_import"),
             ) {
                 Text(stringResource(R.string.dialog_import_btn))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_import")) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }

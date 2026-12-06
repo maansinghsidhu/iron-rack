@@ -468,7 +468,7 @@
     <string name="legal_license_4_body">SIL Open Font License 1.1 (OFL) — アプリリソース内にローカル同梱</string>
 
     <!-- Starter Programs -->
-    <string name="routine_group_ppl">Push / Pull / Legs</string>
+    <string name="routine_group_ppl">プッシュ / プル / レッグ</string>
     <string name="routine_group_upper_lower">上半身 / 下半身</string>
     <string name="routine_group_5x5">5×5 ストレングス</string>
     <string name="routine_name_ppl_push">PPL — プッシュ（高重量）</string>

@@ -314,6 +314,7 @@ data class ProgressionSuggestion(
     val currentTopSet: String,
     val recommendedNext: String,
     val rationale: String,
+    val exerciseId: String = "",
 )
 
 @Serializable

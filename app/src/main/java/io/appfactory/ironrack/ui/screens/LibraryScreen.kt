@@ -16,7 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -185,6 +187,7 @@ private fun MuscleFilterStrip(selectedMuscle: MuscleGroup?, onSelect: (MuscleGro
                 selected = selectedMuscle == null,
                 onClick = { onSelect(null) },
                 label = { Text(stringResource(R.string.library_filter_all), maxLines = 1) },
+                modifier = Modifier.testTag("chip_muscle_all"),
             )
         }
         items(MuscleGroup.entries) { muscle ->
@@ -192,6 +195,7 @@ private fun MuscleFilterStrip(selectedMuscle: MuscleGroup?, onSelect: (MuscleGro
                 selected = selectedMuscle == muscle,
                 onClick = { onSelect(muscle) },
                 label = { Text(stringResource(muscle.displayNameRes), maxLines = 1) },
+                modifier = Modifier.testTag("chip_muscle_${muscle.name.lowercase()}"),
             )
         }
     }
@@ -240,13 +244,35 @@ private fun ExerciseLibraryCard(exercise: Exercise, hasActiveWorkout: Boolean, o
                 }
             }
             if (hasActiveWorkout) {
-                TextButton(onClick = onAddToWorkout) {
+                TextButton(
+                    onClick = onAddToWorkout,
+                    modifier = Modifier.testTag("btn_library_add_${exercise.id}"),
+                ) {
                     Text(stringResource(R.string.action_add_short), maxLines = 1)
                 }
             }
         }
     }
 }
+
+private val customMuscleChoices =
+    listOf(
+        MuscleGroup.CHEST,
+        MuscleGroup.BACK,
+        MuscleGroup.QUADS,
+        MuscleGroup.SHOULDERS,
+        MuscleGroup.BICEPS,
+        MuscleGroup.CORE,
+    )
+
+private val customEquipChoices =
+    listOf(
+        EquipmentType.BARBELL,
+        EquipmentType.DUMBBELL,
+        EquipmentType.CABLE,
+        EquipmentType.MACHINE,
+        EquipmentType.BODYWEIGHT,
+    )
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -260,53 +286,45 @@ private fun AddCustomExerciseDialog(
     var cues by rememberSaveable { mutableStateOf("") }
     val muscle = MuscleGroup.valueOf(muscleName)
     val equip = EquipmentType.valueOf(equipName)
-    val muscleChoices =
-        listOf(
-            MuscleGroup.CHEST,
-            MuscleGroup.BACK,
-            MuscleGroup.QUADS,
-            MuscleGroup.SHOULDERS,
-            MuscleGroup.BICEPS,
-            MuscleGroup.CORE,
-        )
-    val equipChoices =
-        listOf(
-            EquipmentType.BARBELL,
-            EquipmentType.DUMBBELL,
-            EquipmentType.CABLE,
-            EquipmentType.MACHINE,
-            EquipmentType.BODYWEIGHT,
-        )
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.library_dialog_exercise_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.heightIn(max = 380.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
                     label = { Text(stringResource(R.string.library_dialog_exercise_name)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("input_custom_exercise_name"),
                 )
                 Text(
                     stringResource(R.string.library_dialog_primary_muscle),
                     style = MaterialTheme.typography.labelLarge,
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    muscleChoices.forEach { m ->
-                        FilterChip(selected = muscle == m, onClick = {
-                            muscleName = m.name
-                        }, label = { Text(stringResource(m.displayNameRes)) })
+                    customMuscleChoices.forEach { m ->
+                        FilterChip(
+                            selected = muscle == m,
+                            onClick = { muscleName = m.name },
+                            label = { Text(stringResource(m.displayNameRes)) },
+                            modifier = Modifier.testTag("chip_custom_muscle_${m.name.lowercase()}"),
+                        )
                     }
                 }
                 Text(stringResource(R.string.library_dialog_equipment), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    equipChoices.forEach { e ->
-                        FilterChip(selected = equip == e, onClick = {
-                            equipName = e.name
-                        }, label = { Text(stringResource(e.displayNameRes)) })
+                    customEquipChoices.forEach { e ->
+                        FilterChip(
+                            selected = equip == e,
+                            onClick = { equipName = e.name },
+                            label = { Text(stringResource(e.displayNameRes)) },
+                            modifier = Modifier.testTag("chip_custom_equip_${e.name.lowercase()}"),
+                        )
                     }
                 }
                 OutlinedTextField(
@@ -314,17 +332,23 @@ private fun AddCustomExerciseDialog(
                     onValueChange = { cues = it },
                     label = { Text(stringResource(R.string.library_dialog_cues)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("input_custom_exercise_cues"),
                 )
             }
         },
         confirmButton = {
-            Button(enabled = name.isNotBlank(), onClick = { onConfirm(name, muscle, equip, cues) }) {
+            Button(
+                enabled = name.isNotBlank(),
+                onClick = { onConfirm(name, muscle, equip, cues) },
+                modifier = Modifier.testTag("btn_save_custom_exercise"),
+            ) {
                 Text(stringResource(R.string.action_save))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_custom_exercise")) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }
@@ -380,10 +404,13 @@ private fun AddCustomRoutineDialog(
             Button(
                 enabled = name.isNotBlank() && selectedIds.isNotEmpty(),
                 onClick = { onConfirm(name, desc, selectedIds, setsCount, repsCount) },
+                modifier = Modifier.testTag("btn_save_custom_routine"),
             ) { Text(stringResource(R.string.action_create)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_custom_routine")) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }
@@ -410,27 +437,27 @@ private fun CustomRoutineDialogContent(
             onValueChange = onNameChange,
             label = { Text(stringResource(R.string.library_dialog_routine_name)) },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("input_custom_routine_name"),
         )
         OutlinedTextField(
             value = desc,
             onValueChange = onDescChange,
             label = { Text(stringResource(R.string.library_dialog_routine_desc)) },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("input_custom_routine_desc"),
         )
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = false,
                 onClick = onCycleSets,
                 label = { Text(stringResource(R.string.library_dialog_sets, setsCount), maxLines = 1) },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).testTag("chip_routine_sets"),
             )
             FilterChip(
                 selected = false,
                 onClick = onCycleReps,
                 label = { Text(stringResource(R.string.library_dialog_reps, repsCount), maxLines = 1) },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).testTag("chip_routine_reps"),
             )
         }
         OutlinedTextField(
@@ -438,7 +465,7 @@ private fun CustomRoutineDialogContent(
             onValueChange = onQueryChange,
             label = { Text(stringResource(R.string.library_dialog_select_lifts, selectedIds.size)) },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("input_custom_routine_filter"),
         )
         LazyColumn(
             modifier = Modifier.fillMaxWidth().heightIn(max = 170.dp),
