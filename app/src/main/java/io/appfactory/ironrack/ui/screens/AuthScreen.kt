@@ -1,6 +1,5 @@
 package io.appfactory.ironrack.ui.screens
 
-import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -10,12 +9,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -68,6 +70,7 @@ import androidx.compose.ui.unit.dp
 import io.appfactory.ironrack.R
 import io.appfactory.ironrack.ui.IronRackAction
 import io.appfactory.ironrack.ui.IronRackUiState
+import io.appfactory.ironrack.ui.findActivity
 import io.appfactory.ironrack.ui.theme.PlateCobalt
 import io.appfactory.ironrack.ui.theme.PlateCrimson
 import io.appfactory.ironrack.ui.theme.PlateGold
@@ -75,7 +78,7 @@ import io.appfactory.ironrack.ui.theme.PlateGold
 @Composable
 fun AuthScreen(state: IronRackUiState, onAction: (IronRackAction) -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val activity = context as? Activity
+    val activity = context.findActivity()
     var isSignUpMode by rememberSaveable { mutableStateOf(false) }
     var displayName by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
@@ -166,7 +169,8 @@ private fun AuthScreenBody(
         modifier =
         Modifier
             .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))
+            .imePadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),

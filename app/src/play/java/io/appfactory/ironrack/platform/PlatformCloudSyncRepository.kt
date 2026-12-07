@@ -18,6 +18,7 @@ import kotlinx.coroutines.tasks.await
  */
 class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepository {
     private val isRobolectric: Boolean = Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
+    private val allowLocalPreviewFallback: Boolean = BuildConfig.DEBUG || isRobolectric
 
     private val _syncState = MutableStateFlow(CloudSyncState())
     override val syncState: StateFlow<CloudSyncState> = _syncState.asStateFlow()
@@ -43,13 +44,17 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
             val msg = "Backup exceeds 512 KB cloud limit ($byteSize bytes). Use local encrypted export."
             _syncState.value = CloudSyncState(CloudSyncStatus.ERROR, _syncState.value.lastSyncedAtEpochMs, msg)
             Result.failure(IllegalArgumentException(msg))
-        } else if (isPreviewSession || !isFirestoreReady()) {
+        } else if ((isPreviewSession || !isFirestoreReady()) && allowLocalPreviewFallback) {
             _syncState.value = CloudSyncState(
                 status = CloudSyncStatus.PREVIEW_LOCAL,
                 lastSyncedAtEpochMs = nowMs,
                 detail = "Local preview snapshot ready",
             )
             Result.success(nowMs)
+        } else if (isPreviewSession || !isFirestoreReady()) {
+            val msg = "Cloud sync is unavailable right now. Your local workouts remain safe offline."
+            _syncState.value = CloudSyncState(CloudSyncStatus.ERROR, _syncState.value.lastSyncedAtEpochMs, msg)
+            Result.failure(IllegalStateException(msg))
         } else {
             _syncState.value = _syncState.value.copy(
                 status = CloudSyncStatus.SYNCING,
@@ -91,8 +96,12 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
     }
 
     override suspend fun fetchLatestBackup(uid: String, isPreviewSession: Boolean): Result<String?> =
-        if (isPreviewSession || !isFirestoreReady()) {
+        if ((isPreviewSession || !isFirestoreReady()) && allowLocalPreviewFallback) {
             Result.success(null)
+        } else if (isPreviewSession || !isFirestoreReady()) {
+            Result.failure(
+                IllegalStateException("Cloud sync is unavailable right now. Your local workouts remain safe offline."),
+            )
         } else {
             runCatching {
                 val snapshot = firestoreDb()
@@ -113,9 +122,11 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
         }
 
     override suspend fun deleteUserCloudData(uid: String, isPreviewSession: Boolean): Result<Unit> =
-        if (isPreviewSession || !isFirestoreReady()) {
+        if ((isPreviewSession || !isFirestoreReady()) && allowLocalPreviewFallback) {
             resetLocalSyncState()
             Result.success(Unit)
+        } else if (isPreviewSession || !isFirestoreReady()) {
+            Result.failure(IllegalStateException("Cloud cleanup is unavailable right now. Please try again."))
         } else {
             runCatching {
                 val db = firestoreDb()

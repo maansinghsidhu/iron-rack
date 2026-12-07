@@ -426,7 +426,7 @@
     <string name="share_pdf_chooser">Share IronRack PDF Report</string>
     <string name="share_app_subject">IronRack — Offline Gym Log</string>
     <string name="share_app_chooser">Share IronRack</string>
-    <string name="share_app_body">Track workouts, PRs, and barbell plates 100%% offline with IronRack — zero subscriptions.\n%1$s</string>
+    <string name="share_app_body">Track workouts, PRs, and barbell plates 100%% offline with IronRack — core logging always free.\n%1$s</string>
 
     <!-- PDF Report -->
     <string name="pdf_report_title">IRONRACK — TRAINING BLOCK PROGRESS REPORT</string>
@@ -444,8 +444,8 @@
     <!-- Legal Copy -->
     <string name="legal_privacy_1_title">Offline-First Storage</string>
     <string name="legal_privacy_1_body">All workouts, sets, personal records, custom exercises, and preferences are stored locally on your device using Android Room and DataStore. Core training features require zero internet connection.</string>
-    <string name="legal_privacy_2_title">Optional Cloud Account &amp; Sync</string>
-    <string name="legal_privacy_2_body">In the Google Play build, you may optionally sign in with Google or Email/Password to back up your workouts. Backups are encrypted in transit and stored in an isolated IronRack database scoped strictly to your user ID. The FOSS build makes zero network calls.</string>
+    <string name="legal_privacy_2_title">Optional Cloud &amp; AI Features</string>
+    <string name="legal_privacy_2_body">In Google Play, you can optionally sign in with Google or Email/Password for encrypted user-scoped cloud backup, and Pro AI Coach sends aggregated workout metrics (never your email) to Google Gemini on demand. The FOSS build makes zero network calls.</string>
     <string name="legal_privacy_3_title">Data Deletion &amp; Control</string>
     <string name="legal_privacy_3_body">You can export your complete logbook to JSON or CSV at any time. To permanently erase your cloud account and synced backups, open Settings -&gt; Account -&gt; Delete Account.</string>
     <string name="legal_privacy_4_title">Zero Ads &amp; Zero Trackers</string>
@@ -618,4 +618,13 @@
     <string name="exercise_reverse_ez_curl">Reverse-Grip EZ Curl</string>
     <string name="exercise_dead_hang">Timed Bar Dead Hang</string>
     <string name="exercise_kb_goblet_carry">Kettlebell Suitcase Carry</string>
+    <string name="cta_start_intro_7d">Start 7 days for %1$s</string>
+    <string name="plan_intro_then_cycle">7 days for %1$s, then %2$s</string>
+    <string name="sub_disclosure_renewal">7-day intro at %1$s, then %2$s. Auto-renews unless canceled in Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Billed at %1$s. Auto-renews unless canceled anytime in Google Play.</string>
+    <string name="sub_pending_notice">Your Google Play purchase is pending confirmation. Pro unlocks automatically once completed.</string>
+    <string name="sub_pro_unlocked">IronRack Pro is now active.</string>
+    <string name="status_pro_preview_enabled">IronRack Pro enabled.</string>
+    <string name="cycle_short_monthly">/mo</string>
+    <string name="cycle_short_yearly">/yr</string>
 </resources>

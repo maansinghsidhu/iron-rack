@@ -6,7 +6,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026%2B)-brightgreen.svg)]()
 [![Flavor: FOSS & Play](https://img.shields.io/badge/Flavors-FOSS%20%7C%20Play-orange.svg)]()
 
-**铁架（IronRack）**是一款专为重视绝对隐私与零订阅门槛的力量训练者打造的离线优先健身记录应用、渐进超负荷追踪器与交互式可视化杠铃片配重计算器。作为 Strong 和 Hevy 的开源替代方案，铁架无需注册账号，100% 离线运行，并具备硬核的工业美学设计。
+**铁架（IronRack）**是一款专为重视绝对隐私与零订阅门槛的力量训练者打造的离线优先健身记录应用、渐进超负荷追踪器与交互式可视化杠铃片配重计算器。作为注重隐私与极简体验的开源力量训练工具，铁架无需注册账号，100% 离线运行，并具备硬核的工业美学设计。
 
 ---
 
@@ -48,7 +48,7 @@
 
 ### 环境要求
 - JDK 17
-- Android SDK (compileSdk 35, targetSdk 35, minSdk 26)
+- Android SDK (compileSdk 36, targetSdk 36, minSdk 26)
 
 ### 构建命令
 ```bash

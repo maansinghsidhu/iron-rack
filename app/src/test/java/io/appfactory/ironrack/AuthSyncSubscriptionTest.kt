@@ -14,9 +14,11 @@ import io.appfactory.ironrack.domain.model.WorkoutSet
 import io.appfactory.ironrack.platform.AccountState
 import io.appfactory.ironrack.platform.AppTier
 import io.appfactory.ironrack.platform.AuthProviderType
+import io.appfactory.ironrack.platform.BillingPlanOption
 import io.appfactory.ironrack.platform.CloudSyncState
 import io.appfactory.ironrack.platform.CloudSyncStatus
 import io.appfactory.ironrack.platform.DeleteAccountOutcome
+import io.appfactory.ironrack.platform.EntitlementSource
 import io.appfactory.ironrack.ui.IronRackAction
 import io.appfactory.ironrack.ui.IronRackViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -88,8 +90,11 @@ class AuthSyncSubscriptionTest {
                 useInMemoryDb = true,
                 prefsDataStore = prefsDataStore,
                 entitlementDataStore = entitlementDataStore,
-                customAccountAuthRepository = fakeAuth,
-                customCloudSyncRepository = fakeSync,
+                platformOverrides =
+                AppPlatformOverrides(
+                    accountAuthRepository = fakeAuth,
+                    cloudSyncRepository = fakeSync,
+                ),
             )
         val factory = IronRackViewModel.Factory(context, container)
         viewModel = ViewModelProvider(viewModelStore, factory)[IronRackViewModel::class.java]
@@ -238,6 +243,22 @@ class AuthSyncSubscriptionTest {
         waitUntil { viewModel.uiState.value.statusMessage == "Checked purchases: Free Core plan active." }
         assertEquals(AppTier.FREE, viewModel.uiState.value.tier)
         assertFalse(viewModel.uiState.value.isPro)
+    }
+
+    @Test
+    fun selectBillingPlanAndPurchasePlan_unlocksProAndUpdatesSelectedPlan() {
+        assertEquals(BillingPlanOption.YEARLY, viewModel.uiState.value.selectedBillingPlan)
+        assertFalse(viewModel.uiState.value.isPro)
+
+        viewModel.onAction(IronRackAction.SelectBillingPlan(BillingPlanOption.MONTHLY))
+        waitUntil { viewModel.uiState.value.selectedBillingPlan == BillingPlanOption.MONTHLY }
+
+        viewModel.onAction(IronRackAction.PurchasePlan(BillingPlanOption.MONTHLY, activity = null))
+        waitUntil {
+            viewModel.uiState.value.isPro &&
+                viewModel.uiState.value.entitlementSource == EntitlementSource.LOCAL_PREVIEW_UNLOCK
+        }
+        assertEquals(AppTier.PRO, viewModel.uiState.value.tier)
     }
 
     private fun sampleSession(id: String, title: String): WorkoutSession = WorkoutSession(

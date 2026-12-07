@@ -1,0 +1,6 @@
+IronRack v1.0.1 für Android 16:
+• Adaptives Edge-to-Edge-Layout in Training, Scheibenrechner & Analytik
+• Google Play Billing v8 für optionale IronRack Pro-Pläne
+• Visueller Scheibenrechner (kg/lb), 120+ Übungen sowie PR- & 1RM-Tracking
+• Schnelleinstellungen-Kachel, Startbildschirm-Widget & Benachrichtigungs-Timer
+• Keine Werbung, kein Tracking, optionales verschlüsseltes Cloud-Backup

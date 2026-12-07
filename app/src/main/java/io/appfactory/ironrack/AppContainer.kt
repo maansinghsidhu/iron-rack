@@ -19,13 +19,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 
+data class AppPlatformOverrides(
+    val accountAuthRepository: AccountAuthRepository? = null,
+    val cloudSyncRepository: CloudSyncRepository? = null,
+    val entitlementRepository: EntitlementRepository? = null,
+)
+
 class AppContainer(
     context: Context,
     useInMemoryDb: Boolean = false,
     prefsDataStore: DataStore<Preferences>? = null,
     entitlementDataStore: DataStore<Preferences>? = null,
-    customAccountAuthRepository: AccountAuthRepository? = null,
-    customCloudSyncRepository: CloudSyncRepository? = null,
+    platformOverrides: AppPlatformOverrides = AppPlatformOverrides(),
 ) {
     private val appContext = context.applicationContext
 
@@ -49,17 +54,18 @@ class AppContainer(
         }
 
     val entitlementRepository: EntitlementRepository =
-        if (entitlementDataStore != null) {
-            LocalPreviewEntitlementRepository(entitlementDataStore, containerScope)
-        } else {
-            LocalPreviewEntitlementRepository(appContext, containerScope)
-        }
+        platformOverrides.entitlementRepository
+            ?: if (entitlementDataStore != null) {
+                LocalPreviewEntitlementRepository(entitlementDataStore, containerScope)
+            } else {
+                PlatformFactory.createEntitlementRepository(appContext)
+            }
 
     val accountAuthRepository: AccountAuthRepository =
-        customAccountAuthRepository ?: PlatformFactory.createAccountAuthRepository(appContext)
+        platformOverrides.accountAuthRepository ?: PlatformFactory.createAccountAuthRepository(appContext)
 
     val cloudSyncRepository: CloudSyncRepository =
-        customCloudSyncRepository ?: PlatformFactory.createCloudSyncRepository(appContext)
+        platformOverrides.cloudSyncRepository ?: PlatformFactory.createCloudSyncRepository(appContext)
 
     val aiAdvisorRepository: AiAdvisorRepository =
         PlatformFactory.createAiAdvisorRepository(appContext)

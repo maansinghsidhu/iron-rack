@@ -9,5 +9,7 @@ object PlatformFactory {
 
     fun createAiAdvisorRepository(context: Context): AiAdvisorRepository = PlatformAiAdvisorRepository(context)
 
+    fun createEntitlementRepository(context: Context): EntitlementRepository = PlatformEntitlementRepository(context)
+
     fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

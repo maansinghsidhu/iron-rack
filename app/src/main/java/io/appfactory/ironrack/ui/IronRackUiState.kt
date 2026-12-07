@@ -27,8 +27,11 @@ import io.appfactory.ironrack.domain.model.WorkoutSession
 import io.appfactory.ironrack.domain.model.WorkoutSet
 import io.appfactory.ironrack.platform.AccountState
 import io.appfactory.ironrack.platform.AppTier
+import io.appfactory.ironrack.platform.BillingCatalogState
+import io.appfactory.ironrack.platform.BillingPlanOption
 import io.appfactory.ironrack.platform.CloudSyncState
 import io.appfactory.ironrack.platform.DeleteAccountOutcome
+import io.appfactory.ironrack.platform.EntitlementSource
 import io.appfactory.ironrack.platform.RestTimerState
 import kotlinx.serialization.Serializable
 
@@ -78,6 +81,10 @@ data class IronRackUiState(
     val activeOverlay: IronRackOverlay = IronRackOverlay.NONE,
     val preferences: IronRackPreferences = IronRackPreferences(),
     val tier: AppTier = AppTier.FREE,
+    val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
+    val selectedBillingPlan: BillingPlanOption = BillingPlanOption.YEARLY,
+    val billingCatalog: BillingCatalogState = BillingCatalogState(),
+    val isBillingLive: Boolean = false,
     val accountState: AccountState = AccountState.SignedOut,
     val cloudSyncState: CloudSyncState = CloudSyncState(),
     val authBusy: Boolean = false,
@@ -262,6 +269,10 @@ sealed interface IronRackAction {
     data object ClearExportCache : IronRackAction
 
     data class SetTier(val tier: AppTier) : IronRackAction
+
+    data class SelectBillingPlan(val plan: BillingPlanOption) : IronRackAction
+
+    data class PurchasePlan(val plan: BillingPlanOption, val activity: Activity?) : IronRackAction
 
     data object RestorePurchases : IronRackAction
 

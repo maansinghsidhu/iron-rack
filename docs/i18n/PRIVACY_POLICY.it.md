@@ -16,6 +16,8 @@ La versione open-source `foss` (distribuita su F-Droid, IzzyOnDroid e GitHub Rel
 ## 4. Sincronizzazione Cloud Opzionale (Variante `play`)
 L'accesso con un account è strettamente opzionale. Se scegli di accedere con Google o Email/Password nella versione Google Play, i tuoi backup degli allenamenti e le preferenze vengono crittografati in transito e salvati in uno spazio Firestore IronRack isolato (`iron-rack`) limitato rigorosamente al tuo ID utente. Puoi disconnetterti con un tocco o eliminare definitivamente il tuo account cloud e i backup sincronizzati in qualsiasi momento dalle **Impostazioni**.
 
+Inoltre, se passi a IronRack Pro su Google Play e tocchi l'analisi del blocco, l'app invia un riepilogo compatto (numero di sessioni, settimana del mesociclo, unità di peso e fatica — mai la tua email) a **Google Gemini (Firebase AI Logic)** per generare suggerimenti di progressione; offline interviene automaticamente il motore euristico locale.
+
 ## 5. Controllo Archiviazione Locale & Portabilità dei Dati
 Mantieni il pieno controllo sui tuoi dati in ogni momento:
 - Esporta l'intero diario in JSON o CSV in qualsiasi momento dalle **Impostazioni** (o come backup crittografato AES-256-GCM in IronRack Pro).

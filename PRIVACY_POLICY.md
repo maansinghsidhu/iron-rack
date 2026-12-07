@@ -16,6 +16,10 @@ The open-source `foss` build (distributed on F-Droid, IzzyOnDroid, and GitHub Re
 ## 4. Optional Cloud Sync (`play` Flavor)
 Account sign-in is strictly optional. If you choose to sign in with Google or Email/Password in the Google Play build, your workout backups and training preferences are encrypted in transit and stored in an isolated IronRack Firestore workspace (`iron-rack`) scoped strictly to your user ID. You can log out with one tap or permanently delete your cloud account and synced backups anytime from **Settings**.
 
+Additionally, if you upgrade to IronRack Pro on Google Play and tap **Analyze Training Block**, IronRack sends a concise training summary (session count, mesocycle week, weight unit, fatigue score, deload status, and exercise top-set targets — never your account email or raw database) to **Google Gemini (Firebase AI Logic)** to generate progression tips. Local heuristics run offline automatically whenever disconnected.
+
+Additionally, if you upgrade to IronRack Pro on Google Play and tap **Analyze Training Block**, IronRack sends a concise training summary (session count, mesocycle week, weight unit, fatigue score, deload status, and exercise top-set targets — never your account email or raw database) to **Google Gemini (Firebase AI Logic)** to generate progression tips. Local heuristics run offline automatically whenever disconnected.
+
 ## 5. Local Storage Control & Data Portability
 You have full control over your data at all times:
 - Export your complete logbook to JSON or CSV anytime from **Settings** (or AES-256-GCM encrypted backup in IronRack Pro).

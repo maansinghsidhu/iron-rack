@@ -1,24 +1,24 @@
-IronRack est le carnet de musculation hors ligne ultime, suivi de surcharge progressive et calculateur visuel de disques olympiques conçu pour les athlètes de force, powerlifters et pratiquants exigeant une confidentialité absolue et zéro abonnement obligatoire.
+IronRack est le carnet de musculation hors ligne ultime, outil de surcharge progressive et calculateur visuel de disques olympiques conçu pour les athlètes de force et pratiquants exigeant une confidentialité totale et zéro inscription imposée.
 
-Si vous cherchez une alternative fiable à Strong ou Hevy sans création de compte requise, IronRack offre des performances 100% hors ligne sans pistage, sans télémétrie et sans mur d'inscription.
+Entraînez-vous sans pistage, sans publicité et sans compte requis. Ouvrez l'app face au rack, notez vos séries en un geste et calculez vos disques, échauffements et records 100% hors connexion.
 
-🔑 FONCTIONS CLÉS (GRATUIT & 100% HORS LIGNE)
-• Journalisation illimitée : Enregistrez séries, répétitions, poids, RPE (Effort Perçu) et RIR avec gestion des supersets.
-• Calculateur visuel de disques : Fini le calcul mental entre les séries ! Visualiseur interactif du manchon en kg et lb, barres personnalisées et colliers fractionnés.
-• Bibliothèque intégrée et programmes : Plus de 120 exercices hors ligne par groupe musculaire et modèles éprouvés (Push/Pull/Legs, Haut/Bas, Force 5x5).
-• Détection auto des PR et 1RM : Records personnels en temps réel et estimation du 1RM selon Epley, Brzycki et Lombardi.
-• Minuteur de repos et notifications : Minuteur intégré avec tuile Paramètres Rapides et notification en direct avec boutons +30s et Passer.
-• Maîtrise des données : Export et import complets hors ligne aux formats JSON et CSV.
+FONCTIONS CLÉS (GRATUIT & 100% HORS LIGNE)
+• Journal d'entraînement illimité : Séries, répétitions, charges, RPE, RIR et supersets.
+• Calculateur visuel de disques : Visualisation interactive du manchon en kg et lb, barres personnalisées et micro-disques.
+• Bibliothèque de 120+ exercices : Triés par groupe musculaire avec programmes PPL, Haut/Bas et Force 5x5 intégrés.
+• Suivi automatique PR et 1RM : Records personnels en direct selon les formules Epley, Brzycki et Lombardi.
+• Minuteur de repos et notifications : Tuile Paramètres Rapides et décompte actif avec contrôles +30s / Passer.
+• Maîtrise totale des données : Export et import complets aux formats JSON et CSV hors ligne.
 
-💎 FONCTIONS IRONRACK PRO
-• Planificateur de Mésocycles et Périodisation : Planifiez des blocs multi-semaines avec objectifs automatiques de surcharge progressive et semaines de décharge.
-• Carte de volume et analyses : Équilibre hebdomadaire du volume par muscle, répartition du tonnage et suivi de la fatigue.
-• Stock de disques et gamme d'échauffement : Configurez les disques exacts de votre salle et générez des séries d'échauffement (40%, 60%, 75%, 85%) avec chargement précis.
-• Coach IA Mésocycle et Décharge : Analyse votre volume récent, tendances RPE et plateaux de PR pour recommander les progressions.
-• Rapports PDF imprimables et sauvegardes chiffrées AES-256-GCM.
+FONCTIONS IRONRACK PRO (MISE À NIVEAU OPTIONNELLE)
+• Planificateur de mésocycles : Cycles multi-semaines avec objectifs de progression et semaines de décharge.
+• Carte thermique du volume musculaire : Répartition hebdomadaire des séries, tonnage et suivi de fatigue.
+• Parc de disques personnalisé et échauffements : Adaptez vos poids réels et générez vos gammes montantes (40% à 85%).
+• Coach IA de mésocycle : Analyse votre RPE et vos plateaux pour recommander la progression suivante.
+• Rapports d'entraînement PDF et sauvegardes chiffrées AES-256-GCM.
 
-🛡️ SYNCHRO ET CONFIDENTIALITÉ SELON VERSION
-• Édition FOSS : Pureté 100% hors ligne. Zéro compte, zéro cloud, zéro télémétrie et zéro analyse tierce. Votre historique reste strictement sur votre appareil.
-• Édition Google Play : Fonctionne hors ligne par défaut. Connectez-vous en option avec Google ou e-mail pour activer la sauvegarde cloud chiffrée et la synchro multi-appareils.
+CONFIDENTIALITÉ HORS LIGNE & SYNCHRO CLOUD OPTIONNELLE
+• 100% fonctionnel hors ligne : Toutes vos séances restent sur votre appareil sans pub ni télémétrie.
+• Sauvegarde cloud en option : Connectez-vous librement avec Google ou e-mail pour synchroniser vos sauvegardes chiffrées multi-appareils.
 
 Téléchargez IronRack dès aujourd'hui et battez vos records personnels !

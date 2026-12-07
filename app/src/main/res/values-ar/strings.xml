@@ -426,7 +426,7 @@
     <string name="share_pdf_chooser">مشاركة تقرير PDF من أيرون راك</string>
     <string name="share_app_subject">أيرون راك — سجل الجيم دون إنترنت</string>
     <string name="share_app_chooser">مشاركة أيرون راك</string>
-    <string name="share_app_body">تتبّع تمارينك وأرقامك القياسية وأقراص البار 100%% دون إنترنت مع أيرون راك — بلا اشتراكات.\n%1$s</string>
+    <string name="share_app_body">تتبّع تمارينك وأرقامك القياسية وأقراص البار 100%% دون إنترنت مع أيرون راك — التسجيل الأساسي مجاني دائماً.\n%1$s</string>
 
     <!-- PDF Report -->
     <string name="pdf_report_title">أيرون راك — تقرير تقدم الدورة التدريبية</string>
@@ -444,8 +444,8 @@
     <!-- Legal Copy -->
     <string name="legal_privacy_1_title">تخزين محلي أولاً (Offline-First)</string>
     <string name="legal_privacy_1_body">تُحفظ جميع التمارين والمجموعات والأرقام القياسية والتمارين المخصصة والتفضيلات محلياً على جهازك باستخدام Android Room و DataStore. لا تتطلب الميزات التدريبية الأساسية أي اتصال بالإنترنت.</string>
-    <string name="legal_privacy_2_title">حساب ومزامنة سحابية اختيارية</string>
-    <string name="legal_privacy_2_body">في نسخة Google Play، يمكنك اختيارياً تسجيل الدخول عبر Google أو البريد/كلمة المرور لنسخ تمارينك احتياطياً. تُشفّر النسخ أثناء النقل وتُحفظ في قاعدة بيانات أيرون راك معزولة ومحصورة في معرّف المستخدم الخاص بك. نسخة FOSS لا تجري أي اتصالات شبكية إطلاقاً.</string>
+    <string name="legal_privacy_2_title">المزامنة السحابية ومدرب الذكاء الاصطناعي الاختياريان</string>
+    <string name="legal_privacy_2_body">في نسخة Google Play يمكنك تسجيل الدخول اختيارياً للنسخ السحابي المشفّر، ويرسل مدرب Pro عند الطلب ملخص مؤشرات التمرين فقط (دون بريدك الإلكتروني) إلى Google Gemini. نسخة FOSS لا تجري أي اتصالات شبكية.</string>
     <string name="legal_privacy_3_title">حذف البيانات والتحكم بها</string>
     <string name="legal_privacy_3_body">يمكنك تصدير سجلك الكامل إلى JSON أو CSV في أي وقت. لمسح حسابك السحابي ونسخك المتزامنة نهائياً، افتح الإعدادات -&gt; الحساب -&gt; حذف الحساب.</string>
     <string name="legal_privacy_4_title">بلا إعلانات وبلا متتبعات</string>
@@ -616,4 +616,13 @@
     <string name="exercise_reverse_ez_curl">كيرل سواعد قبضة معكوسة بالبار المتعرج</string>
     <string name="exercise_dead_hang">تعلّق ثابت على العقلة مؤقّت</string>
     <string name="exercise_kb_goblet_carry">حمل الحقيبة بالكيتلبل</string>
+    <string name="cta_start_intro_7d">ابدأ 7 أيام مقابل %1$s</string>
+    <string name="plan_intro_then_cycle">7 أيام مقابل %1$s، ثم %2$s</string>
+    <string name="sub_disclosure_renewal">عرض تمهيدي لمدة 7 أيام بسعر %1$s، ثم %2$s. يتجدد تلقائياً ما لم يُلغَ من Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">يُحتسب بسعر %1$s. يتجدد تلقائياً ما لم يُلغَ في أي وقت من Google Play.</string>
+    <string name="sub_pending_notice">عملية الشراء عبر Google Play بانتظار التأكيد. سيُفتح Pro تلقائياً فور الاكتمال.</string>
+    <string name="sub_pro_unlocked">تم تفعيل IronRack Pro الآن.</string>
+    <string name="status_pro_preview_enabled">تم تفعيل IronRack Pro.</string>
+    <string name="cycle_short_monthly">/شهر</string>
+    <string name="cycle_short_yearly">/سنة</string>
 </resources>

@@ -16,6 +16,8 @@ Die Open-Source-Version `foss` (veröffentlicht auf F-Droid, IzzyOnDroid und Git
 ## 4. Optionale Cloud-Synchronisierung (`play`-Flavor)
 Die Anmeldung mit einem Konto ist strikt optional. Wenn du dich in der Google-Play-Version mit Google oder E-Mail/Passwort anmeldest, werden deine Trainingsbackups und Trainingseinstellungen bei der Übertragung verschlüsselt und in einem isolierten IronRack-Firestore-Bereich (`iron-rack`) gespeichert, der strikt auf deine Benutzer-ID beschränkt ist. Du kannst dich jederzeit mit einem Tippen abmelden oder dein Cloud-Konto samt synchronisierter Backups in den **Einstellungen** dauerhaft löschen.
 
+Wenn du in der Google-Play-Version auf IronRack Pro upgradest und **Trainingsblock analysieren** tippst, werden kompakte Trainingskennzahlen (Einheitenanzahl, Mesozyklus-Woche, Gewichtseinheit, Ermüdungswert — niemals deine E-Mail-Adresse) an **Google Gemini (Firebase AI Logic)** gesendet. Im Offline-Betrieb übernimmt die lokale Heuristik automatisch.
+
 ## 5. Lokale Speicherkontrolle & Datenportabilität
 Du behältst jederzeit die volle Kontrolle über deine Daten:
 - Exportiere dein komplettes Logbuch jederzeit als JSON oder CSV über die **Einstellungen** (oder als AES-256-GCM-verschlüsseltes Backup in IronRack Pro).

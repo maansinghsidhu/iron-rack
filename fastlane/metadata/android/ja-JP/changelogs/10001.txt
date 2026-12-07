@@ -1,0 +1,6 @@
+Android 16 対応 IronRack v1.0.1：
+• 全画面をアダプティブ Edge-to-Edge 表示へ最適化
+• Google Play Billing v8 による IronRack Pro 対応
+• 視覚的バーベルプレート計算機（kg／lb）、120種目以上、PR＆1RM記録
+• クイック設定タイル、ホーム画面ウィジェット、通知タイマー搭載
+• 広告ゼロ・追跡ゼロ・任意の暗号化クラウドバックアップ

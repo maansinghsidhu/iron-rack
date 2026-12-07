@@ -426,7 +426,7 @@
     <string name="share_pdf_chooser">Bagikan Laporan PDF IronRack</string>
     <string name="share_app_subject">IronRack — Catatan Gym Offline</string>
     <string name="share_app_chooser">Bagikan IronRack</string>
-    <string name="share_app_body">Catat latihan, rekor PR, dan pelat barbel 100%% offline dengan IronRack — tanpa langganan.\n%1$s</string>
+    <string name="share_app_body">Catat latihan, rekor PR, dan pelat barbel 100%% offline dengan IronRack — pencatatan inti selalu gratis.\n%1$s</string>
 
     <!-- PDF Report -->
     <string name="pdf_report_title">IRONRACK — LAPORAN PROGRES BLOK LATIHAN</string>
@@ -444,8 +444,8 @@
     <!-- Legal Copy -->
     <string name="legal_privacy_1_title">Penyimpanan Offline-First</string>
     <string name="legal_privacy_1_body">Semua latihan, set, rekor pribadi, gerakan kustom, dan preferensi disimpan secara lokal di perangkat Anda menggunakan Android Room dan DataStore. Fitur latihan inti tidak memerlukan koneksi internet.</string>
-    <string name="legal_privacy_2_title">Akun &amp; Sinkronisasi Cloud Opsional</string>
-    <string name="legal_privacy_2_body">Di versi Google Play, Anda dapat masuk secara opsional dengan Google atau Email/Kata Sandi untuk mencadangkan latihan Anda. Cadangan dienkripsi saat dikirim dan disimpan di database IronRack terisolasi khusus untuk ID pengguna Anda. Versi FOSS tidak melakukan panggilan jaringan sama sekali.</string>
+    <string name="legal_privacy_2_title">Cloud &amp; Pelatih AI Opsional</string>
+    <string name="legal_privacy_2_body">Di Google Play Anda dapat masuk secara opsional untuk cadangan cloud terenkripsi, dan Pelatih AI Pro mengirim ringkasan metrik latihan (tidak pernah email Anda) ke Google Gemini saat diminta. Versi FOSS tanpa panggilan jaringan.</string>
     <string name="legal_privacy_3_title">Penghapusan &amp; Kontrol Data</string>
     <string name="legal_privacy_3_body">Anda dapat mengekspor seluruh catatan latihan ke JSON atau CSV kapan saja. Untuk menghapus akun cloud dan cadangan tersinkron secara permanen, buka Setelan -&gt; Akun -&gt; Hapus Akun.</string>
     <string name="legal_privacy_4_title">Tanpa Iklan &amp; Tanpa Pelacak</string>
@@ -616,4 +616,13 @@
     <string name="exercise_reverse_ez_curl">Tekuk Barbel Z Pegangan Terbalik</string>
     <string name="exercise_dead_hang">Gantung Diam di Palang</string>
     <string name="exercise_kb_goblet_carry">Jalan Koper Kettlebell</string>
+    <string name="cta_start_intro_7d">Mulai 7 hari seharga %1$s</string>
+    <string name="plan_intro_then_cycle">7 hari %1$s, lalu %2$s</string>
+    <string name="sub_disclosure_renewal">Promo 7 hari %1$s, lalu %2$s. Diperpanjang otomatis kecuali dibatalkan di Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Ditagih %1$s. Diperpanjang otomatis kecuali dibatalkan di Google Play.</string>
+    <string name="sub_pending_notice">Pembelian Google Play Anda menunggu konfirmasi. Pro otomatis terbuka setelah selesai.</string>
+    <string name="sub_pro_unlocked">IronRack Pro kini aktif.</string>
+    <string name="status_pro_preview_enabled">IronRack Pro diaktifkan.</string>
+    <string name="cycle_short_monthly">/bln</string>
+    <string name="cycle_short_yearly">/thn</string>
 </resources>

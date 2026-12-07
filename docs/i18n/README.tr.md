@@ -6,7 +6,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026%2B)-brightgreen.svg)]()
 [![Flavor: FOSS & Play](https://img.shields.io/badge/Flavors-FOSS%20%7C%20Play-orange.svg)]()
 
-**IronRack**; mutlak gizliliğe ve sıfır abonelik duvarına önem veren kuvvet sporcuları için tasarlanmış, önce çevrimdışı (offline-first) çalışan seçkin bir spor salonu antrenman günlüğü, artan yükleme (progressive overload) takipçisi ve etkileşimli görsel halter plaka hesaplayıcısıdır. Strong ve Hevy için en iyi açık kaynaklı alternatif olarak geliştirilen IronRack, hesap gerektirmez, %100 çevrimdışı çalışır ve ham bir endüstriyel estetik sunar.
+**IronRack**; mutlak gizliliğe ve sıfır abonelik duvarına önem veren kuvvet sporcuları için tasarlanmış, önce çevrimdışı (offline-first) çalışan seçkin bir spor salonu antrenman günlüğü, artan yükleme (progressive overload) takipçisi ve etkileşimli görsel halter plaka hesaplayıcısıdır. Gizliliği önceleyen açık kaynaklı kuvvet günlüğü olarak geliştirilen IronRack, hesap gerektirmez, %100 çevrimdışı çalışır ve ham bir endüstriyel estetik sunar.
 
 ---
 
@@ -48,7 +48,7 @@ IronRack, sıradan fitness SaaS tasarımlarından özgün bir estetikle ayrılı
 
 ### Gereksinimler
 - JDK 17
-- Android SDK (compileSdk 35, targetSdk 35, minSdk 26)
+- Android SDK (compileSdk 36, targetSdk 36, minSdk 26)
 
 ### Derleme Komutları
 ```bash

@@ -1,0 +1,6 @@
+Android 16 (API 36) için IronRack v1.0.1:
+• Antrenman, plaka hesaplayıcı ve analizde uyarlanabilir uçtan uca düzen
+• İsteğe bağlı IronRack Pro planları için Google Play Billing v8 desteği
+• Etkileşimli halter plaka görselleştirici (kg/lb), 120+ hareket & PR/1RM
+• Hızlı Ayarlar dinlenme kutucuğu, Glance widget'ı ve bildirim sayacı
+• Sıfır reklam, sıfır izleme ve isteğe bağlı şifreli bulut yedekleme

@@ -1,46 +1,48 @@
-# R8 / ProGuard keep rules for IronRack (io.appfactory.ironrack)
--keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+# R8 / ProGuard surgical keep rules for IronRack (io.appfactory.ironrack)
+# Keep only attributes required by runtime reflection/serialization (avoid wildcard *Annotation*).
+-keepattributes Signature,InnerClasses,EnclosingMethod,RuntimeVisibleAnnotations,AnnotationDefault
+
 -dontwarn kotlin.annotations.jvm.**
--dontwarn com.google.errorprone.annotations.**
--dontwarn org.codehaus.mojo.animal_sniffer.**
--dontwarn javax.annotation.**
-
-# kotlinx.serialization
--keepattributes RuntimeVisibleAnnotations,AnnotationDefault
--dontwarn kotlinx.serialization.**
--keepclassmembers class kotlinx.serialization.json.** {
-    *** Companion;
-}
--keepclasseswithmembers class kotlinx.serialization.json.** {
-    kotlinx.serialization.KSerializer serializer(...);
-}
--keep,includedescriptorclasses class io.appfactory.ironrack.**.**$$serializer { *; }
--keepclassmembers class io.appfactory.ironrack.**.** {
-    *** Companion;
-}
--keepclasseswithmembers class io.appfactory.ironrack.**.** {
-    kotlinx.serialization.KSerializer serializer(...);
-}
--if @kotlinx.serialization.Serializable class **
--keepclassmembers class <1> {
-    static <1>$Companion Companion;
-}
-
-# Domain models & pure-Kotlin engines
--keep class io.appfactory.ironrack.domain.model.** { *; }
--keep class io.appfactory.ironrack.domain.engine.** { *; }
-
-# Room entities, DAOs & Database
--keep class * extends androidx.room.RoomDatabase
--keep @androidx.room.Entity class * { *; }
--keep @androidx.room.Dao class * { *; }
-
-# Glance AppWidget, Quick Settings Tile, BroadcastReceivers & Application
--keep class io.appfactory.ironrack.IronRackApplication { *; }
--keep class io.appfactory.ironrack.platform.IronRackWidgetReceiver { *; }
--keep class io.appfactory.ironrack.platform.IronRackGlanceWidget { *; }
--keep class io.appfactory.ironrack.platform.QuickRestTimerTileService { *; }
--keep class io.appfactory.ironrack.platform.RestTimerActionReceiver { *; }
-
-# Coroutines
 -dontwarn kotlinx.coroutines.debug.**
+-dontwarn kotlinx.serialization.**
+
+# kotlinx.serialization models serialized at runtime (ActiveWorkoutDraft & IronRackBackupPayload)
+-keep,includedescriptorclasses class io.appfactory.ironrack.domain.model.**$$serializer { *; }
+-keep,includedescriptorclasses class io.appfactory.ironrack.domain.engine.**$$serializer { *; }
+-keep,includedescriptorclasses class io.appfactory.ironrack.ui.ActiveWorkoutDraft$$serializer { *; }
+-keepclassmembers class io.appfactory.ironrack.domain.model.** {
+    *** Companion;
+}
+-keepclassmembers class io.appfactory.ironrack.domain.engine.** {
+    *** Companion;
+}
+-keepclassmembers class io.appfactory.ironrack.ui.ActiveWorkoutDraft {
+    *** Companion;
+}
+
+# Room Database: keep subclass names + no-arg constructor for Room.getGeneratedImplementation Class.forName(*_Impl)
+-keep class * extends androidx.room.RoomDatabase {
+    <init>();
+}
+
+# Glance AppWidget, Quick Settings Tile & BroadcastReceivers (keep <init> only)
+-keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver {
+    <init>();
+}
+-keep class io.appfactory.ironrack.platform.QuickRestTimerTileService {
+    <init>();
+}
+-keep class io.appfactory.ironrack.platform.RestTimerActionReceiver {
+    <init>();
+}
+
+# Firebase / Play Billing / Guava R8 guards
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**
+-dontwarn com.android.billingclient.**
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.annotation.**
+-dontwarn org.codehaus.mojo.animal_sniffer.**
+-dontwarn javax.lang.model.**
+-dontwarn com.google.auto.value.**
+-dontwarn autovalue.shaded.**

@@ -1,0 +1,6 @@
+IronRack v1.0.1 (Android 16):
+• Adaptive edge-to-edge layout across workouts, plates, analytics & settings
+• Play Billing v8 with optional IronRack Pro plans & renewal terms
+• Interactive barbell plate visualizer (kg/lb), 120+ lifts & PR/1RM
+• Quick Settings rest tile, Glance widget & notification timer
+• Zero ads, zero tracking — optional cloud backup & offline export

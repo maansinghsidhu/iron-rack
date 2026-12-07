@@ -6,7 +6,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026%2B)-brightgreen.svg)]()
 [![Flavor: FOSS & Play](https://img.shields.io/badge/Flavors-FOSS%20%7C%20Play-orange.svg)]()
 
-**IronRack** es un diario de entrenamiento offline, rastreador de sobrecarga progresiva y calculadora visual interactiva de discos olímpicos diseñada para atletas de fuerza que valoran la privacidad absoluta y cero muros de suscripción. Concebida como la alternativa definitiva de código abierto a Strong y Hevy, IronRack no requiere cuenta, funciona 100% sin conexión y presenta una estética industrial auténtica.
+**IronRack** es un diario de entrenamiento offline, rastreador de sobrecarga progresiva y calculadora visual interactiva de discos olímpicos diseñada para atletas de fuerza que valoran la privacidad absoluta y cero muros de suscripción. Concebida como una aplicación de fuerza centrada en la privacidad, IronRack no requiere cuenta, funciona 100% sin conexión y presenta una estética industrial auténtica.
 
 ---
 
@@ -48,7 +48,7 @@ IronRack se aleja de los diseños genéricos de apps fitness SaaS con una propue
 
 ### Requisitos previos
 - JDK 17
-- Android SDK (compileSdk 35, targetSdk 35, minSdk 26)
+- Android SDK (compileSdk 36, targetSdk 36, minSdk 26)
 
 ### Comandos de compilación
 ```bash

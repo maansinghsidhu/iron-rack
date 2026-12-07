@@ -1,24 +1,24 @@
-IronRack ist das ultimative Offline-Gym-Trainingslogbuch, der Tracker für progressive Überlastung und der visuelle Langhantel-Scheibenrechner für Kraftsportler, Powerlifter und Bodybuilder, die kompromisslosen Datenschutz und keine Abo-Paywalls erwarten.
+IronRack ist das kompromisslose Offline-Gym-Trainingslogbuch, Progressionstracker und visueller Langhantel-Scheibenrechner für Kraftsportler, Powerlifter und Bodybuilder, die vollen Datenschutz ohne Konto- und Abozwang schätzen.
 
-Ob du eine zuverlässige Alternative zu Strong oder Hevy ohne Kontopflicht suchst: IronRack bietet 100 % Offline-Performance ohne Tracking, ohne Telemetrie und ohne Registrierungszwang.
+Trainiere ohne Tracking, ohne Werbung und ohne Registrierung. Öffne die App direkt am Rack, logge Sätze blitzschnell und berechne Scheiben, Aufwärmsätze und Bestleistungen komplett offline.
 
-🔑 KERNFUNKTIONEN (KOSTENLOS & 100 % OFFLINE)
-• Unbegrenztes Trainingslogging: Erfasse Sätze, Wiederholungen, Gewicht, RPE und RIR inklusive Supersatz-Unterstützung.
-• Visueller Langhantel-Scheibenrechner: Nie wieder Kopfrechnen zwischen den Sätzen! Interaktive Hülsen-Visualisierung für kg- und lb-Scheiben, eigene Stangengewichte und Verschlüsse.
-• Integrierte Übungsbibliothek & Starterpläne: Über 120 vorinstallierte Offline-Übungen nach Muskelgruppen sowie bewährte Trainingspläne (Push/Pull/Beine, Ober-/Unterkörper, 5×5 Kraft).
-• Automatische PRs & 1RM-Berechnung: Erkennung persönlicher Rekorde in Echtzeit und geschätztes 1-Rep-Max nach Epley, Brzycki und Lombardi.
-• Pausentimer & Benachrichtigungen: Integrierter Timer mit Schnelleinstellungen-Kachel und Live-Benachrichtigungscountdown (+30s / Überspringen).
-• Datenhoheit: Vollständiger Offline-Export und -Import als JSON und CSV.
+KERNFUNKTIONEN (KOSTENLOS & 100 % OFFLINE)
+• Unbegrenztes Trainingslogbuch: Erfasse Sätze, Wiederholungen, Gewicht, RPE, RIR und Supersätze ohne Limit.
+• Visueller Scheibenrechner: Interaktive Hantelaufnahme für kg- und lb-Scheiben, eigene Stangengewichte und Fraktionsscheiben.
+• 120+ Übungen & Vorlagen: Nach Muskelgruppen sortierte Offline-Bibliothek inklusive PPL, OK/UK und 5x5-Plänen.
+• Automatische PRs & 1RM-Rechner: Sofortige Rekorderkennung mit Epley-, Brzycki- und Lombardi-Formel.
+• Pausentimer & Live-Steuerung: Schnelleinstellungen-Kachel und Benachrichtigungs-Timer mit +30s / Überspringen.
+• Volle Datenkontrolle: Vollständiger Offline-Export und -Import als JSON und CSV.
 
-💎 IRONRACK PRO FUNKTIONEN
-• Mesozyklus- & Periodisierungsplaner: Plane mehrwöchige Trainingsblöcke mit automatisch berechneten Progressionszielen und Deload-Wochen.
-• Volumen-Heatmap & Analysen: Detaillierte wöchentliche Muskelgruppen-Balance, Tonnage-Verteilung und Ermüdungstracking.
-• Eigener Scheibenbestand & Aufwärm-Generator: Hinterlege den exakten Bestand deines Gyms und generiere Aufwärmsätze (40 %, 60 %, 75 %, 85 %) samt Scheibenbeladung.
-• KI-Mesozyklus- & Deload-Coach: Analysiert Volumen, RPE-Trends und Plateaus für gezielte Steigerungsempfehlungen.
-• Druckbare Trainingsblock-PDF-Berichte & verschlüsselte Backups.
+IRONRACK PRO (OPTIONALES UPGRADE)
+• Mesozyklus- & Periodisierungsplaner: Mehrwöchige Trainingsblöcke mit Progressionszielen und Deload-Wochen.
+• Muskel-Volumen-Heatmap & Analytik: Wöchentliche Volumenverteilung, Tonnage und Ermüdungstrends.
+• Eigener Scheibenbestand & Warm-up-Generator: Exakte Ramp-up-Sätze (40 % bis 85 %) passend zu deinem Gym-Bestand.
+• KI-Mesozyklus-Coach: Analysiert RPE-Verlauf und Plateaus für smarte Gewichts- und Wiederholungsziele.
+• Druckfähige PDF-Trainingsberichte & AES-256-GCM verschlüsselte Backups.
 
-🛡️ SYNC & DATENSCHUTZ NACH VERSION
-• FOSS-Build: 100 % offline. Keine Konten, kein Cloud-Sync, keine Telemetrie, keine Drittanbieter-Analysen. Alle Trainingsdaten bleiben strikt auf deinem Gerät.
-• Google-Play-Build: Standardmäßig vollständig offline nutzbar. Optional mit Google oder E-Mail anmelden für verschlüsseltes Cloud-Backup und sichere geräteübergreifende Synchronisierung.
+OFFLINE-DATENSCHUTZ & OPTIONALE CLOUD-SYNC
+• Standardmäßig 100 % offline: Alle Workouts und Bestleistungen bleiben lokal auf deinem Gerät — ohne Werbung oder Telemetrie.
+• Optionale Cloud-Sicherung: Optional mit Google oder E-Mail anmelden für verschlüsselte Backups zwischen deinen Geräten.
 
 Lade IronRack jetzt herunter und brich deine persönlichen Rekorde!

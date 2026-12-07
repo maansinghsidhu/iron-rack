@@ -54,6 +54,7 @@ class IronRackViewModel(
     private val _uiState =
         MutableStateFlow(
             IronRackUiState(
+                isBillingLive = container.entitlementRepository.isBillingLive,
                 activeWorkout =
                 savedStateHandle.get<String>(KEY_ACTIVE_WORKOUT_DRAFT)?.let { raw ->
                     runCatching { draftJson.decodeFromString<ActiveWorkoutDraft>(raw) }.getOrNull()
@@ -85,6 +86,21 @@ class IronRackViewModel(
         }
         viewModelScope.launch {
             container.entitlementRepository.tier.collect { t -> _uiState.update { it.copy(tier = t) } }
+        }
+        viewModelScope.launch {
+            container.entitlementRepository.source.collect { src ->
+                _uiState.update { it.copy(entitlementSource = src) }
+            }
+        }
+        viewModelScope.launch {
+            container.entitlementRepository.selectedPlan.collect { plan ->
+                _uiState.update { it.copy(selectedBillingPlan = plan) }
+            }
+        }
+        viewModelScope.launch {
+            container.entitlementRepository.billingCatalog.collect { catalog ->
+                _uiState.update { it.copy(billingCatalog = catalog) }
+            }
         }
         viewModelScope.launch {
             container.accountAuthRepository.accountState.collect { acc ->
@@ -363,26 +379,10 @@ class IronRackViewModel(
     }
 
     private fun handleSettingsAction(action: IronRackAction) {
+        if (handleEntitlementAction(action, container, _uiState, locContext)) return
         when (action) {
             is IronRackAction.SetWeightUnit ->
                 launchIo(_uiState) { container.preferencesRepository.setWeightUnit(action.unit) }
-            is IronRackAction.SetTier ->
-                launchIo(_uiState) {
-                    container.entitlementRepository.setPreviewTier(action.tier)
-                    if (action.tier == AppTier.FREE) {
-                        _uiState.update { it.copy(aiCoachRecommendation = null, lastExportPreview = null) }
-                    }
-                }
-            IronRackAction.RestorePurchases ->
-                launchIo(_uiState) {
-                    container.entitlementRepository.refreshEntitlements()
-                    val label = if (container.entitlementRepository.tier.value == AppTier.PRO) {
-                        locContext.getString(R.string.status_pro_restored)
-                    } else {
-                        locContext.getString(R.string.status_free_plan_active)
-                    }
-                    _uiState.postStatus(label)
-                }
             is IronRackAction.SetOneRmFormula ->
                 launchIo(_uiState) { container.preferencesRepository.setOneRmFormula(action.formula) }
             is IronRackAction.SetDefaultRestSeconds ->
@@ -659,6 +659,86 @@ private fun ViewModel.launchIo(uiState: MutableStateFlow<IronRackUiState>? = nul
             if (throwable is CancellationException) throw throwable
             uiState?.postStatus(throwable.message?.takeIf { it.isNotBlank() } ?: "Unexpected error.")
         }
+    }
+}
+
+private fun ViewModel.handleEntitlementAction(
+    action: IronRackAction,
+    container: AppContainer,
+    uiState: MutableStateFlow<IronRackUiState>,
+    locContext: Context,
+): Boolean {
+    when (action) {
+        is IronRackAction.SetTier ->
+            launchIo(uiState) {
+                container.entitlementRepository.setPreviewTier(action.tier)
+                if (action.tier == AppTier.FREE) {
+                    uiState.update { it.copy(aiCoachRecommendation = null, lastExportPreview = null) }
+                }
+            }
+        is IronRackAction.SelectBillingPlan ->
+            launchIo(uiState) { container.entitlementRepository.selectPlan(action.plan) }
+        is IronRackAction.PurchasePlan -> purchasePlan(action, container, uiState, locContext)
+        IronRackAction.RestorePurchases -> restorePurchases(container, uiState, locContext)
+        else -> return false
+    }
+    return true
+}
+
+private fun ViewModel.purchasePlan(
+    action: IronRackAction.PurchasePlan,
+    container: AppContainer,
+    uiState: MutableStateFlow<IronRackUiState>,
+    locContext: Context,
+) {
+    launchIo(uiState) {
+        container.entitlementRepository.selectPlan(action.plan)
+        container.entitlementRepository
+            .purchaseOrPreviewUpgrade(action.plan, action.activity)
+            .fold(
+                onSuccess = { tier ->
+                    if (tier == AppTier.PRO) {
+                        val msgRes =
+                            if (container.entitlementRepository.isBillingLive) {
+                                R.string.sub_pro_unlocked
+                            } else {
+                                R.string.status_pro_preview_enabled
+                            }
+                        uiState.postStatus(locContext.getString(msgRes))
+                    }
+                },
+                onFailure = { err ->
+                    val msg = err.message?.takeIf { it.isNotBlank() }
+                        ?: locContext.getString(R.string.status_auth_failed)
+                    uiState.postStatus(msg)
+                },
+            )
+    }
+}
+
+private fun ViewModel.restorePurchases(
+    container: AppContainer,
+    uiState: MutableStateFlow<IronRackUiState>,
+    locContext: Context,
+) {
+    launchIo(uiState) {
+        container.entitlementRepository
+            .restorePurchases()
+            .fold(
+                onSuccess = { tier ->
+                    val label = if (tier == AppTier.PRO) {
+                        locContext.getString(R.string.status_pro_restored)
+                    } else {
+                        locContext.getString(R.string.status_free_plan_active)
+                    }
+                    uiState.postStatus(label)
+                },
+                onFailure = { err ->
+                    val msg = err.message?.takeIf { it.isNotBlank() }
+                        ?: locContext.getString(R.string.status_free_plan_active)
+                    uiState.postStatus(msg)
+                },
+            )
     }
 }
 

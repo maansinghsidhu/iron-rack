@@ -16,6 +16,8 @@ Versi sumber terbuka `foss` (didistribusikan di F-Droid, IzzyOnDroid, dan GitHub
 ## 4. Sinkronisasi Cloud Opsional (Varian `play`)
 Masuk akun bersifat sepenuhnya opsional. Jika Anda memilih untuk masuk dengan Google atau Email/Kata Sandi di versi Google Play, cadangan latihan dan preferensi latihan Anda dienkripsi saat transmisi dan disimpan di ruang kerja Firestore IronRack terisolasi (`iron-rack`) yang dibatasi secara ketat pada ID pengguna Anda. Anda dapat keluar dengan satu ketukan atau menghapus permanen akun cloud dan cadangan tersinkron kapan saja melalui **Setelan**.
 
+Selain itu, jika Anda beralih ke IronRack Pro di Google Play dan mengetuk analisis blok latihan, aplikasi mengirim ringkasan singkat latihan (jumlah sesi, minggu mesosiklus, unit beban, skor kelelahan — tidak pernah email Anda) ke **Google Gemini (Firebase AI Logic)** untuk saran progresi; saat offline, mesin heuristik lokal berjalan otomatis.
+
 ## 5. Kontrol Penyimpanan Lokal & Portabilitas Data
 Anda memiliki kendali penuh atas data Anda setiap saat:
 - Ekspor seluruh catatan latihan Anda ke JSON atau CSV kapan saja dari **Setelan** (atau cadangan terenkripsi AES-256-GCM di IronRack Pro).

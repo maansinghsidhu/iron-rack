@@ -1,24 +1,24 @@
-O IronRack é o diário de treino offline definitivo, registro de sobrecarga progressiva e calculadora visual de anilhas olímpicas feito para atletas de força, powerlifters e fisiculturistas que exigem privacidade absoluta e zero assinaturas obrigatórias.
+O IronRack é o diário de treino offline definitivo, registro de sobrecarga progressiva e calculadora visual de anilhas olímpicas feito para atletas de força, powerlifters e fisiculturistas que exigem privacidade absoluta e zero cadastro obrigatório.
 
-Se você procura uma alternativa confiável ao Strong ou Hevy sem precisar criar conta, o IronRack oferece desempenho 100% offline com zero rastreamento, zero telemetria e zero barreiras de cadastro.
+Treine com zero rastreamento, zero anúncios e sem precisar criar conta. Abra o app ao lado do rack, registre suas séries rapidamente e calcule anilhas, aquecimentos e PRs 100% offline.
 
-🔑 RECURSOS PRINCIPAIS (GRÁTIS E 100% OFFLINE)
-• Registro ilimitado de treinos: Anote séries, repetições, carga, RPE (Percepção de Esforço) e RIR (Repetições na Reserva) com suporte a superséries.
-• Calculadora visual de anilhas: Chega de fazer contas entre as séries! Visualizador interativo da manga da barra em kg e lb, barras personalizadas e presilhas.
-• Biblioteca integrada e rotinas: Mais de 120 exercícios pré-carregados por grupo muscular e modelos testados (Push/Pull/Legs, Superior/Inferior, Força 5x5).
-• Detecção automática de PR e 1RM: Recordes pessoais em tempo real e cálculo de 1RM estimado pelas fórmulas de Epley, Brzycki e Lombardi.
-• Timer de descanso e notificações: Cronômetro integrado com atalho nas Configurações Rápidas e notificação ao vivo com botões +30s e Pular.
-• Controle dos seus dados: Exportação e importação completa em JSON e CSV offline.
+RECURSOS PRINCIPAIS (GRÁTIS E 100% OFFLINE)
+• Registro ilimitado de treinos: Séries, repetições, carga, RPE, RIR e bi-sets sem restrições.
+• Calculadora visual de anilhas: Visualização interativa da barra em kg e lb com peso de barra ajustável e anilhas fracionárias.
+• Biblioteca com 120+ exercícios offline: Organizados por grupamento muscular, com treinos PPL, Superior-Inferior e Força 5x5.
+• PRs automáticos e cálculo de 1RM: Recordes pessoais em tempo real pelas fórmulas Epley, Brzycki e Lombardi.
+• Timer de descanso e notificações: Bloco nas Configurações Rápidas e contagem regressiva com botões +30s / Pular.
+• Seus dados são seus: Exporte e importe backups completos em JSON e CSV offline.
 
-💎 RECURSOS IRONRACK PRO
-• Planejador de Mesociclos e Periodização: Planeje blocos de várias semanas com metas automáticas de sobrecarga progressiva e semanas de deload.
-• Mapa de volume e análises: Análise detalhada do equilíbrio semanal de volume por músculo, distribuição de tonelagem e fadiga.
-• Estoque de anilhas e rampa de aquecimento: Configure as anilhas exatas da sua academia e gere séries de aquecimento (40%, 60%, 75%, 85%) com montagem exata.
-• Coach IA de Mesociclos e Deload: Analisa volume recente, tendências de RPE e platôs de PR para recomendar progressões de carga e repetições.
-• Relatórios imprimíveis em PDF e backups criptografados AES-256-GCM.
+RECURSOS IRONRACK PRO (UPGRADE OPCIONAL)
+• Planejador de mesociclos e periodização: Ciclos de várias semanas com metas de carga progressiva e semanas de deload.
+• Mapa de calor e volume semanal: Distribuição de séries por músculo, tonelagem e controle de fadiga.
+• Inventário real da academia e aquecimento: Configure suas anilhas disponíveis e gere séries de aproximação (40% a 85%).
+• Coach de mesociclos com IA: Analisa volume e RPE para recomendar progressões de peso e repetições.
+• Relatórios em PDF e backups criptografados AES-256-GCM.
 
-🛡️ SINCRONIZAÇÃO E PRIVACIDADE POR EDIÇÃO
-• Edição FOSS: Pureza 100% offline. Zero contas, zero nuvem, zero telemetria e zero análises de terceiros. Seu histórico fica exclusivamente no seu aparelho.
-• Edição Google Play: Funciona totalmente offline por padrão. Opcionalmente entre com Google ou e-mail para ativar backup criptografado na nuvem e sincronização segura entre aparelhos.
+PRIVACIDADE OFFLINE E BACKUP OPCIONAL NA NUVEM
+• Pureza 100% offline por padrão: Todo o histórico fica salvo localmente sem anúncios ou rastreadores.
+• Backup opcional na nuvem: Entre opcionalmente com Google ou e-mail para sincronizar backups criptografados entre dispositivos com controle total de exclusão.
 
 Baixe o IronRack hoje e bata seus recordes pessoais!

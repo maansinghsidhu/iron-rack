@@ -426,7 +426,7 @@
     <string name="share_pdf_chooser">아이언랙 PDF 리포트 공유</string>
     <string name="share_app_subject">아이언랙 — 오프라인 헬스 일지</string>
     <string name="share_app_chooser">아이언랙 공유</string>
-    <string name="share_app_body">구독 없이 100%% 오프라인으로 작동하는 아이언랙으로 운동, PR, 바벨 원판을 기록해 보세요.\n%1$s</string>
+    <string name="share_app_body">100%% 오프라인으로 작동하는 아이언랙으로 운동, PR, 바벨 원판을 기록해 보세요 — 핵심 기록 기능 평생 무료.\n%1$s</string>
 
     <!-- PDF Report -->
     <string name="pdf_report_title">아이언랙 — 트레이닝 블록 진행 리포트</string>
@@ -444,8 +444,8 @@
     <!-- Legal Copy -->
     <string name="legal_privacy_1_title">오프라인 우선 저장</string>
     <string name="legal_privacy_1_body">모든 운동, 세트, 개인 기록, 맞춤 종목, 설정은 Android Room 및 DataStore를 사용하여 기기 로컬에 저장됩니다. 핵심 트레이닝 기능은 인터넷 연결이 전혀 필요하지 않습니다.</string>
-    <string name="legal_privacy_2_title">선택적 클라우드 계정 및 동기화</string>
-    <string name="legal_privacy_2_body">Google Play 빌드에서는 선택적으로 Google 또는 이메일/비밀번호로 로그인하여 운동을 백업할 수 있습니다. 백업은 전송 중 암호화되며 사용자 ID별로 엄격히 격리된 아이언랙 데이터베이스에 저장됩니다. FOSS 빌드는 네트워크 호출을 전혀 하지 않습니다.</string>
+    <string name="legal_privacy_2_title">선택적 클라우드 및 AI 기능</string>
+    <string name="legal_privacy_2_body">Google Play 버전에서는 선택 로그인을 통해 암호화 클라우드 백업을 이용할 수 있으며, Pro AI 코치 실행 시 요약 운동 지표(이메일 제외)만 Google Gemini로 전송됩니다. FOSS 빌드는 네트워크 통신을 전혀 하지 않습니다.</string>
     <string name="legal_privacy_3_title">데이터 삭제 및 제어</string>
     <string name="legal_privacy_3_body">언제든지 전체 일지를 JSON 또는 CSV로 내보낼 수 있습니다. 클라우드 계정과 동기화된 백업을 영구적으로 삭제하려면 설정 -&gt; 계정 -&gt; 계정 삭제를 여세요.</string>
     <string name="legal_privacy_4_title">광고 제로 및 추적 제로</string>
@@ -616,4 +616,13 @@
     <string name="exercise_reverse_ez_curl">리버스 그립 EZ 컬</string>
     <string name="exercise_dead_hang">철봉 데드 행 (버티기)</string>
     <string name="exercise_kb_goblet_carry">케틀벨 수트케이스 캐리</string>
+    <string name="cta_start_intro_7d">7일 %1$s로 시작</string>
+    <string name="plan_intro_then_cycle">7일 %1$s, 이후 %2$s</string>
+    <string name="sub_disclosure_renewal">7일 체험 %1$s, 이후 %2$s. Google Play에서 취소하지 않으면 자동 갱신됩니다.</string>
+    <string name="sub_disclosure_renewal_standard">%1$s로 결제됩니다. Google Play에서 취소하지 않으면 자동 갱신됩니다.</string>
+    <string name="sub_pending_notice">Google Play 결제가 확인 대기 중입니다. 완료되면 Pro가 자동으로 활성화됩니다.</string>
+    <string name="sub_pro_unlocked">IronRack Pro가 활성화되었습니다.</string>
+    <string name="status_pro_preview_enabled">IronRack Pro가 활성화되었습니다.</string>
+    <string name="cycle_short_monthly">/월</string>
+    <string name="cycle_short_yearly">/년</string>
 </resources>

@@ -426,7 +426,7 @@
     <string name="share_pdf_chooser">Condividi Report PDF IronRack</string>
     <string name="share_app_subject">IronRack — Diario Palestra Offline</string>
     <string name="share_app_chooser">Condividi IronRack</string>
-    <string name="share_app_body">Traccia allenamenti, PR e dischi del bilanciere al 100%% offline con IronRack — zero abbonamenti.\n%1$s</string>
+    <string name="share_app_body">Traccia allenamenti, PR e dischi del bilanciere al 100%% offline con IronRack — log base sempre gratis.\n%1$s</string>
 
     <!-- PDF Report -->
     <string name="pdf_report_title">IRONRACK — REPORT PROGRESSI BLOCCO ALLENAMENTO</string>
@@ -444,8 +444,8 @@
     <!-- Legal Copy -->
     <string name="legal_privacy_1_title">Archiviazione Offline-First</string>
     <string name="legal_privacy_1_body">Tutti gli allenamenti, le serie, i record personali, gli esercizi personalizzati e le preferenze sono salvati localmente sul tuo dispositivo tramite Android Room e DataStore. Le funzioni principali non richiedono alcuna connessione Internet.</string>
-    <string name="legal_privacy_2_title">Account Cloud &amp; Sync Opzionali</string>
-    <string name="legal_privacy_2_body">Nella versione Google Play puoi facoltativamente accedere con Google o Email/Password per eseguire il backup degli allenamenti. I backup sono crittografati in transito e salvati in un database IronRack isolato, limitato rigorosamente al tuo ID utente. La versione FOSS non effettua alcuna chiamata di rete.</string>
+    <string name="legal_privacy_2_title">Cloud e Coach IA facoltativi</string>
+    <string name="legal_privacy_2_body">Su Google Play puoi accedere facoltativamente per backup cloud crittografati, e il Coach IA Pro invia su richiesta metriche sintetiche dell\'allenamento (mai la tua email) a Google Gemini. La versione FOSS non effettua chiamate di rete.</string>
     <string name="legal_privacy_3_title">Eliminazione &amp; Controllo dei Dati</string>
     <string name="legal_privacy_3_body">Puoi esportare l\'intero diario in JSON o CSV in qualsiasi momento. Per eliminare definitivamente il tuo account cloud e i backup sincronizzati, apri Impostazioni -&gt; Account -&gt; Elimina Account.</string>
     <string name="legal_privacy_4_title">Zero Pubblicità &amp; Zero Tracker</string>
@@ -616,4 +616,13 @@
     <string name="exercise_reverse_ez_curl">Curl Presa Inversa con Bilanciere EZ</string>
     <string name="exercise_dead_hang">Sospensione Passiva a Tempo (Dead Hang)</string>
     <string name="exercise_kb_goblet_carry">Suitcase Carry con Kettlebell</string>
+    <string name="cta_start_intro_7d">Inizia 7 giorni a %1$s</string>
+    <string name="plan_intro_then_cycle">7 giorni a %1$s, poi %2$s</string>
+    <string name="sub_disclosure_renewal">Offerta iniziale di 7 giorni a %1$s, poi %2$s. Rinnovo automatico salvo disdetta su Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Addebito di %1$s. Rinnovo automatico salvo disdetta su Google Play.</string>
+    <string name="sub_pending_notice">Il tuo acquisto su Google Play è in attesa di conferma. Pro si sbloccherà automaticamente al completamento.</string>
+    <string name="sub_pro_unlocked">IronRack Pro è ora attivo.</string>
+    <string name="status_pro_preview_enabled">IronRack Pro attivato.</string>
+    <string name="cycle_short_monthly">/mese</string>
+    <string name="cycle_short_yearly">/anno</string>
 </resources>

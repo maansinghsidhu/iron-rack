@@ -1,0 +1,6 @@
+适配 Android 16 的 IronRack v1.0.1：
+• 全面优化 Edge-to-Edge 自适应全面屏布局与系统栏对比度
+• 接入 Google Play Billing v8，支持按需选择 IronRack Pro 方案
+• 可视化杠铃片配重计算器（kg/lb）、120+ 离线动作与 PR/1RM 追踪
+• 快捷设置休息磁贴、桌面 Glance 微件与通知栏实时倒计时
+• 零广告、零追踪，支持本地导出与可选加密云备份

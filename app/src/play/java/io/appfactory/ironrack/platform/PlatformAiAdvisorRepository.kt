@@ -40,7 +40,7 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
                 exercisesById = exercisesById,
                 mesocycle = mesocycle,
                 unit = unit,
-                sourceLabel = "Gemini AI Preview (Local Heuristic Fallback)",
+                sourceLabel = "Offline Strength Heuristic Engine",
             )
 
         if (!isCloudModelConfigured) {

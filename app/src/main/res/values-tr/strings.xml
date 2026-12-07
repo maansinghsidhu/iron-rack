@@ -426,7 +426,7 @@
     <string name="share_pdf_chooser">IronRack PDF Raporunu Paylaş</string>
     <string name="share_app_subject">IronRack — Çevrimdışı Antrenman Günlüğü</string>
     <string name="share_app_chooser">IronRack\'i Paylaş</string>
-    <string name="share_app_body">IronRack ile antrenmanları, PR\'ları ve halter plakalarını %%100 çevrimdışı takip edin — abonelik yok.\n%1$s</string>
+    <string name="share_app_body">IronRack ile antrenmanları, PR\'ları ve halter plakalarını %%100 çevrimdışı takip edin — temel kayıt her zaman ücretsiz.\n%1$s</string>
 
     <!-- PDF Report -->
     <string name="pdf_report_title">IRONRACK — ANTRENMAN BLOĞU GELİŞİM RAPORU</string>
@@ -444,8 +444,8 @@
     <!-- Legal Copy -->
     <string name="legal_privacy_1_title">Önce Çevrimdışı Depolama</string>
     <string name="legal_privacy_1_body">Tüm antrenmanlar, setler, kişisel rekorlar, özel hareketler ve tercihler Android Room ve DataStore kullanılarak cihazınızda yerel olarak saklanır. Temel antrenman özellikleri internet bağlantısı gerektirmez.</string>
-    <string name="legal_privacy_2_title">İsteğe Bağlı Bulut Hesabı &amp; Eşitleme</string>
-    <string name="legal_privacy_2_body">Google Play sürümünde antrenmanlarınızı yedeklemek için isteğe bağlı olarak Google veya E-posta/Şifre ile giriş yapabilirsiniz. Yedekler aktarım sırasında şifrelenir ve yalnızca kullanıcı kimliğinize özel izole bir IronRack veritabanında saklanır. FOSS sürümü sıfır ağ çağrısı yapar.</string>
+    <string name="legal_privacy_2_title">İsteğe Bağlı Bulut &amp; Yapay Zekâ</string>
+    <string name="legal_privacy_2_body">Google Play sürümünde şifreli bulut yedekleme için isteğe bağlı giriş yapabilirsiniz; Pro Yapay Zekâ Koçu istendiğinde özet antrenman metriklerini (asla e-postanızı değil) Google Gemini\'ye gönderir. FOSS sürümü ağ çağrısı yapmaz.</string>
     <string name="legal_privacy_3_title">Veri Silme &amp; Kontrol</string>
     <string name="legal_privacy_3_body">Tüm günlüğünüzü istediğiniz zaman JSON veya CSV olarak dışa aktarabilirsiniz. Bulut hesabınızı ve eşitlenmiş yedekleri kalıcı olarak silmek için Ayarlar -&gt; Hesap -&gt; Hesabı Sil yolunu izleyin.</string>
     <string name="legal_privacy_4_title">Sıfır Reklam &amp; Sıfır İzleyici</string>
@@ -616,4 +616,13 @@
     <string name="exercise_reverse_ez_curl">Ters Tutuş Z Bar Curl</string>
     <string name="exercise_dead_hang">Süreli Barda Asılma (Dead Hang)</string>
     <string name="exercise_kb_goblet_carry">Kettlebell Valiz Taşıma (Suitcase Carry)</string>
+    <string name="cta_start_intro_7d">%1$s ile 7 gün başlat</string>
+    <string name="plan_intro_then_cycle">7 gün %1$s, ardından %2$s</string>
+    <string name="sub_disclosure_renewal">7 gün tanıtım %1$s, ardından %2$s. Google Play üzerinden iptal edilmedikçe otomatik yenilenir.</string>
+    <string name="sub_disclosure_renewal_standard">%1$s olarak faturalandırılır. Google Play üzerinden iptal edilmedikçe otomatik yenilenir.</string>
+    <string name="sub_pending_notice">Google Play satın alımınız onay bekliyor. Tamamlandığında Pro otomatik açılır.</string>
+    <string name="sub_pro_unlocked">IronRack Pro artık aktif.</string>
+    <string name="status_pro_preview_enabled">IronRack Pro etkinleştirildi.</string>
+    <string name="cycle_short_monthly">/ay</string>
+    <string name="cycle_short_yearly">/yıl</string>
 </resources>

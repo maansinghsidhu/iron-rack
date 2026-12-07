@@ -1,1 +1,1 @@
-Offline gym workout tracker, strong app alternative & visual plate calculator.
+Offline gym workout log, progressive overload tracker & visual plate calculator.

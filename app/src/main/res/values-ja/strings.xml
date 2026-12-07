@@ -426,7 +426,7 @@
     <string name="share_pdf_chooser">アイアンラック PDFレポートを共有</string>
     <string name="share_app_subject">アイアンラック — オフライン筋トレ記録</string>
     <string name="share_app_chooser">アイアンラックを共有</string>
-    <string name="share_app_body">アイアンラックでワークアウト、自己ベスト、バーベルプレートを100%%オフライン管理 — サブスク一切なし。\n%1$s</string>
+    <string name="share_app_body">アイアンラックでワークアウト、自己ベスト、バーベルプレートを100%%オフライン管理 — 基本記録はずっと無料。\n%1$s</string>
 
     <!-- PDF Report -->
     <string name="pdf_report_title">アイアンラック — トレーニングブロック進捗レポート</string>
@@ -444,8 +444,8 @@
     <!-- Legal Copy -->
     <string name="legal_privacy_1_title">オフラインファースト保存</string>
     <string name="legal_privacy_1_body">すべてのワークアウト、セット、自己ベスト、カスタム種目、設定はAndroid RoomとDataStoreを使用して端末内にローカル保存されます。基本機能にインターネット接続は一切不要です。</string>
-    <string name="legal_privacy_2_title">任意のクラウドアカウント＆同期</string>
-    <string name="legal_privacy_2_body">Google Play版では、必要に応じてGoogleまたはメール／パスワードでログインし、ワークアウトをバックアップできます。通信は暗号化され、ユーザーIDごとに分離されたアイアンラック専用データベースに保存されます。FOSS版はネットワーク通信を一切行いません。</string>
+    <string name="legal_privacy_2_title">任意のクラウド同期と AI 機能</string>
+    <string name="legal_privacy_2_body">Google Play 版では任意のログインによる暗号化クラウドバックアップに加え、Pro の AI コーチ実行時に概要トレーニング指標（メール等は除外）のみを Google Gemini へ送信します。FOSS 版は通信を行いません。</string>
     <string name="legal_privacy_3_title">データ削除と管理権限</string>
     <string name="legal_privacy_3_body">いつでも全記録をJSONまたはCSV形式でエクスポートできます。クラウドアカウントと同期バックアップを完全に消去するには、「設定 -&gt; アカウント -&gt; アカウント削除」を開いてください。</string>
     <string name="legal_privacy_4_title">広告ゼロ＆トラッカーゼロ</string>
@@ -616,4 +616,13 @@
     <string name="exercise_reverse_ez_curl">リバースグリップEZカール</string>
     <string name="exercise_dead_hang">タイムドバーデッドハング</string>
     <string name="exercise_kb_goblet_carry">ケトルベル・スーツケースキャリー</string>
+    <string name="cta_start_intro_7d">7日間 %1$s で開始</string>
+    <string name="plan_intro_then_cycle">7日間 %1$s、その後 %2$s</string>
+    <string name="sub_disclosure_renewal">最初の7日間は %1$s、その後 %2$s。Google Play で解約しない限り自動更新されます。</string>
+    <string name="sub_disclosure_renewal_standard">料金は %1$s です。Google Play で解約しない限り自動更新されます。</string>
+    <string name="sub_pending_notice">Google Play の購入を確認中です。完了すると Pro が自動的に有効になります。</string>
+    <string name="sub_pro_unlocked">IronRack Pro が有効になりました。</string>
+    <string name="status_pro_preview_enabled">IronRack Pro を有効にしました。</string>
+    <string name="cycle_short_monthly">/月</string>
+    <string name="cycle_short_yearly">/年</string>
 </resources>

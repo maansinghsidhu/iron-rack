@@ -6,7 +6,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026%2B)-brightgreen.svg)]()
 [![Flavor: FOSS & Play](https://img.shields.io/badge/Flavors-FOSS%20%7C%20Play-orange.svg)]()
 
-**IronRack** adalah catatan latihan gym offline-first unggulan, pelacak beban progresif, dan kalkulator pelat barbel visual interaktif yang dibangun untuk atlet kekuatan yang menghargai privasi mutlak tanpa biaya langganan wajib. Dirancang sebagai alternatif open-source terbaik untuk Strong dan Hevy, IronRack tidak memerlukan akun, beroperasi 100% offline, dan hadir dengan estetika industrial yang tangguh.
+**IronRack** adalah catatan latihan gym offline-first unggulan, pelacak beban progresif, dan kalkulator pelat barbel visual interaktif yang dibangun untuk atlet kekuatan yang menghargai privasi mutlak tanpa biaya langganan wajib. Dirancang sebagai catatan kekuatan open-source yang mengutamakan privasi, IronRack tidak memerlukan akun, beroperasi 100% offline, dan hadir dengan estetika industrial yang tangguh.
 
 ---
 
@@ -48,7 +48,7 @@ IronRack menjauh dari desain SaaS kebugaran yang seragam dengan estetika khusus:
 
 ### Prasyarat
 - JDK 17
-- Android SDK (compileSdk 35, targetSdk 35, minSdk 26)
+- Android SDK (compileSdk 36, targetSdk 36, minSdk 26)
 
 ### Perintah Build
 ```bash

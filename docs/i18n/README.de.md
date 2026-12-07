@@ -6,7 +6,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026%2B)-brightgreen.svg)]()
 [![Flavor: FOSS & Play](https://img.shields.io/badge/Flavors-FOSS%20%7C%20Play-orange.svg)]()
 
-**IronRack** ist ein kompromissloses Offline-First-Trainingslogbuch für das Fitnessstudio, ein Tracker für progressive Überlastung und ein interaktiver visueller Langhantel-Scheibenrechner für Kraftsportler, die Wert auf absoluten Datenschutz und null Abo-Paywalls legen. Als Open-Source-Alternative zu Strong und Hevy entwickelt, benötigt IronRack kein Konto, funktioniert 100 % offline und überzeugt mit einer rauen industriellen Ästhetik.
+**IronRack** ist ein kompromissloses Offline-First-Trainingslogbuch für das Fitnessstudio, ein Tracker für progressive Überlastung und ein interaktiver visueller Langhantel-Scheibenrechner für Kraftsportler, die Wert auf absoluten Datenschutz und null Abo-Paywalls legen. Als kompromisslos datenschutzorientiertes Kraftlogbuch entwickelt, benötigt IronRack kein Konto, funktioniert 100 % offline und überzeugt mit einer rauen industriellen Ästhetik.
 
 ---
 
@@ -48,7 +48,7 @@ IronRack setzt sich mit einer maßgeschneiderten Gestaltung bewusst von generisc
 
 ### Voraussetzungen
 - JDK 17
-- Android SDK (compileSdk 35, targetSdk 35, minSdk 26)
+- Android SDK (compileSdk 36, targetSdk 36, minSdk 26)
 
 ### Build-Befehle
 ```bash

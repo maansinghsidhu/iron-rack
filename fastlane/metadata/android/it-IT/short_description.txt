@@ -1,1 +1,1 @@
-Diario palestra offline, alternativa a Strong e calcolatore dischi bilanciere.
+Diario palestra offline, carico progressivo & calcolatore dischi bilanciere.

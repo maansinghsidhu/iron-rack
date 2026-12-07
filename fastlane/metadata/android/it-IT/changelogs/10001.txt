@@ -1,0 +1,6 @@
+IronRack v1.0.1 per Android 16 (API 36):
+• Layout adattivo edge-to-edge su diario, calcolatore dischi e statistiche
+• Supporto Google Play Billing v8 per i piani opzionali IronRack Pro
+• Calcolatore visivo dischi (kg/lb), 120+ esercizi offline e PR/1RM
+• Riquadro rapido recupero, widget Glance e conto alla rovescia in notifica
+• Zero pubblicità, zero tracciamento e backup cloud cifrato facoltativo

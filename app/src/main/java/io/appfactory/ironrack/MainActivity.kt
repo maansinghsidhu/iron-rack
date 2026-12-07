@@ -25,18 +25,18 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
+        )
         super.onCreate(savedInstanceState)
-        applyEdgeToEdgeTheme(darkTheme = true)
         if (savedInstanceState == null) {
             intent?.action?.let { action ->
                 launchAction = LaunchActionEvent(action = action, token = ++nextLaunchToken)
             }
         }
         setContent {
-            AppRoot(
-                launchAction = launchAction,
-                onDarkThemeResolved = ::applyEdgeToEdgeTheme,
-            )
+            AppRoot(launchAction = launchAction)
         }
     }
 
@@ -46,16 +46,6 @@ class MainActivity : ComponentActivity() {
         intent.action?.let { action ->
             launchAction = LaunchActionEvent(action = action, token = ++nextLaunchToken)
         }
-    }
-
-    private fun applyEdgeToEdgeTheme(darkTheme: Boolean) {
-        val barStyle =
-            if (darkTheme) {
-                SystemBarStyle.dark(Color.TRANSPARENT)
-            } else {
-                SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-            }
-        enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
     }
 
     companion object {

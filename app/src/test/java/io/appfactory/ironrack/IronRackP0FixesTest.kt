@@ -193,8 +193,11 @@ class IronRackP0FixesTest {
                 useInMemoryDb = true,
                 prefsDataStore = prefsDs,
                 entitlementDataStore = entDs,
-                customAccountAuthRepository = FakeAccountAuthRepository(),
-                customCloudSyncRepository = FakeCloudSyncRepository(),
+                platformOverrides =
+                AppPlatformOverrides(
+                    accountAuthRepository = FakeAccountAuthRepository(),
+                    cloudSyncRepository = FakeCloudSyncRepository(),
+                ),
             )
         try {
             val savedStateHandle = SavedStateHandle()

@@ -1,24 +1,24 @@
-IronRack; mutlak gizlilik ve sıfır abonelik duvarı isteyen kuvvet sporcuları, powerlifter'lar ve vücut geliştiriciler için tasarlanmış en iyi çevrimdışı spor salonu antrenman günlüğü, artan yükleme takipçisi ve görsel halter plaka hesaplayıcısıdır.
+IronRack; mutlak gizliliğe önem veren kuvvet sporcuları, powerlifter'lar ve vücut geliştiriciler için tasarlanmış çevrimdışı spor salonu antrenman günlüğü, artan yükleme takipçisi ve görsel halter plaka hesaplayıcısıdır.
 
-Hesap gerektirmeyen güvenilir bir Strong veya Hevy alternatifi arıyorsanız IronRack; sıfır izleme, sıfır telemetri ve sıfır zorunlu kayıt duvarı ile %100 çevrimdışı performans sunar.
+Hesap zorunluluğu olmadan, reklam ve izleme olmaksızın doğrudan ağırlık istasyonunda çalışın. Setlerinizi saniyeler içinde kaydedin; plakaları, ısınma setlerini ve kişisel rekorlarınızı (PR) %100 çevrimdışı takip edin.
 
-🔑 TEMEL ÖZELLİKLER (ÜCRETSİZ & %100 ÇEVRİMDIŞI)
-• Sınırsız Antrenman Kaydı: Setleri, tekrarları, ağırlığı, RPE ve RIR değerlerini süperset desteğiyle kaydedin.
-• Görsel Halter Plaka Hesaplayıcı: Setler arasında zihinden hesap yapmaya son! kg ve lb plakalar, özel bar ağırlıkları ve kilitler için etkileşimli görsel hesaplayıcı.
-• Dahili Hareket Kütüphanesi & Başlangıç Şablonları: Kas grubuna göre 120'den fazla çevrimdışı hareket ve kanıtlanmış programlar (Push/Pull/Legs, Üst/Alt, 5x5 Kuvvet).
-• Otomatik PR & 1RM Takibi: Gerçek zamanlı kişisel rekor algılama ve Epley, Brzycki, Lombardi formülleriyle tahmini 1RM hesaplama.
-• Dinlenme Sayacı & Bildirimler: Hızlı Ayarlar kutucuğu ve +30sn / Atla kontrollü canlı bildirim geri sayımı.
-• Veri Sahipliği: Tam çevrimdışı JSON ve CSV yedekleme dışa ve içe aktarımı.
+TEMEL ÖZELLİKLER (ÜCRETSİZ & %100 ÇEVRİMDIŞI)
+• Sınırsız Antrenman Kaydı: Set, tekrar, ağırlık, RPE, RIR ve süper setleri sınır olmadan kaydedin.
+• Görsel Halter Plaka Hesaplayıcı: kg ve lb plakalar için etkileşimli bar kovanı görünümü, özel bar ağırlığı ve kelepçe desteği.
+• 120+ Çevrimdışı Hareket & Şablonlar: Kas gruplarına göre düzenlenmiş kütüphane ve PPL, Üst/Alt, 5x5 programları.
+• Otomatik PR & 1RM Takibi: Epley, Brzycki ve Lombardi formülleriyle anlık rekor tespiti.
+• Dinlenme Sayacı & Bildirimler: Hızlı Ayarlar kutucuğu ve bildirim üzerinden +30sn / Atla kontrolü.
+• Tam Veri Kontrolü: Çevrimdışı JSON ve CSV dışa aktarma ve içe aktarma.
 
-💎 IRONRACK PRO ÖZELLİKLERİ
-• Mezosiklus & Periyotlama Planlayıcı: Otomatik hesaplanan artan yükleme hedefleri ve deload haftalarıyla çok haftalı antrenman blokları planlayın.
-• Hacim Isı Haritası & Analizler: Haftalık kas grubu hacim dengesi, tonaj dağılımı ve yorgunluk takibi.
-• Özel Plaka Envanteri & Isınma Oluşturucu: Salonunuzun plaka envanterini girin ve %40, %60, %75, %85 ısınma setlerini tam plaka dizilimiyle oluşturun.
-• Yapay Zeka Mezosiklus & Deload Koçu: Son hacim, RPE eğilimleri ve PR platolarını analiz ederek sonraki hafta ağırlık/tekrar artışları önerir.
-• Yazdırılabilir Antrenman Bloğu PDF Raporları & Şifreli Yedekler.
+IRONRACK PRO ÖZELLİKLERİ (İSTEĞE BAĞLI YÜKSELTME)
+• Mezosiklus & Periyotlama Planlayıcı: Otomatik yükleme hedefleri ve deload haftalarıyla çok haftalı bloklar.
+• Kas Grubu Hacim Isı Haritası: Haftalık set dağılımı, toplam tonaj ve yorgunluk takibi.
+• Özel Plaka Stoğu & Isınma Oluşturucu: Salonunuzdaki plakaları tanımlayıp %40–%85 ısınma setleri oluşturun.
+• Yapay Zekâ Mezosiklus Koçu: RPE ve plato verilerini analiz ederek gelecek hafta için kilo/tekrar önerileri sunar.
+• Yazdırılabilir PDF Raporları & AES-256-GCM Şifreli Yedekler.
 
-🛡️ SÜRÜME GÖRE EŞİTLEME & GİZLİLİK
-• FOSS Sürümü: %100 çevrimdışı saflık. Sıfır hesap, sıfır bulut eşitleme, sıfır telemetri ve sıfır üçüncü taraf analiz. Tüm veriler yalnızca cihazınızda kalır.
-• Google Play Sürümü: Varsayılan olarak tamamen çevrimdışı çalışır. İsteğe bağlı olarak Google veya e-posta ile giriş yaparak şifreli bulut yedekleme ve cihazlar arası güvenli eşitlemeyi etkinleştirebilirsiniz.
+ÇEVRİMDIŞI GİZLİLİK & İSTEĞE BAĞLI BULUT EŞİTLEME
+• Varsayılan Olarak %100 Çevrimdışı: Tüm kayıtlarınız cihazınızda kalır; sıfır reklam, sıfır izleme.
+• İsteğe Bağlı Bulut Yedekleme: Dilerseniz Google veya e-posta ile giriş yaparak cihazlar arası şifreli yedeklemeyi açın ve dilediğiniz an silin.
 
 IronRack'i bugün indirin ve kişisel rekorlarınızı kırın!

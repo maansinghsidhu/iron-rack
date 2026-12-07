@@ -426,7 +426,7 @@
     <string name="share_pdf_chooser">分享铁架 PDF 报告</string>
     <string name="share_app_subject">铁架 — 离线健身记录</string>
     <string name="share_app_chooser">分享铁架</string>
-    <string name="share_app_body">使用铁架 100%% 离线记录力量训练、个人纪录和杠铃配重 — 零订阅费。\n%1$s</string>
+    <string name="share_app_body">使用铁架 100%% 离线记录力量训练、个人纪录和杠铃配重 — 核心记录功能永久免费。\n%1$s</string>
 
     <!-- PDF Report -->
     <string name="pdf_report_title">铁架 — 训练周期进度报告</string>
@@ -444,8 +444,8 @@
     <!-- Legal Copy -->
     <string name="legal_privacy_1_title">离线优先存储</string>
     <string name="legal_privacy_1_body">所有训练记录、组数、个人纪录、自定义动作和偏好设置均使用 Android Room 与 DataStore 存储在您的设备本地。核心训练功能完全无需网络连接。</string>
-    <string name="legal_privacy_2_title">可选云端账号与同步</string>
-    <string name="legal_privacy_2_body">在 Google Play 版本中，您可以选择使用 Google 或邮箱密码登录以备份训练记录。备份数据在传输过程中全程加密，并存储在严格按用户 ID 隔离的铁架专属数据库中。FOSS 开源版本不发起任何网络请求。</string>
+    <string name="legal_privacy_2_title">可选云同步与 AI 功能</string>
+    <string name="legal_privacy_2_body">在 Google Play 版中，您可选择登录以使用加密云备份；主动触发 Pro AI 教练时，仅将汇总训练指标（不含邮箱）发送至 Google Gemini。FOSS 开源版不发起任何网络请求。</string>
     <string name="legal_privacy_3_title">数据删除与掌控</string>
     <string name="legal_privacy_3_body">您可以随时将完整训练日志导出为 JSON 或 CSV 格式。如需永久抹除云端账号及同步备份，请前往“设置 -&gt; 账号 -&gt; 删除账号”。</string>
     <string name="legal_privacy_4_title">零广告与零追踪</string>
@@ -616,4 +616,13 @@
     <string name="exercise_reverse_ez_curl">反握曲杆弯举</string>
     <string name="exercise_dead_hang">单杠计时悬吊</string>
     <string name="exercise_kb_goblet_carry">壶铃手提箱行走</string>
+    <string name="cta_start_intro_7d">%1$s 开启 7 天体验</string>
+    <string name="plan_intro_then_cycle">前 7 天 %1$s，之后 %2$s</string>
+    <string name="sub_disclosure_renewal">前 7 天优惠价 %1$s，之后按 %2$s 自动续订，可随时在 Google Play 取消。</string>
+    <string name="sub_disclosure_renewal_standard">按 %1$s 计费，自动续订，可随时在 Google Play 取消。</string>
+    <string name="sub_pending_notice">您的 Google Play 购买正在等待确认，完成后将自动解锁 Pro。</string>
+    <string name="sub_pro_unlocked">IronRack Pro 已激活。</string>
+    <string name="status_pro_preview_enabled">已启用 IronRack Pro。</string>
+    <string name="cycle_short_monthly">/月</string>
+    <string name="cycle_short_yearly">/年</string>
 </resources>

@@ -7,7 +7,7 @@
 
 | Screen 1 | Screen 2 | Screen 3 | Screen 4 |
 | :---: | :---: | :---: | :---: |
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="210" alt="iron-rack screenshot 1" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="210" alt="iron-rack screenshot 2" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="210" alt="iron-rack screenshot 3" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="210" alt="iron-rack screenshot 4" /> |
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="210" alt="iron-rack screenshot 1" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="210" alt="iron-rack screenshot 2" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="210" alt="iron-rack screenshot 3" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width="210" alt="iron-rack screenshot 4" /> |
 <!-- SCREENSHOTS:END -->
 
 > **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
@@ -18,7 +18,7 @@
 [![Website](https://img.shields.io/badge/Website-Northfield%20Software-1f6feb.svg)](https://maansinghsidhu.github.io/northfield-software-ltd/apps/iron-rack.html)
 [![GitHub Releases](https://img.shields.io/github/v/release/maansinghsidhu/iron-rack?include_prereleases&label=Releases)](https://github.com/maansinghsidhu/iron-rack/releases)
 
-**IronRack** is an elite offline-first gym workout log, progressive overload tracker, and interactive visual barbell plate calculator built for strength athletes who value absolute privacy and zero subscription paywalls. Designed as the ultimate open-source alternative to Strong and Hevy, IronRack requires no account, operates 100% offline, and features a raw industrial aesthetic.
+**IronRack** is an elite offline-first gym workout log, progressive overload tracker, and interactive visual barbell plate calculator built for strength athletes who value absolute privacy and zero subscription paywalls. Designed as a privacy-first strength log and barbell calculator, IronRack requires no account, operates 100% offline, and features a raw industrial aesthetic.
 
 - **Product Page & Privacy Policy**: [maansinghsidhu.github.io/northfield-software-ltd/apps/iron-rack.html](https://maansinghsidhu.github.io/northfield-software-ltd/apps/iron-rack.html)
 - **Download FOSS APK**: [GitHub Releases](https://github.com/maansinghsidhu/iron-rack/releases)
@@ -36,7 +36,7 @@ IronRack steps away from generic fitness SaaS designs with a bespoke aesthetic:
 
 ## ✨ Features
 
-### Free Tier (100% Offline, Zero Ads, Zero Subscriptions)
+### Free Tier (100% Offline, Zero Ads, Core Always Free)
 - **Unlimited Workout Logging**: Track sets, reps, weight, RPE (Rate of Perceived Exertion), and RIR with superset support.
 - **Visual Barbell Plate Calculator**: Interactive canvas sleeve visualizer for kg and lb plates, custom bar weights, and fractional collars.
 - **Offline Exercise Library**: 120+ pre-loaded exercises organized by muscle group, plus starter routines (PPL, Upper/Lower, 5x5).
@@ -63,7 +63,7 @@ IronRack steps away from generic fitness SaaS designs with a bespoke aesthetic:
 
 ### Prerequisites
 - JDK 17
-- Android SDK (compileSdk 35, targetSdk 35, minSdk 26)
+- Android SDK (compileSdk 36, targetSdk 36, minSdk 26)
 
 ### Build Commands
 ```bash

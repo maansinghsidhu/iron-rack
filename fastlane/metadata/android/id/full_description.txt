@@ -1,24 +1,24 @@
-IronRack adalah pelacak latihan gym offline terbaik, catatan beban progresif, dan kalkulator pelat barbel visual yang dibangun untuk atlet kekuatan, powerlifter, dan binaragawan yang mengutamakan privasi mutlak dan bebas biaya langganan wajib.
+IronRack adalah pelacak latihan gym offline terbaik, catatan beban progresif, dan kalkulator pelat barbel visual untuk atlet kekuatan, powerlifter, dan binaragawan yang mengutamakan privasi mutlak tanpa kewajiban daftar akun.
 
-Baik Anda mencari alternatif aplikasi Strong atau alternatif Hevy yang andal tanpa perlu membuat akun, IronRack menghadirkan performa 100% offline-first tanpa pelacakan, tanpa telemetri, dan tanpa kewajiban mendaftar.
+Berlatih dengan bebas iklan, tanpa pelacakan, dan 100% siap pakai di samping rak squat. Catat set secepat kilat serta hitung kombinasi pelat, pemanasan, dan rekor pribadi (PR) secara offline penuh.
 
-🔑 FITUR INTI (GRATIS & 100% OFFLINE)
-• Pencatatan Latihan Tanpa Batas: Catat set, repetisi, beban, RPE (Rate of Perceived Exertion), dan RIR (Reps in Reserve) dengan dukungan superset.
-• Kalkulator Pelat Barbel Visual: Tak perlu berhitung di sela set lagi! Visualisasi lengan barbel interaktif untuk pelat kg dan lb, berat bar kustom, serta penjepit fraksional.
-• Pustaka Gerakan & Template Bawaan: Lebih dari 120+ gerakan offline siap pakai berdasarkan kelompok otot, plus template pemula teruji (Push/Pull/Legs, Upper/Lower, 5x5 Strength).
-• Pelacakan PR & 1RM Otomatis: Deteksi rekor pribadi secara real-time dan estimasi 1-Rep Max menggunakan rumus Epley, Brzycki, dan Lombardi.
-• Timer Istirahat & Notifikasi: Timer istirahat bawaan dengan pintasan ubin Setelan Cepat dan hitung mundur notifikasi langsung dengan tombol +30s / Lewati.
-• Kepemilikan Data Penuh: Ekspor dan impor cadangan offline JSON dan CSV lengkap.
+FITUR UTAMA (GRATIS & 100% OFFLINE)
+• Pencatatan Latihan Tanpa Batas: Catat set, repetisi, beban, RPE, RIR, dan superset secara instan.
+• Kalkulator Pelat Barbel Visual: Tampilan grafis selongsong barbel interaktif untuk pelat kg dan lb dengan bobot bar kustom.
+• 120+ Gerakan Offline & Starter: Dikelompokkan per otot lengkap dengan template PPL, Upper-Lower, dan Kekuatan 5x5.
+• Deteksi PR & Estimasi 1RM Otomatis: Rumus Epley, Brzycki, dan Lombardi secara real-time.
+• Timer Istirahat & Notifikasi Langsung: Ubin Setelan Cepat dan kontrol +30d / Lewati di notifikasi.
+• Kepemilikan Data Penuh: Ekspor dan impor cadangan JSON serta CSV kapan saja secara offline.
 
-💎 FITUR IRONRACK PRO
-• Perencana Mesosiklus & Periodisasi: Rencanakan blok latihan multi-minggu dengan target beban progresif otomatis dan minggu deload.
-• Peta Panas Volume & Analitik: Analisis mendalam keseimbangan volume otot mingguan, distribusi tonase, dan pelacakan kelelahan.
-• Inventaris Pelat Kustom & Generator Pemanasan: Atur stok pelat gym Anda secara tepat dan buat set pemanasan otomatis (40%, 60%, 75%, 85%) beserta susunan pelatnya.
-• Pelatih Mesosiklus & Deload AI: Menganalisis volume terbaru, tren RPE, dan stagnasi PR untuk merekomendasikan progres beban/repetisi minggu berikutnya.
-• Laporan Blok Latihan Siap Cetak & Cadangan Terenkripsi.
+FITUR IRONRACK PRO (UPGRADE OPSIONAL)
+• Perencana Mesosiklus & Periodisasi: Rancang blok latihan mingguan lengkap dengan target progresif dan minggu deload.
+• Peta Panas Volume Otot & Analitik: Pantau keseimbangan set mingguan tiap kelompok otot dan tonase beban.
+• Stok Pelat Gym Kustom & Generator Pemanasan: Atur ketersediaan pelat gym dan buat set pemanasan 40%–85%.
+• Pelatih Mesosiklus AI: Analisis tren RPE dan stagnasi untuk rekomendasi kenaikan beban minggu berikutnya.
+• Laporan PDF siap cetak & cadangan terenkripsi AES-256-GCM.
 
-🛡️ SINKRONISASI & PRIVASI PER VERSI
-• Versi FOSS: 100% murni offline. Tanpa akun, tanpa sinkronisasi cloud, tanpa telemetri, dan tanpa analitik pihak ketiga. Seluruh riwayat latihan tetap berada di perangkat Anda.
-• Versi Google Play: Berjalan sepenuhnya offline secara default. Opsional masuk dengan Google atau email untuk mengaktifkan cadangan cloud terenkripsi dan sinkronisasi lintas perangkat yang aman.
+PRIVASI OFFLINE & SINKRONISASI CLOUD OPSIONAL
+• Berjalan 100% Offline: Seluruh catatan latihan tersimpan aman di perangkat Anda tanpa iklan maupun analitik pihak ketiga.
+• Cadangan Cloud Opsional: Masuk secara opsional dengan Google atau email untuk sinkronisasi terenkripsi lintas perangkat yang bisa dihapus kapan saja.
 
-Unduh IronRack hari ini dan taklukkan rekor pribadi Anda!
+Unduh IronRack sekarang dan taklukkan rekor pribadi Anda!

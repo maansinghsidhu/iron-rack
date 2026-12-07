@@ -6,7 +6,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2026%2B)-brightgreen.svg)]()
 [![Flavor: FOSS & Play](https://img.shields.io/badge/Flavors-FOSS%20%7C%20Play-orange.svg)]()
 
-**아이언랙(IronRack)**은 완벽한 프라이버시와 구독 장벽 없는 자유를 중시하는 스트렝스 리프터를 위해 제작된 오프라인 우선 헬스 운동 일지, 점진적 과부하 트래커 및 인터랙티브 시각적 바벨 원판 계산기입니다. Strong과 Hevy를 대체하는 궁극의 오픈소스 대안으로 설계되었으며, 계정이 필요 없고 100% 오프라인으로 작동하며 강렬한 인더스트리얼 미학을 갖추고 있습니다.
+**아이언랙(IronRack)**은 완벽한 프라이버시와 구독 장벽 없는 자유를 중시하는 스트렝스 리프터를 위해 제작된 오프라인 우선 헬스 운동 일지, 점진적 과부하 트래커 및 인터랙티브 시각적 바벨 원판 계산기입니다. 완벽한 프라이버시를 최우선으로 설계된 오픈소스 스트렝스 기록 앱으로, 계정이 필요 없고 100% 오프라인으로 작동하며 강렬한 인더스트리얼 미학을 갖추고 있습니다.
 
 ---
 
@@ -48,7 +48,7 @@
 
 ### 사전 요구 사항
 - JDK 17
-- Android SDK (compileSdk 35, targetSdk 35, minSdk 26)
+- Android SDK (compileSdk 36, targetSdk 36, minSdk 26)
 
 ### 빌드 명령어
 ```bash

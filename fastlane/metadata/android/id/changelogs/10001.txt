@@ -1,0 +1,6 @@
+IronRack v1.0.1 untuk Android 16 (API 36):
+• Tata letak edge-to-edge adaptif di seluruh layar aplikasi
+• Dukungan Google Play Billing v8 untuk paket opsional IronRack Pro
+• Visualisasi pelat barbel interaktif (kg/lb), 120+ latihan & PR/1RM
+• Ubin timer Setelan Cepat, widget beranda Glance & notifikasi langsung
+• Bebas iklan, tanpa pelacakan, dan cadangan cloud opsional

@@ -1,0 +1,6 @@
+Android 16 지원 IronRack v1.0.1:
+• 모든 화면의 적응형 Edge-to-Edge 레이아웃 및 대비 최적화
+• Google Play Billing v8 기반 선택적 IronRack Pro 요금제 지원
+• 시각적 바벨 원판 계산기(kg/lb), 120+ 종목 및 PR/1RM 자동 기록
+• 빠른 설정 휴식 타일, 홈 화면 위젯 및 실시간 알림 타이머 제공
+• 광고 제로, 추적 제로, 선택적 암호화 클라우드 백업

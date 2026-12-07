@@ -3,6 +3,7 @@ package io.appfactory.ironrack.platform
 import android.app.Activity
 import android.content.Context
 import android.os.Build
+import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
@@ -70,7 +71,7 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
 
     override suspend fun signIn(activity: Activity?): Result<AccountState.SignedIn> {
         val webClientId = resolveWebClientId()
-        return if (!isFirebaseConfigured) {
+        return if (!isFirebaseConfigured && (BuildConfig.DEBUG || isRobolectric)) {
             val preview = AccountState.SignedIn(
                 uid = "preview-google-user",
                 displayName = "Google Preview Athlete",
@@ -81,7 +82,7 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
             )
             _accountState.value = preview
             Result.success(preview)
-        } else if (activity == null || webClientId.isBlank()) {
+        } else if (!isFirebaseConfigured || activity == null || webClientId.isBlank()) {
             Result.failure(
                 IllegalStateException(
                     "Google Sign-In is not configured for this build. Use Email & Password instead.",
@@ -113,7 +114,7 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         val cleanEmail = email.trim()
         return if (!cleanEmail.contains("@") || password.length < MIN_PASSWORD_LEN) {
             Result.failure(IllegalArgumentException("Enter a valid email and a password of at least 6 characters."))
-        } else if (!isFirebaseConfigured) {
+        } else if (!isFirebaseConfigured && (BuildConfig.DEBUG || isRobolectric)) {
             val preview = AccountState.SignedIn(
                 uid = "preview-email-${cleanEmail.hashCode().toUInt()}",
                 displayName = cleanEmail.substringBefore("@").replaceFirstChar { it.uppercase() },
@@ -124,6 +125,10 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
             )
             _accountState.value = preview
             Result.success(preview)
+        } else if (!isFirebaseConfigured) {
+            Result.failure(
+                IllegalStateException("Cloud email sign-in is unavailable right now. Continue offline."),
+            )
         } else {
             runCatching {
                 val authResult = tenantAuth().signInWithEmailAndPassword(cleanEmail, password).await()
@@ -150,7 +155,7 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         val cleanName = displayName.trim().ifBlank { cleanEmail.substringBefore("@") }
         return if (!cleanEmail.contains("@") || password.length < MIN_PASSWORD_LEN) {
             Result.failure(IllegalArgumentException("Enter a valid email and a password of at least 6 characters."))
-        } else if (!isFirebaseConfigured) {
+        } else if (!isFirebaseConfigured && (BuildConfig.DEBUG || isRobolectric)) {
             val preview = AccountState.SignedIn(
                 uid = "preview-email-${cleanEmail.hashCode().toUInt()}",
                 displayName = cleanName,
@@ -161,6 +166,10 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
             )
             _accountState.value = preview
             Result.success(preview)
+        } else if (!isFirebaseConfigured) {
+            Result.failure(
+                IllegalStateException("Account creation is unavailable right now. Continue offline."),
+            )
         } else {
             runCatching {
                 val authResult = tenantAuth().createUserWithEmailAndPassword(cleanEmail, password).await()
@@ -187,8 +196,10 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         val cleanEmail = email.trim()
         return if (!cleanEmail.contains("@")) {
             Result.failure(IllegalArgumentException("Enter the email address for your account."))
-        } else if (!isFirebaseConfigured) {
+        } else if (!isFirebaseConfigured && (BuildConfig.DEBUG || isRobolectric)) {
             Result.success(Unit)
+        } else if (!isFirebaseConfigured) {
+            Result.failure(IllegalStateException("Unable to send reset email right now."))
         } else {
             runCatching {
                 tenantAuth().sendPasswordResetEmail(cleanEmail).await()
@@ -205,9 +216,9 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
 
     override suspend fun reauthenticateWithGoogle(activity: Activity?): Result<Unit> {
         val webClientId = resolveWebClientId()
-        return if (!isFirebaseConfigured) {
+        return if (!isFirebaseConfigured && (BuildConfig.DEBUG || isRobolectric)) {
             Result.success(Unit)
-        } else if (activity == null || webClientId.isBlank()) {
+        } else if (!isFirebaseConfigured || activity == null || webClientId.isBlank()) {
             Result.failure(IllegalStateException("Google Sign-In is unavailable on this screen."))
         } else {
             val user = tenantAuth().currentUser
@@ -230,27 +241,30 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         }
     }
 
-    override suspend fun reauthenticateWithPassword(password: String): Result<Unit> = if (!isFirebaseConfigured) {
-        Result.success(Unit)
-    } else {
-        val user = tenantAuth().currentUser
-        val email = user?.email.orEmpty()
-        if (user == null || email.isBlank() || password.isBlank()) {
-            Result.failure(IllegalArgumentException("Enter your current password to confirm deletion."))
+    override suspend fun reauthenticateWithPassword(password: String): Result<Unit> =
+        if (!isFirebaseConfigured && (BuildConfig.DEBUG || isRobolectric)) {
+            Result.success(Unit)
+        } else if (!isFirebaseConfigured) {
+            Result.failure(IllegalStateException("Unable to verify password right now."))
         } else {
-            runCatching {
-                val cred = EmailAuthProvider.getCredential(email, password)
-                user.reauthenticate(cred).await()
-                Unit
-            }.fold(
-                onSuccess = { Result.success(Unit) },
-                onFailure = { err ->
-                    if (err is CancellationException) throw err
-                    Result.failure(IllegalStateException(mapAuthError(err), err))
-                },
-            )
+            val user = tenantAuth().currentUser
+            val email = user?.email.orEmpty()
+            if (user == null || email.isBlank() || password.isBlank()) {
+                Result.failure(IllegalArgumentException("Enter your current password to confirm deletion."))
+            } else {
+                runCatching {
+                    val cred = EmailAuthProvider.getCredential(email, password)
+                    user.reauthenticate(cred).await()
+                    Unit
+                }.fold(
+                    onSuccess = { Result.success(Unit) },
+                    onFailure = { err ->
+                        if (err is CancellationException) throw err
+                        Result.failure(IllegalStateException(mapAuthError(err), err))
+                    },
+                )
+            }
         }
-    }
 
     override suspend fun deleteAccount(
         onBeforeDeleteAuthUser: suspend (uid: String) -> Result<Unit>,
@@ -258,7 +272,7 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         val currentState = _accountState.value as? AccountState.SignedIn
         return if (currentState == null) {
             DeleteAccountOutcome.Failure("No signed-in account to delete.")
-        } else if (!isFirebaseConfigured || currentState.isPreviewSession) {
+        } else if ((!isFirebaseConfigured || currentState.isPreviewSession) && (BuildConfig.DEBUG || isRobolectric)) {
             val cleanup = onBeforeDeleteAuthUser(currentState.uid)
             if (cleanup.isFailure) {
                 DeleteAccountOutcome.Failure(cleanup.exceptionOrNull()?.message ?: "Could not clear cloud backup.")
@@ -266,6 +280,8 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
                 _accountState.value = AccountState.SignedOut
                 DeleteAccountOutcome.Success
             }
+        } else if (!isFirebaseConfigured || currentState.isPreviewSession) {
+            DeleteAccountOutcome.Failure("Cloud account deletion is unavailable right now.")
         } else {
             val user = tenantAuth().currentUser
             if (user == null) {
@@ -294,6 +310,7 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
             } else {
                 runCatching { user.delete().await() }.fold(
                     onSuccess = {
+                        clearCredentialsSafely()
                         _accountState.value = AccountState.SignedOut
                         DeleteAccountOutcome.Success
                     },
@@ -321,7 +338,16 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
         if (isFirebaseConfigured) {
             runCatching { tenantAuth().signOut() }
         }
+        clearCredentialsSafely()
         _accountState.value = AccountState.SignedOut
+    }
+
+    private suspend fun clearCredentialsSafely() {
+        if (!isRobolectric) {
+            runCatching {
+                CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest())
+            }.onFailure { if (it is CancellationException) throw it }
+        }
     }
 
     private suspend fun requestGoogleIdCredential(activity: Activity, webClientId: String): GoogleIdTokenCredential {

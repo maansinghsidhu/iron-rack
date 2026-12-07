@@ -426,7 +426,7 @@
     <string name="share_pdf_chooser">IronRack-PDF-Bericht teilen</string>
     <string name="share_app_subject">IronRack — Offline-Krafttrainings-Logbuch</string>
     <string name="share_app_chooser">IronRack teilen</string>
-    <string name="share_app_body">Verfolge Trainings, PRs und Langhantelscheiben 100 %% offline mit IronRack — ganz ohne Abos.\n%1$s</string>
+    <string name="share_app_body">Verfolge Trainings, PRs und Langhantelscheiben 100 %% offline mit IronRack — Basis-Tracking dauerhaft kostenlos.\n%1$s</string>
 
     <!-- PDF Report -->
     <string name="pdf_report_title">IRONRACK — TRAININGSBLOCK-FORTSCHRITTSBERICHT</string>
@@ -444,8 +444,8 @@
     <!-- Legal Copy -->
     <string name="legal_privacy_1_title">Offline-First-Speicherung</string>
     <string name="legal_privacy_1_body">Alle Trainings, Sätze, persönlichen Bestleistungen, eigenen Übungen und Einstellungen werden lokal auf deinem Gerät mit Android Room und DataStore gespeichert. Die Kerntrainingsfunktionen benötigen keine Internetverbindung.</string>
-    <string name="legal_privacy_2_title">Optionales Cloud-Konto &amp; Sync</string>
-    <string name="legal_privacy_2_body">In der Google-Play-Version kannst du dich optional mit Google oder E-Mail/Passwort anmelden, um deine Trainings zu sichern. Backups werden bei der Übertragung verschlüsselt und in einer isolierten IronRack-Datenbank gespeichert, die strikt auf deine Benutzer-ID beschränkt ist. Die FOSS-Version führt keinerlei Netzwerkaufrufe durch.</string>
+    <string name="legal_privacy_2_title">Optionale Cloud- &amp; KI-Funktionen</string>
+    <string name="legal_privacy_2_body">Bei Google Play kannst du dich optional für verschlüsselte Cloud-Backups anmelden; der Pro KI-Coach sendet auf Abruf zusammengefasste Trainingsmetriken (niemals deine E-Mail) an Google Gemini. Die FOSS-Version nutzt keinerlei Netzwerkzugriff.</string>
     <string name="legal_privacy_3_title">Datenlöschung &amp; Kontrolle</string>
     <string name="legal_privacy_3_body">Du kannst dein vollständiges Logbuch jederzeit als JSON oder CSV exportieren. Um dein Cloud-Konto und synchronisierte Backups dauerhaft zu löschen, öffne Einstellungen -&gt; Konto -&gt; Konto löschen.</string>
     <string name="legal_privacy_4_title">Keine Werbung &amp; keine Tracker</string>
@@ -616,4 +616,13 @@
     <string name="exercise_reverse_ez_curl">Reverse-Curls mit SZ-Stange</string>
     <string name="exercise_dead_hang">Zeitgestütztes Aushängen (Dead Hang)</string>
     <string name="exercise_kb_goblet_carry">Kettlebell Koffertragen</string>
+    <string name="cta_start_intro_7d">7 Tage für %1$s starten</string>
+    <string name="plan_intro_then_cycle">7 Tage für %1$s, danach %2$s</string>
+    <string name="sub_disclosure_renewal">7 Tage Einführung für %1$s, danach %2$s. Automatische Verlängerung bis zur Kündigung bei Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Abrechnung zu %1$s. Automatische Verlängerung bis zur Kündigung bei Google Play.</string>
+    <string name="sub_pending_notice">Dein Google Play-Kauf wartet auf Bestätigung. Pro wird nach Abschluss automatisch freigeschaltet.</string>
+    <string name="sub_pro_unlocked">IronRack Pro ist jetzt aktiv.</string>
+    <string name="status_pro_preview_enabled">IronRack Pro aktiviert.</string>
+    <string name="cycle_short_monthly">/Monat</string>
+    <string name="cycle_short_yearly">/Jahr</string>
 </resources>

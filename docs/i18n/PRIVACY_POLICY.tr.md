@@ -16,6 +16,8 @@ Açık kaynaklı `foss` sürümü (F-Droid, IzzyOnDroid ve GitHub Releases üzer
 ## 4. İsteğe Bağlı Bulut Eşitleme (`play` Sürümü)
 Hesapla giriş yapmak tamamen isteğe bağlıdır. Google Play sürümünde Google veya E-posta/Şifre ile giriş yapmayı seçerseniz, antrenman yedekleriniz ve antrenman tercihleriniz aktarım sırasında şifrelenir ve yalnızca kullanıcı kimliğinize özel olarak sınırlandırılmış izole bir IronRack Firestore çalışma alanında (`iron-rack`) saklanır. Tek dokunuşla çıkış yapabilir veya istediğiniz zaman **Ayarlar** üzerinden bulut hesabınızı ve eşitlenmiş yedeklerinizi kalıcı olarak silebilirsiniz.
 
+Ayrıca Google Play'de IronRack Pro'ya geçip antrenman bloğu analizine dokunduğunuzda, ilerleme önerileri oluşturmak için yalnızca özet antrenman metrikleri (seans sayısı, hafta, ağırlık birimi, yorgunluk skoru — asla e-postanız değil) **Google Gemini (Firebase AI Logic)** servisine gönderilir; çevrimdışıyken yerel motor otomatik çalışır.
+
 ## 5. Yerel Depolama Kontrolü & Veri Taşınabilirliği
 Verileriniz üzerinde her zaman tam kontrole sahipsiniz:
 - Tüm günlüğünüzü istediğiniz zaman **Ayarlar** bölümünden JSON veya CSV olarak dışa aktarın (veya IronRack Pro'da AES-256-GCM şifreli yedek olarak).
