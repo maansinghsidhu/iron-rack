@@ -35,6 +35,11 @@ on:
         required: false
         default: false
         type: boolean
+      changes_not_sent_for_review:
+        description: "Set true only if Google Play requires manual Publishing Overview send-for-review"
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   build-and-publish-play:
@@ -121,13 +126,18 @@ jobs:
           printf '%s' "$GOOGLE_PLAY_JSON" > play-service-account.json
           trap 'rm -f play-service-account.json app/upload-keystore.jks app/src/play/google-services.json' EXIT
 
+          REVIEW_FLAG=""
+          if [ "${{ inputs.changes_not_sent_for_review }}" = "true" ]; then
+            REVIEW_FLAG="--changes_not_sent_for_review true"
+          fi
+
           EXTRA_ARGS=""
           if [ "${{ inputs.skip_upload_aab }}" = "true" ]; then
-            EXTRA_ARGS="--skip_upload_aab true --skip_upload_changelogs true --changes_not_sent_for_review true"
+            EXTRA_ARGS="--skip_upload_aab true --skip_upload_changelogs true $REVIEW_FLAG"
           else
             AAB=$(find app/build/outputs/bundle/playRelease -name "*.aab" | head -n 1)
             MAPPING="app/build/outputs/mapping/playRelease/mapping.txt"
-            EXTRA_ARGS="--aab $AAB --mapping $MAPPING --changes_not_sent_for_review true"
+            EXTRA_ARGS="--aab $AAB --mapping $MAPPING $REVIEW_FLAG"
           fi
 
           fastlane supply \
